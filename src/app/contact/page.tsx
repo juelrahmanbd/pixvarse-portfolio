@@ -1,230 +1,342 @@
-import React from "react";
-import { siteConfig } from "@/data/siteConfig";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PageHeader } from "@/components/ui/LayoutPrimitives";
-import { ContactForm } from "@/components/contact/ContactForm";
-import {
-  Mail,
-  MessageSquare,
-  Clock,
-  Sparkles,
-  ShieldCheck,
-} from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+"use client";
 
-export const metadata = {
-  title: "Contact Pixvarse — Start a Project with Juel Rahman",
-  description:
-    "Get in touch with Juel Rahman at Pixvarse to discuss your website or web application project. Direct email, WhatsApp, and project inquiry form.",
-};
+import { useState } from "react";
+import Link from "next/link";
+import { CheckCircle2, ChevronDown } from "lucide-react";
+import { GrafitLogo } from "@/components/layout/Header";
+import { GrafitButton } from "@/components/ui/GrafitButton";
+
+const CONTACT_TESTIMONIALS = [
+  {
+    company: "Viktor.com",
+    quote:
+      "Grafit is the only agency I know that can handle the full web & growth design stack - landing pages, ads, emails design.",
+    author: "Fryderyk Wiatrowski",
+    role: "Co-founder at Viktor.com",
+    metric: "3×",
+    metricLabel: "Higher organic traffic",
+  },
+  {
+    company: "Callstack",
+    quote:
+      "Thanks to Grafit, our site finally scales with us. Our marketing team can spin up new pages in hours.",
+    author: "Mike Grabowski",
+    role: "Founder & CTO at Callstack",
+    metric: "+176%",
+    metricLabel: "More conversions",
+  },
+  {
+    company: "EigenPal (YC)",
+    quote:
+      "From brand framing to crisp product storytelling, Grafit shipped our launch website ahead of our Seed announcement.",
+    author: "Founding Team",
+    role: "EigenPal (YC)",
+    metric: "$6M",
+    metricLabel: "Seed round supported",
+  },
+];
+
+const SERVICE_OPTIONS = [
+  "AI-native Website Revamp",
+  "Website Growth & CRO Retainer",
+  "Ads Design & Landing Pages",
+  "Enterprise Webflow Development",
+  "Website Migration & SEO",
+  "AI Workflows & Automation",
+];
+
+const BUDGET_RANGES = ["$10k – $15k", "$15k – $25k", "$25k – $50k", "$50k+"];
+const SOURCES = ["LinkedIn", "Google Search", "Referral / VC", "Claude / AI Search", "SaaS Showcase"];
 
 export default function ContactPage() {
-  const faqs = [
-    {
-      q: "What is your typical project timeline?",
-      a: "Standard WordPress and custom landing platforms typically take 2 to 4 weeks from scope approval to launch. Custom Laravel applications or complex e-commerce platforms take 4 to 8 weeks depending on technical specifications.",
-    },
-    {
-      q: "How do you handle client payments?",
-      a: "Fixed-scope projects are typically structured with a 50% deposit upon milestone agreement and 50% upon final sign-off before production domain launch. For agency partnerships, monthly retainers or net-15 milestone invoices are accommodated.",
-    },
-    {
-      q: "Can you sign a Non-Disclosure Agreement (NDA)?",
-      a: "Absolutely. I frequently work as a confidential white-label development partner for digital agencies and respect all commercial intellectual property and brand privacy.",
-    },
-    {
-      q: "Do you offer post-launch maintenance & support?",
-      a: "Yes. Every newly launched project includes 30 days of comprehensive post-launch warranty support. Monthly ongoing care and optimization retainers are also available for continuous security, performance, and updates.",
-    },
-  ];
+  const [activeTab, setActiveTab] = useState(0);
+  const [email, setEmail] = useState("");
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [budget, setBudget] = useState("");
+  const [source, setSource] = useState("");
+  const [details, setDetails] = useState("");
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const toggleService = (s: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(s) ? prev.filter((item) => item !== s) : [...prev, s]
+    );
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes("@")) {
+      setError("Please enter a valid company email.");
+      return;
+    }
+    if (selectedServices.length === 0 || !budget || !source) {
+      setError("Please select needed services, project budget, and referral source.");
+      return;
+    }
+    setError("");
+    setSubmitted(true);
+  };
+
+  const activeProof = CONTACT_TESTIMONIALS[activeTab];
 
   return (
-    <div className="flex flex-col bg-white text-slate-600">
-      {/* Master Page Header */}
-      <PageHeader
-        eyebrow="PROJECT BRIEF // DIRECT CONNECTION"
-        title="Let's Talk About Your"
-        highlight="Next Project."
-        description="Whether you need a bespoke WordPress platform, a tailored web application, or a reliable white-label development partner for your agency, fill out the inquiry form below or reach out directly."
-      />
+    <div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
+      {/* Left Dark Panel */}
+      <div className="relative flex flex-col justify-between overflow-hidden bg-[#171719] p-8 text-[#fafafa] sm:p-12 lg:p-14">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(234,88,12,0.12),transparent_55%)]" />
 
-      {/* Main Form & Contact Info Section */}
-      <section className="py-16 sm:py-24 bg-white border-b border-black/[0.06] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: Interactive Form */}
-            <div className="lg:col-span-7 space-y-6">
-              <SectionHeading
-                eyebrow="PROJECT BRIEF // INITIAL SCOPE"
-                title="Send a Project"
-                highlight="Inquiry."
-                description="Share your requirements and you'll receive a detailed technical response within 24 business hours."
-              />
+        <div className="relative z-10">
+          <Link href="/" aria-label="Back to Grafit Home" className="inline-block text-white">
+            <GrafitLogo className="h-[18px] w-auto" />
+          </Link>
 
-              <ContactForm />
+          <h1 className="mt-16 max-w-lg text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-white sm:text-5xl">
+            Future-proof your website with a dedicated growth team
+          </h1>
+
+          {/* Testimonial + Metric Box */}
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-12">
+            <div className="flex flex-col justify-between sm:col-span-7">
+              <p className="text-sm leading-relaxed text-zinc-300">
+                {activeProof.quote}
+              </p>
+              <div className="mt-6 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center border border-white/15 bg-[#242429] font-mono text-xs text-[#818cf8]">
+                  {activeProof.author
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")}
+                </div>
+                <div>
+                  <div className="text-sm font-medium text-white">{activeProof.author}</div>
+                  <div className="text-xs text-zinc-400">{activeProof.role}</div>
+                </div>
+              </div>
             </div>
 
-            {/* Right Column: Direct Channels & Guarantee */}
-            <div className="lg:col-span-5 space-y-8">
-              {/* Direct Info Card */}
-              <div className="rounded-2xl card-executive bg-slate-50/80 border border-slate-200/80 p-6 sm:p-8 space-y-6 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-500/10 transition-all duration-700" />
-
-                <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Sparkles className="h-3.5 w-3.5 text-blue-600" strokeWidth={1.5} />
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 font-semibold">
-                      DIRECT COMMUNICATION
-                    </span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900">
-                    Get in Touch Directly
-                  </h3>
-                </div>
-
-                <div className="space-y-3 pt-1">
-                  {/* Email */}
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="group/item flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-blue-500/50 hover:shadow-sm transition-all"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 border border-blue-100 shrink-0 group-hover/item:scale-105 transition-transform">
-                      <Mail className="h-5 w-5" strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
-                        Email Address
-                      </span>
-                      <span className="text-sm font-semibold text-slate-900 group-hover/item:text-blue-600 transition-colors font-mono">
-                        {siteConfig.email}
-                      </span>
-                    </div>
-                  </a>
-
-                  {/* WhatsApp */}
-                  <a
-                    href={siteConfig.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/item flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-blue-500/50 hover:shadow-sm transition-all"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 border border-blue-100 shrink-0 group-hover/item:scale-105 transition-transform">
-                      <MessageSquare className="h-5 w-5" strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
-                        WhatsApp Chat
-                      </span>
-                      <span className="text-sm font-semibold text-slate-900 group-hover/item:text-blue-600 transition-colors">
-                        Direct Message on WhatsApp
-                      </span>
-                    </div>
-                  </a>
-
-                  {/* GitHub */}
-                  <a
-                    href={siteConfig.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/item flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-blue-500/50 hover:shadow-sm transition-all"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 border border-blue-100 shrink-0 group-hover/item:scale-105 transition-transform">
-                      <GithubIcon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
-                        GitHub Profile &amp; Repos
-                      </span>
-                      <span className="text-sm font-semibold text-slate-900 group-hover/item:text-blue-600 transition-colors font-mono">
-                        github.com/juelrahmanbd
-                      </span>
-                    </div>
-                  </a>
-
-                  {/* LinkedIn */}
-                  <a
-                    href={siteConfig.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/item flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-blue-500/50 hover:shadow-sm transition-all"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 border border-blue-100 shrink-0 group-hover/item:scale-105 transition-transform">
-                      <LinkedinIcon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
-                        LinkedIn Network
-                      </span>
-                      <span className="text-sm font-semibold text-slate-900 group-hover/item:text-blue-600 transition-colors">
-                        Juel Rahman
-                      </span>
-                    </div>
-                  </a>
-                </div>
-
-                {/* Status Indicator */}
-                <div className="pt-5 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                    </span>
-                    <span className="font-semibold text-emerald-600">{siteConfig.status.badgeText}</span>
-                  </div>
-                  <span className="text-slate-500 text-[11px]">Remote Worldwide</span>
-                </div>
+            <div className="flex flex-col justify-between border border-white/15 bg-white/[0.04] p-6 sm:col-span-5">
+              <div className="text-4xl font-normal tracking-tight text-white">
+                {activeProof.metric}
               </div>
-
-              {/* Service SLA Commitment */}
-              <div className="rounded-2xl card-executive bg-slate-50/50 border border-slate-200/80 p-6 sm:p-8 space-y-3">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-700 font-semibold">
-                  <Clock className="h-4 w-4" strokeWidth={1.5} />
-                  <span>24-Hour Response Guarantee</span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                  Every inquiry receives a personal, technical evaluation from Juel Rahman within 24 business hours. No automated robot answers — just real assessment and actionable next steps.
-                </p>
-                <div className="pt-2 flex items-center gap-2 text-[11px] font-mono text-slate-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-blue-600" strokeWidth={1.5} />
-                  <span>Confidentiality &amp; NDA standard respected</span>
-                </div>
-              </div>
+              <div className="mt-6 text-xs text-zinc-400">{activeProof.metricLabel}</div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 sm:py-24 bg-slate-50/60 border-b border-black/[0.06]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <SectionHeading
-            eyebrow="FAQ // FREQUENTLY ASKED QUESTIONS"
-            title="Common Inquiries About"
-            highlight="Client Engagements."
-            description="Clear answers regarding turnaround, contracts, milestones, and ongoing support."
-            align="center"
-          />
-
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl card-executive bg-white border border-slate-200/80 p-6 hover:border-slate-300 transition-all space-y-2"
+          {/* Client Tabs */}
+          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-4">
+            {CONTACT_TESTIMONIALS.map((item, idx) => (
+              <button
+                key={item.company}
+                type="button"
+                onClick={() => setActiveTab(idx)}
+                className={`cursor-pointer border-t-2 pt-3 text-left text-xs font-medium transition-colors ${
+                  activeTab === idx
+                    ? "border-white text-white"
+                    : "border-transparent text-zinc-500 hover:text-zinc-300"
+                }`}
               >
-                <h3 className="text-base sm:text-lg font-display font-semibold text-slate-900 flex items-start gap-3">
-                  <span className="font-mono text-xs text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200/60 font-semibold shrink-0">
-                    Q{idx + 1}
-                  </span>
-                  <span>{faq.q}</span>
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-sans pl-10">
-                  {faq.a}
-                </p>
+                {item.company}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Logo Bar */}
+        <div className="relative z-10 mt-14">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+            TRUSTED BY 150+ TECH MARKET LEADERS
+          </p>
+          <div className="mt-4 grid grid-cols-2 border border-white/10 sm:grid-cols-4">
+            {[
+              { name: "viktor", src: "/assets/logos/clients/viktor.svg" },
+              { name: "{callstack}", src: "/assets/logos/clients/callstack.svg" },
+              { name: "clay", src: "/assets/logos/clients/clay.svg" },
+              { name: "twilio", src: "/assets/logos/clients/twilio.svg" },
+            ].map((logo, idx) => (
+              <div
+                key={logo.name}
+                className={`flex h-14 items-center justify-center px-3 ${
+                  idx < 3 ? "border-b sm:border-b-0 sm:border-r border-white/10" : ""
+                }`}
+              >
+                <img src={logo.src} alt={logo.name} width={100} height={18} className="h-4 w-auto opacity-75" />
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </div>
+
+      {/* Right Light Form Panel */}
+      <div className="flex flex-col justify-center bg-[#fafafa] p-8 text-[#171719] sm:p-14 lg:p-20">
+        <div className="mx-auto w-full max-w-md">
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl font-normal tracking-tight">Let’s talk growth</h2>
+            <Link href="/" className="text-xs text-zinc-500 underline hover:text-[#171719]">
+              ← Back home
+            </Link>
+          </div>
+
+          {submitted ? (
+            <div className="mt-8 border border-black/15 bg-white p-7 shadow-sm">
+              <div className="flex items-center gap-2.5 text-[#5b5bf6]">
+                <CheckCircle2 className="h-5 w-5" />
+                <span className="text-base font-medium text-[#171719]">
+                  Demo Inquiry Recorded Locally
+                </span>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+                This local recreation validates and simulates the inquiry flow without transmitting any form data to external servers or the reference website.
+              </p>
+              <div className="mt-4 space-y-1 border-t border-black/10 pt-4 font-mono text-xs text-zinc-600">
+                <div>Email: {email}</div>
+                <div>Services: {selectedServices.join(", ")}</div>
+                <div>Budget: {budget}</div>
+                <div>Source: {source}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setEmail("");
+                  setSelectedServices([]);
+                  setBudget("");
+                  setSource("");
+                  setDetails("");
+                }}
+                className="mt-6 cursor-pointer bg-[#171719] px-5 py-2.5 text-xs font-medium text-white"
+              >
+                Reset demo form
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+              <div>
+                <label htmlFor="company-email" className="block text-xs font-medium text-zinc-800">
+                  Company email*
+                </label>
+                <input
+                  id="company-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="john@acme.io"
+                  className="mt-1.5 w-full border border-black/15 bg-white px-4 py-3 text-sm text-[#171719] outline-none focus:border-[#5b5bf6]"
+                />
+              </div>
+
+              {/* Multi-select Services */}
+              <div className="relative">
+                <label className="block text-xs font-medium text-zinc-800">
+                  What’s needed?*
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setServicesOpen((o) => !o)}
+                  className="mt-1.5 flex w-full cursor-pointer items-center justify-between border border-black/15 bg-white px-4 py-3 text-left text-sm text-zinc-700"
+                >
+                  <span className="truncate">
+                    {selectedServices.length > 0
+                      ? selectedServices.join(", ")
+                      : "Select services"}
+                  </span>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-zinc-500" />
+                </button>
+                {servicesOpen && (
+                  <div className="mt-1 border border-black/15 bg-white p-2 shadow-lg">
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <label
+                        key={opt}
+                        className="flex cursor-pointer items-center gap-2.5 px-3 py-2 text-xs hover:bg-neutral-50"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedServices.includes(opt)}
+                          onChange={() => toggleService(opt)}
+                          className="accent-[#5b5bf6]"
+                        />
+                        <span>{opt}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="project-budget" className="block text-xs font-medium text-zinc-800">
+                  Project budget (USD)*
+                </label>
+                <select
+                  id="project-budget"
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                  className="mt-1.5 w-full border border-black/15 bg-white px-4 py-3 text-sm text-[#171719] outline-none focus:border-[#5b5bf6]"
+                >
+                  <option value="">Select range</option>
+                  {BUDGET_RANGES.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="hear-about" className="block text-xs font-medium text-zinc-800">
+                  How did you hear about us?*
+                </label>
+                <select
+                  id="hear-about"
+                  value={source}
+                  onChange={(e) => setSource(e.target.value)}
+                  className="mt-1.5 w-full border border-black/15 bg-white px-4 py-3 text-sm text-[#171719] outline-none focus:border-[#5b5bf6]"
+                >
+                  <option value="">Select one</option>
+                  {SOURCES.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="help-notes" className="block text-xs font-medium text-zinc-800">
+                  How we can help?
+                </label>
+                <textarea
+                  id="help-notes"
+                  rows={4}
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  placeholder="Tell us about your project"
+                  className="mt-1.5 w-full border border-black/15 bg-white px-4 py-3 text-sm text-[#171719] outline-none focus:border-[#5b5bf6]"
+                />
+              </div>
+
+              {error && (
+                <p role="alert" className="text-xs font-medium text-red-600">
+                  {error}
+                </p>
+              )}
+
+              <GrafitButton type="submit" variant="dark" className="w-full">
+                Book a call
+              </GrafitButton>
+
+              <p className="text-[11px] text-zinc-500">
+                Simulated local form. Learn more in our{" "}
+                <Link href="/privacy-policy" className="underline">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+            </form>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

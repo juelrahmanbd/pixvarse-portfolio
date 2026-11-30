@@ -1,32 +1,41 @@
-import { MetadataRoute } from "next";
-import { siteConfig } from "@/data/siteConfig";
-import { projectsData } from "@/data/projects";
+import type { MetadataRoute } from "next";
+import { SERVICE_PAGES, SOLUTION_PAGES } from "@/data/services";
+import { CASE_STUDIES, PROJECTS_LIST } from "@/data/work";
+import { JOB_ROLES } from "@/data/company";
+import { BLOG_ARTICLES, SAAS_SHOWCASE_ITEMS } from "@/data/resources";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
-
-  // Static routes
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const staticRoutes = [
     "",
-    "/about",
     "/services",
-    "/work",
+    "/solutions",
+    "/case-studies",
+    "/projects",
+    "/clients",
+    "/careers",
+    "/manifesto",
     "/contact",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
-  }));
+    "/blog",
+    "/partners",
+    "/fundraising",
+    "/saas-showcase",
+    "/privacy-policy",
+    "/gdpr",
+  ];
 
-  // Dynamic Case Studies
-  const projectRoutes = projectsData.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  const dynamicRoutes = [
+    ...SERVICE_PAGES.map((s) => `/services/${s.slug}`),
+    ...SOLUTION_PAGES.map((s) => `/solutions/${s.slug}`),
+    ...CASE_STUDIES.map((c) => `/case-studies/${c.slug}`),
+    ...PROJECTS_LIST.map((p) => `/projects/${p.slug}`),
+    ...JOB_ROLES.map((j) => `/careers/${j.slug}`),
+    ...BLOG_ARTICLES.map((b) => `/blog/${b.slug}`),
+    ...SAAS_SHOWCASE_ITEMS.map((i) => `/saas-showcase/${i.slug}`),
+  ];
 
-  return [...staticRoutes, ...projectRoutes];
+  return [...staticRoutes, ...dynamicRoutes].map((route) => ({
+    url: `${base}${route}`,
+    lastModified: new Date(),
+  }));
 }
-

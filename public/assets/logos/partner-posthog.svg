@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" fill="none">
+    <rect x="0.5" y="0.5" width="139" height="35" fill="#1D1D20" stroke="#323237"/>
+    <circle cx="18" cy="18" r="8" fill="#F54E00"/>
+    <circle cx="15.5" cy="16.5" r="1.5" fill="#fff"/>
+    <circle cx="20.5" cy="16.5" r="1.5" fill="#fff"/>
+    <text x="34" y="22" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="12" font-weight="500">PostHog Partner</text>
+  </svg>

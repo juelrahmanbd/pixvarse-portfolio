@@ -1,127 +1,123 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* ==========================================================================
-   PIXVARSE ULTRA-CLEAN EXECUTIVE LIGHT THEME
-   Swiss/Apple-grade minimalism | Deep Slate Contrast | Tech Cobalt Accents
-   ========================================================================== */
+@import "tailwindcss";
 
 :root {
-  /* Ultra-Clean Light Canvas */
-  --canvas-base: #FFFFFF;
-  --canvas-secondary: #F8F9FA;
-  --canvas-elevated: #FFFFFF;
-
-  /* Crisp Typography */
-  --ink-headline: #0F172A;
-  --ink-primary: #1E293B;
-  --ink-secondary: #475569;
-  --ink-muted: #64748B;
-
-  /* Tech Cobalt & Subtle Emerald Accents */
-  --accent-cobalt: #2563EB;
-  --accent-emerald: #059669;
-
-  /* Razor-thin structural borders */
-  --border-subtle: #E5E7EB;
-  --border-hairline: rgba(0, 0, 0, 0.06);
-
-  /* Typography Scale */
-  --font-display: var(--font-jakarta), var(--font-inter), -apple-system, sans-serif;
-  --font-sans: var(--font-inter), -apple-system, sans-serif;
-  --font-mono: var(--font-mono), monospace;
+  --bg-dark: #171719;
+  --bg-dark-elevated: #1d1d21;
+  --bg-footer: #17171a;
+  --bg-light: #fafafa;
+  --bg-light-elevated: #ffffff;
+  --text-light: #fafafa;
+  --text-light-muted: #a1a1aa;
+  --text-dark: #171719;
+  --text-dark-muted: #52525b;
+  --border-dark: rgba(255, 255, 255, 0.11);
+  --border-light: rgba(23, 23, 25, 0.11);
+  --brand-indigo: #5b5bf6;
+  --brand-indigo-soft: #818cf8;
+  --brand-magenta: #f43f9e;
+  --announcement-bar-height: 2.25rem;
+  --site-margin: clamp(1rem, 0.2857rem + 3.5714vw, 3rem);
+  --ease-grafit: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Base Document Styles */
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), "Inter", Arial, sans-serif;
+  --font-mono: var(--font-space-mono), "JetBrains Mono", monospace;
+}
+
 html {
-  background-color: var(--canvas-base);
-  color: var(--ink-primary);
-  color-scheme: light;
-  scroll-behavior: auto; /* Managed by Lenis */
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
 }
 
 body {
-  background-color: var(--canvas-base);
-  color: var(--ink-primary);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
-  position: relative;
 }
 
-/* ==========================================================================
-   LENIS SMOOTH SCROLL (LIGHTWEIGHT & NATURAL)
-   ========================================================================== */
-html.lenis,
-html.lenis body {
-  height: auto;
+/* Editorial shell container */
+.grafit-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--site-margin);
+  padding-right: var(--site-margin);
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+/* Signature halftone dither pattern */
+.bg-halftone-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 6px 6px;
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+.bg-halftone-light {
+  background-image: radial-gradient(rgba(23, 23, 25, 0.12) 1px, transparent 1px);
+  background-size: 6px 6px;
 }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
+/* Subtle architectural grid lines */
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Crisp Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #F8F9FA;
-}
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+/* Infinite marquee animation */
+@keyframes grafit-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-/* Selection */
-::selection {
-  background-color: #DBEAFE;
-  color: #1E40AF;
+.animate-grafit-marquee {
+  display: flex;
+  width: max-content;
+  animation: grafit-marquee 28s linear infinite;
 }
 
-/* ==========================================================================
-   EXECUTIVE CARDS & ELEVATED SURFACES
-   ========================================================================== */
-.card-executive {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-  border-radius: 1rem;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.animate-grafit-marquee:hover {
+  animation-play-state: paused;
 }
 
-.card-executive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(37, 99, 235, 0.25);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+/* Subtle Q4 pulse indicator */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.55);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px rgba(129, 140, 248, 0);
+  }
 }
 
-/* Light Dot Grid Background */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+.status-pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
-/* Focus Ring Accessibility */
-.focus-ring {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-}
-.focus-ring:focus-visible {
-  outline: 2px solid #2563EB;
-  outline-offset: 2px;
+/* Accessibility & reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-grafit-marquee,
+  .status-pulse-dot {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

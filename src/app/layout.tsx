@@ -1,92 +1,42 @@
-import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
+import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { siteConfig } from "@/data/siteConfig";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const spaceMono = Space_Mono({
   subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.brandName}`,
-  },
-  description: siteConfig.shortDescription,
-  authors: [{ name: siteConfig.creatorName, url: siteConfig.siteUrl }],
-  creator: siteConfig.creatorName,
-  publisher: siteConfig.brandName,
-  keywords: [
-    "Juel Rahman",
-    "Pixvarse",
-    "Web Developer",
-    "WordPress Developer",
-    "Creative Technologist",
-    "Laravel Developer",
-    "React Engineer",
-    "Digital Studio",
-    "Frontend Developer",
-  ],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.siteUrl,
-    title: siteConfig.title,
-    description: siteConfig.shortDescription,
-    siteName: siteConfig.brandName,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.shortDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  title: "Grafit | Growth design and development for B2B tech",
+  description:
+    "We design, build and grow websites, landing pages and ad creative for B2B tech teams. One team does all three, and keeps shipping after launch.",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
-    >
-      <body className="bg-canvas text-ink-primary font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen relative flex flex-col">
-        <SmoothScrollProvider>
-          <Navbar />
-          <main className="flex-1 w-full">{children}</main>
-          <Footer />
-        </SmoothScrollProvider>
+    <html lang="en" className={`${plusJakarta.variable} ${spaceMono.variable}`}>
+      <body className="min-h-screen bg-[#171719] text-[#fafafa] antialiased selection:bg-[#5b5bf6] selection:text-white">
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <CookieConsent />
       </body>
     </html>
   );
