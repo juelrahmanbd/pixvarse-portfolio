@@ -23,7 +23,8 @@ Direct Chrome/Playwright DOM and computed-style comparison between `https://www.
   - Local full git bundle: `pixvarse-portfolio-backup-20261130.bundle`
   - Remote GitHub backup branch: `backup/pre-grafit-migration` (at original commit `ee360fd`)
   - Phase 1 checkpoint branch in `D:\Grafit-Local-Recreation`: `checkpoint-phase1`
-- **Production Hosting Platform:** Hostinger Node.js Web App (`https://pixvarse.com`, `Server=hcdn`, connected to `main` branch of `juelrahmanbd/pixvarse-portfolio`).
+- **Repository Migration Status:** Completed cleanly on `main` (`ee360fd..1c102a8`, non-force push).
+- **Production Deployment Status:** `https://pixvarse.com` is hosted on a separate Hostinger account not connected to the local Hostinger MCP session (`u431534709`), and currently still serves the previous title (`Pixvarse — Independent Digital Development Studio | Juel Rahman`) while headless browser checks encounter Hostinger CDN's browser verification gate (`403`). Once you trigger/confirm Auto-Deployment from `main` in your Hostinger hPanel (`npm install && npm run build`, `npm run start -- -p $PORT`), `https://pixvarse.com` will serve the new build.
 
 ## 4. QA & Build Verification
 - `npm.cmd run typecheck`: Passed (`0` errors)
