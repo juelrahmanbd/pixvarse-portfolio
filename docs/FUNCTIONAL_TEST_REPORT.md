@@ -6,7 +6,7 @@ Executed after all Cycle 3/4 visual and WebGL2 hero refinements against the fres
 - **TypeScript (`npm.cmd run typecheck`):** Passed (`0` errors)
 - **ESLint (`npm.cmd run lint`):** Passed (`0` errors, `0` warnings)
 - **Production Build (`npm.cmd run build`):** Passed (`52` static/SSG routes incl. `/robots.txt` & `/sitemap.xml` + dynamic routes)
-- **Playwright QA Suite (`npx.cmd playwright test --reporter=list`):** **4 / 4 Passed (`1.1m`)** with Chrome WebGL2 SwiftShader flags (`--use-gl=angle`, `--use-angle=swiftshader`)
+- **Playwright QA Suite (`npx.cmd playwright test --reporter=list`):** **4 / 4 Passed (`1.2m`)** with Chrome WebGL2 SwiftShader flags (`--use-gl=angle`, `--use-angle=swiftshader`)
 
 ## Verified Functional Flows
 1. **Route Health, Lazy Assets & Network Isolation (`35` routes):** Every route returned HTTP `200`, rendered visible `<h1>`, decoded all eager and lazy-loaded `<img>` assets (`naturalWidth > 0`), produced `0` console errors, `0` uncaught exceptions, and `0` outbound requests to `grafit.agency` or `website-files.com`.
