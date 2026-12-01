@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 36" fill="none">
-    <rect x="0.5" y="0.5" width="163" height="35" fill="#1D1D20" stroke="#323237"/>
-    <rect x="10" y="10" width="16" height="16" rx="2" fill="#146EF5"/>
-    <path d="M12.5 14l2.2 7.5 2.1-5.2 1.8 5.2 2.4-7.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="34" y="22" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Webflow Enterprise</text>
-  </svg>
