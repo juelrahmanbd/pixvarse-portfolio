@@ -1,11 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CAREERS_VALUES, JOB_ROLES } from "@/data/company";
 import { BLOG_ARTICLES } from "@/data/resources";
+import { PIXVARSE_BRAND } from "@/data/brand";
 
-export const metadata = {
-  title: "Careers in Grafit | Grafit",
-  description: "Join our design, engineering, and growth team building for B2B tech category leaders.",
+export const metadata: Metadata = {
+  title: "Careers & Engineering Collaborations | Pixvarse",
+  description:
+    "Explore WordPress, Full-Stack Next.js/Laravel, UI/UX, and Technical SEO collaborations with Pixvarse in Dhaka, Bangladesh and remotely.",
+  alternates: { canonical: `${PIXVARSE_BRAND.siteUrl}/careers` },
 };
 
 export default function CareersPage() {
@@ -15,15 +19,15 @@ export default function CareersPage() {
       <section className="bg-[#171719] pt-36 pb-24 text-[#fafafa]">
         <div className="grafit-shell">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">
-            CAREERS IN GRAFIT
+            CAREERS AT PIXVARSE · {PIXVARSE_BRAND.location.display.toUpperCase()}
           </p>
           <h1 className="mt-4 text-4xl font-normal tracking-[-0.03em] sm:text-6xl">
-            Careers in Grafit
+            Build clean software with Pixvarse
           </h1>
 
           <div className="mt-14 border border-white/10 bg-[#1d1d21] p-8 sm:p-12">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
-              AT GRAFIT WE
+              OUR ENGINEERING STANDARDS
             </p>
             <div className="mt-6 space-y-3">
               {CAREERS_VALUES.map((v, i) => (
@@ -39,14 +43,14 @@ export default function CareersPage() {
             </div>
           </div>
 
-          {/* Open Positions */}
+          {/* Open Collaborations */}
           <div className="mt-20">
             <div className="flex items-end justify-between border-b border-white/10 pb-5">
               <h2 className="text-3xl font-normal tracking-tight sm:text-4xl">
-                Open positions
+                Open roles &amp; collaborations
               </h2>
               <span className="font-mono text-xs text-zinc-400">
-                [{JOB_ROLES.length} OPEN ROLES]
+                [{JOB_ROLES.length} ROLES]
               </span>
             </div>
 
@@ -69,7 +73,7 @@ export default function CareersPage() {
                     <p className="mt-4 text-sm leading-relaxed text-zinc-400">{job.intro}</p>
                   </div>
                   <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-white">
-                    <span>Apply now</span>
+                    <span>View role &amp; apply</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
@@ -85,10 +89,10 @@ export default function CareersPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
-                RESOURCES
+                INSIGHTS
               </p>
               <h2 className="mt-2 text-3xl font-normal tracking-tight">
-                Insights to help you succeed
+                Engineering guides from Pixvarse
               </h2>
             </div>
             <Link href="/blog" className="text-sm font-medium underline underline-offset-4">
@@ -100,12 +104,12 @@ export default function CareersPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="border border-black/10 bg-white p-6 transition-colors hover:border-black/30"
+                className="group border border-black/10 bg-white p-7 transition-colors hover:border-black/30"
               >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#5b5bf6]">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#5b5bf6]">
                   {post.tag}
                 </span>
-                <h3 className="mt-2 text-xl font-medium leading-snug">{post.title}</h3>
+                <h3 className="mt-3 text-xl font-medium group-hover:text-[#5b5bf6]">{post.title}</h3>
                 <p className="mt-2 text-sm text-zinc-600">{post.excerpt}</p>
               </Link>
             ))}

@@ -55,16 +55,16 @@ export function WhoWeAreAndServices() {
                         <span className="h-2 w-2 rounded-full bg-amber-400/80" />
                         <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
                       </div>
-                      <span className="font-mono text-[10px]">viktor.com</span>
+                      <span className="font-mono text-[10px]">wordpress-core.pixvarse.com</span>
                       <span className="w-6" />
                     </div>
                     {/* Before Dark Side */}
                     <div className="absolute inset-x-0 bottom-0 top-7 flex flex-col justify-center bg-[#171719] p-4 text-white">
-                      <div className="text-[9px] font-mono text-zinc-400">viktor.com</div>
+                      <div className="text-[9px] font-mono text-zinc-400">LEGACY BUILD</div>
                       <div className="mt-1.5 text-sm font-medium leading-tight">
-                        The first
+                        Heavy plugins &amp;
                         <br />
-                        AI coworker
+                        slow templates
                       </div>
                       <span className="mt-4 inline-block w-fit border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[8px] uppercase text-zinc-300">
                         BEFORE
@@ -77,12 +77,12 @@ export function WhoWeAreAndServices() {
                     >
                       <div className="flex h-full flex-col justify-between p-4">
                         <div>
-                          <div className="text-[9px] font-mono text-[#5b5bf6]">AFTER · +75% CVR</div>
+                          <div className="text-[9px] font-mono text-[#5b5bf6]">CUSTOM WORDPRESS</div>
                           <div className="mt-1.5 text-xs font-semibold leading-tight">
-                            Hire Viktor to run your workflows.
+                            Clean theme, ACF Pro, Divi 5 &amp; hardened speed.
                           </div>
                           <div className="mt-2 inline-block bg-[#171719] px-2 py-0.5 text-[9px] text-white">
-                            Get started
+                            Explore WP Core
                           </div>
                         </div>
                         <span className="self-end border border-black/15 bg-white px-2 py-0.5 font-mono text-[8px] uppercase">
@@ -96,7 +96,7 @@ export function WhoWeAreAndServices() {
                       max={78}
                       value={sliderPos}
                       onChange={(e) => setSliderPos(Number(e.target.value))}
-                      aria-label="Compare before and after website revamp"
+                      aria-label="Compare legacy template versus custom WordPress engineering"
                       className="absolute inset-0 z-10 h-full w-full cursor-ew-resize opacity-0"
                     />
                     <div
@@ -110,11 +110,11 @@ export function WhoWeAreAndServices() {
                   </div>
                 )}
 
-                {card.mockupType === "cro-analytics" && (
+                {card.mockupType === "cro-experiment" && (
                   <div className="grid h-full grid-cols-12 gap-3">
                     <div className="col-span-7 flex flex-col justify-between rounded-xs border border-black/15 bg-[#1e1e23] p-3.5 text-white shadow-md">
                       <div className="flex items-center justify-between font-mono text-[9px] text-zinc-400">
-                        <span>Campaign</span>
+                        <span>Stack</span>
                         <div className="flex border border-white/15">
                           {(["A", "B"] as const).map((v) => (
                             <button
@@ -132,35 +132,35 @@ export function WhoWeAreAndServices() {
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <div className="text-[9px] text-zinc-400">Reach</div>
-                          <div className="font-semibold">12,000</div>
+                          <div className="text-[9px] text-zinc-400">Frontend</div>
+                          <div className="font-semibold">Next.js</div>
                         </div>
                         <div>
-                          <div className="text-[9px] text-zinc-400">CTR</div>
+                          <div className="text-[9px] text-zinc-400">Backend</div>
                           <div className="font-semibold text-[#a5b4fc]">
-                            {activeVariant === "B" ? "3.2%" : "1.8%"}
+                            {activeVariant === "B" ? "Laravel" : "REST API"}
                           </div>
                         </div>
                       </div>
                       <div className="rounded-xs bg-gradient-to-r from-[#4f46e5] to-[#7c3aed] p-2.5">
                         <div className="text-xs font-medium leading-tight">
-                          One ping. Every app.
+                          Custom software &amp; APIs.
                         </div>
                         <div className="mt-1 flex items-center justify-between font-mono text-[8px] text-indigo-100">
-                          <span>Meta Ads</span>
-                          <span>120+ Variants</span>
+                          <span>Strict TS</span>
+                          <span>Clean MVC</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="col-span-5 flex flex-col justify-between rounded-xs border border-black/15 bg-[#1a1a1f] p-3 text-white shadow-md">
                       <div className="flex items-center justify-between font-mono text-[9px] text-zinc-400">
-                        <span>Analytics</span>
+                        <span>Vitals</span>
                         <BarChart3 strokeWidth={1.65} className="h-3.5 w-3.5 text-[#f59e0b]" />
                       </div>
                       <div>
-                        <div className="text-[9px] text-zinc-400">Users</div>
-                        <div className="text-base font-semibold">2,400</div>
+                        <div className="text-[9px] text-zinc-400">Architecture</div>
+                        <div className="text-sm font-semibold">Modular</div>
                       </div>
                       <svg viewBox="0 0 100 40" className="w-full">
                         <path
@@ -175,40 +175,40 @@ export function WhoWeAreAndServices() {
                         />
                       </svg>
                       <div className="flex items-center justify-between font-mono text-[8px] text-zinc-400">
-                        <span>GA4</span>
+                        <span>SSR / SSG</span>
                         <TrendingUp className="h-3 w-3 text-emerald-400" />
                       </div>
                     </div>
                   </div>
                 )}
 
-                {card.mockupType === "ads-landing" && (
+                {card.mockupType === "ads-alignment" && (
                   <div className="relative h-full w-full">
                     {/* Background clean landing browser */}
                     <div className="absolute right-0 bottom-0 h-44 w-52 rounded-xs border border-black/10 bg-white/95 p-3 shadow-md">
                       <div className="border-b border-black/10 pb-1 font-mono text-[8px] text-zinc-400">
-                        viktor.com
+                        pixvarse.com
                       </div>
                       <div className="mt-4 text-center text-xs font-medium text-[#171719]">
-                        One AI employee.
+                        Technical SEO &amp;
                         <br />
-                        Your entire tool stack.
+                        Conversion Architecture.
                       </div>
                       <div className="mx-auto mt-3 h-4 w-20 bg-zinc-200" />
                     </div>
-                    {/* Overlapping Meta Ad Card */}
+                    {/* Overlapping SEO / Growth Highlight Card */}
                     <div className="relative z-10 w-36 rounded-xs border border-black/15 bg-white shadow-xl">
                       <div className="bg-gradient-to-br from-[#6366f1] via-[#7c3aed] to-[#4f46e5] p-3 text-center text-white">
                         <div className="text-[10px] font-medium leading-tight">
-                          One hire. Connected to everything you run.
+                          Clean schema, fast LCP &amp; landing pages.
                         </div>
                         <div className="mt-2 inline-block rounded-full bg-white/20 px-2 py-0.5 text-[8px]">
-                          Book demo
+                          Technical SEO
                         </div>
                       </div>
                       <div className="flex items-center justify-between px-2.5 py-1.5 font-mono text-[8px] text-zinc-500">
-                        <span>Meta Ads</span>
-                        <span>Sponsored</span>
+                        <span>Core Vitals</span>
+                        <span>CRO Ready</span>
                       </div>
                     </div>
                   </div>

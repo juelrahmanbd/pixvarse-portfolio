@@ -1,29 +1,45 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SERVICE_PAGES } from "@/data/services";
+import { PIXVARSE_BRAND } from "@/data/brand";
 
-export const metadata = {
-  title: "Services | Grafit",
-  description: "Design, development, and growth services for B2B tech leaders.",
+export const metadata: Metadata = {
+  title: "Services — WordPress, Custom Web, Software & SEO | Pixvarse",
+  description:
+    "Explore Pixvarse digital engineering capabilities: flagship custom WordPress, Elementor, Divi 5 & WooCommerce development, Next.js/Laravel apps, UI/UX design, and Technical SEO.",
+  alternates: { canonical: `${PIXVARSE_BRAND.siteUrl}/services` },
 };
 
 export default function ServicesIndexPage() {
-  const groups = ["Design", "Development", "Growth"] as const;
+  const groups = ["WordPress", "Design", "Development", "Growth"] as const;
 
   return (
     <div className="bg-[#171719] pt-36 pb-24 text-[#fafafa]">
       <div className="grafit-shell">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">SERVICES</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-normal tracking-tight sm:text-6xl">
-          One embedded team across design, engineering, and growth.
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">
+          PIXVARSE SERVICE INVENTORY
+        </p>
+        <h1 className="mt-4 max-w-4xl text-4xl font-normal tracking-tight sm:text-6xl">
+          Flagship WordPress, custom web engineering, design, and growth under one partner.
         </h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">
+          Led by Founder &amp; CEO Juel Rahman in {PIXVARSE_BRAND.location.display}. Every service is preserved, structured around maintainable code, and engineered cleanly for long-term ownership.
+        </p>
 
         <div className="mt-16 space-y-16">
           {groups.map((cat) => (
             <div key={cat}>
-              <h2 className="border-b border-white/10 pb-3 font-mono text-xs uppercase tracking-widest text-zinc-400">
-                {cat}
-              </h2>
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h2 className="font-mono text-xs uppercase tracking-widest text-zinc-300">
+                  {cat === "WordPress" ? "FLAGSHIP: WORDPRESS & E-COMMERCE ECOSYSTEM" : cat}
+                </h2>
+                {cat === "WordPress" && (
+                  <span className="border border-[#818cf8]/40 bg-[#5b5bf6]/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#a5b4fc]">
+                    CORE STRENGTH
+                  </span>
+                )}
+              </div>
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {SERVICE_PAGES.filter((s) => s.category === cat).map((service) => (
                   <Link

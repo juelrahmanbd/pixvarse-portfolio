@@ -1,19 +1,13 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { FINAL_CTA_HOME, RESOURCES_HOME } from "@/data/homepage";
-import { GrafitButton } from "@/components/ui/GrafitButton";
-
-const CTA_LOGOS: Record<string, string> = {
-  viktor: "/assets/logos/clients/viktor.svg",
-  inven: "/assets/logos/clients/inven.svg",
-  clay: "/assets/logos/clients/clay.svg",
-  "{callstack}": "/assets/logos/clients/callstack.svg",
-};
+import { PIXVARSE_BRAND } from "@/data/brand";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
 export function ResourcesAndCtaSection() {
   return (
     <>
-      {/* Resources Bento matching ref-sec-resources.png */}
+      {/* Resources Bento */}
       <section className="bg-[#fafafa] py-24 text-[#171719] lg:py-32">
         <div className="grafit-shell">
           <div className="text-center">
@@ -40,11 +34,11 @@ export function ResourcesAndCtaSection() {
               </div>
               <div className="relative z-10">
                 <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-600">
-                  BLOG
+                  {RESOURCES_HOME.featuredPost.tag}
                 </span>
                 <div className="mt-2 flex items-end justify-between gap-4">
                   <p className="max-w-sm text-xl font-normal leading-snug text-[#171719]">
-                    Ideas for your next stage of growth, from the team building it.
+                    {RESOURCES_HOME.cards[0].title}
                   </p>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#171719] text-white transition-transform group-hover:translate-x-0.5">
                     <ArrowRight strokeWidth={1.65} className="h-4 w-4" />
@@ -55,23 +49,23 @@ export function ResourcesAndCtaSection() {
 
             {/* Right Stacked Cards */}
             <div className="flex flex-col gap-6 lg:col-span-6">
-              {/* Case Studies Card with laptop visual */}
+              {/* Showcases Card */}
               <Link
                 href="/case-studies"
                 className="group relative flex flex-1 flex-col justify-between overflow-hidden rounded-sm border border-black/10 bg-white p-8 transition-colors hover:border-black/30"
               >
                 <div className="max-w-xs">
                   <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-                    CASE STUDIES
+                    {RESOURCES_HOME.cards[1].label}
                   </span>
                   <h3 className="mt-3 text-xl font-normal leading-snug">
-                    See what we’ve built with category leaders.
+                    {RESOURCES_HOME.cards[1].title}
                   </h3>
                 </div>
                 <div className="mt-6 flex items-end justify-between gap-4">
                   <img
-                    src="/assets/mockups/case-callstack.svg"
-                    alt="Case study preview"
+                    src="/assets/mockups/pixvarse-wordpress-corporate.svg"
+                    alt="Pixvarse WordPress architecture preview"
                     width={240}
                     height={140}
                     loading="lazy"
@@ -83,25 +77,25 @@ export function ResourcesAndCtaSection() {
                 </div>
               </Link>
 
-              {/* Fundings Card with stacked funding cards */}
+              {/* WordPress & Custom Stack Card */}
               <Link
-                href="/fundraising"
+                href="/services/wordpress-development"
                 className="group relative flex flex-1 flex-col justify-between overflow-hidden rounded-sm border border-black/10 bg-white p-8 transition-colors hover:border-black/30"
               >
                 <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
                   <div className="sm:col-span-6">
                     <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-                      FUNDINGS
+                      WORDPRESS FLAGSHIP
                     </span>
                     <h3 className="mt-3 text-xl font-normal leading-snug">
-                      Rounds raised by the teams we build with.
+                      Custom themes, Elementor, Divi 5 &amp; WooCommerce.
                     </h3>
                   </div>
                   <div className="flex items-end justify-end gap-3 sm:col-span-6">
                     <div className="w-full max-w-[200px] border border-black/15 bg-[#171719] p-3 text-white shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
-                      <div className="font-mono text-[9px] text-zinc-400">{"{callstack}"}</div>
-                      <div className="mt-1 font-mono text-[9px] text-[#818cf8]">ACQUISITION</div>
-                      <div className="mt-1 text-xl font-normal">500M PLN</div>
+                      <div className="font-mono text-[9px] text-zinc-400">PIXVARSE CORE</div>
+                      <div className="mt-1 font-mono text-[9px] text-[#818cf8]">WORDPRESS</div>
+                      <div className="mt-1 text-lg font-normal">Clean &amp; Hardened</div>
                     </div>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#171719] text-white transition-transform group-hover:translate-x-0.5">
                       <ArrowRight strokeWidth={1.65} className="h-4 w-4" />
@@ -114,19 +108,19 @@ export function ResourcesAndCtaSection() {
         </div>
       </section>
 
-      {/* Final Dark CTA matching ref-sec-cta-footer.png */}
+      {/* Final Dark CTA */}
       <section className="relative overflow-hidden border-t border-white/10 bg-[#171719] py-24 text-center text-[#fafafa] lg:py-32">
-        {/* Subtle oversized geometric emblem outline background */}
+        {/* Subtle Hexagon Brand Emblem Background */}
         <svg
           viewBox="0 0 600 320"
           fill="none"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 mx-auto h-full w-full max-w-4xl opacity-[0.06]"
         >
-          <path
-            d="M120 40L300 160L120 280M480 40L300 160L480 280"
+          <polygon
+            points="300,30 430,105 430,215 300,290 170,215 170,105"
             stroke="#818cf8"
-            strokeWidth="24"
+            strokeWidth="18"
             strokeLinejoin="round"
           />
         </svg>
@@ -139,29 +133,47 @@ export function ResourcesAndCtaSection() {
           <h2 className="mx-auto mt-6 max-w-2xl text-4xl font-normal tracking-[-0.035em] text-white sm:text-[3.5rem] sm:leading-[1.08]">
             {FINAL_CTA_HOME.headline}
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-base text-zinc-400">
+          <p className="mx-auto mt-4 max-w-lg text-base text-zinc-400">
             {FINAL_CTA_HOME.subheadline}
           </p>
-          <div className="mt-8 flex justify-center">
-            <GrafitButton href={FINAL_CTA_HOME.ctaHref} variant="light">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <PixvarseButton href={FINAL_CTA_HOME.ctaHref} variant="light">
               {FINAL_CTA_HOME.ctaLabel}
-            </GrafitButton>
+            </PixvarseButton>
+            <a
+              href={PIXVARSE_BRAND.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white transition-colors hover:border-[#818cf8]"
+            >
+              <MessageCircle strokeWidth={1.65} className="h-4 w-4 text-emerald-400" />
+              <span>WhatsApp {PIXVARSE_BRAND.contact.whatsappDisplay}</span>
+            </a>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400">
+            <a href={PIXVARSE_BRAND.contact.mailtoPrimary} className="inline-flex items-center gap-1.5 hover:text-white">
+              <Mail strokeWidth={1.5} className="h-3.5 w-3.5 text-[#818cf8]" />
+              <span>{PIXVARSE_BRAND.contact.primaryEmail}</span>
+            </a>
+            <a href={PIXVARSE_BRAND.contact.mailtoSupport} className="inline-flex items-center gap-1.5 hover:text-white">
+              <Mail strokeWidth={1.5} className="h-3.5 w-3.5 text-zinc-500" />
+              <span>Support: {PIXVARSE_BRAND.contact.supportEmail}</span>
+            </a>
           </div>
 
           <div className="mt-14">
             <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-              TRUSTED BY
+              CORE ECOSYSTEMS WE BUILD WITH
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-8">
-              {FINAL_CTA_HOME.trustedLogos.map((logo) => (
-                <img
-                  key={logo}
-                  src={CTA_LOGOS[logo]}
-                  alt={logo}
-                  width={110}
-                  height={22}
-                  className="h-5 w-auto brightness-0 invert opacity-80"
-                />
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+              {FINAL_CTA_HOME.trustedLogos.map((stack) => (
+                <span
+                  key={stack}
+                  className="border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-zinc-300"
+                >
+                  {stack}
+                </span>
               ))}
             </div>
           </div>

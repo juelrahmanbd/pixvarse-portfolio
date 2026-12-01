@@ -5,22 +5,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Layers, TrendingUp, Zap } from "lucide-react";
 import { HERO_DATA, TRUSTED_LOGOS_GRID } from "@/data/homepage";
-import { GrafitButton } from "@/components/ui/GrafitButton";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { HeroCrystalCanvas } from "@/components/home/HeroCrystalCanvas";
 import { EASE_GRAFIT } from "@/lib/motion";
-
-const CLIENT_LOGO_SLUGS: Record<string, string> = {
-  "{callstack}": "/assets/logos/clients/callstack.svg",
-  viktor: "/assets/logos/clients/viktor.svg",
-  Juicebox: "/assets/logos/clients/juicebox.svg",
-  Attention: "/assets/logos/clients/attention.svg",
-  clay: "/assets/logos/clients/clay.svg",
-  inven: "/assets/logos/clients/inven.svg",
-  oneleet: "/assets/logos/clients/oneleet.svg",
-  EigenPal: "/assets/logos/clients/eigenpal.svg",
-  agenus: "/assets/logos/clients/agenus.svg",
-  gentrace: "/assets/logos/clients/gentrace.svg",
-};
 
 export function HeroSection() {
   const [activePill, setActivePill] = useState(0);
@@ -121,9 +108,9 @@ export function HeroSection() {
                 {HERO_DATA.subheadline}
               </p>
               <div className="mt-6">
-                <GrafitButton href={HERO_DATA.ctaHref} variant="light">
+                <PixvarseButton href={HERO_DATA.ctaHref} variant="light">
                   {HERO_DATA.ctaLabel}
-                </GrafitButton>
+                </PixvarseButton>
               </div>
             </motion.div>
           </div>
@@ -152,11 +139,11 @@ export function HeroSection() {
                   } ${idx === 0 || idx === 3 ? "border-r lg:border-r" : ""}`}
                 >
                   <img
-                    src={CLIENT_LOGO_SLUGS[item.name]}
+                    src={item.logoSrc}
                     alt={item.name}
-                    width={120}
-                    height={26}
-                    className="h-6 w-auto opacity-80 transition-opacity duration-200 group-hover:opacity-0"
+                    width={132}
+                    height={28}
+                    className="h-7 w-auto opacity-85 transition-opacity duration-200 group-hover:opacity-0"
                   />
                   <span className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#818cf8] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     {item.badge}
@@ -178,11 +165,11 @@ export function HeroSection() {
                 } ${idx % 2 === 0 ? "border-r lg:border-r" : ""}`}
               >
                 <img
-                  src={CLIENT_LOGO_SLUGS[item.name]}
+                  src={item.logoSrc}
                   alt={item.name}
-                  width={120}
-                  height={26}
-                  className="h-6 w-auto opacity-80 transition-opacity duration-200 group-hover:opacity-0"
+                  width={132}
+                  height={28}
+                  className="h-7 w-auto opacity-85 transition-opacity duration-200 group-hover:opacity-0"
                 />
                 <span className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#818cf8] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   {item.badge}

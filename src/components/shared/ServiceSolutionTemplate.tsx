@@ -4,17 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, X } from "lucide-react";
 import type { ServiceOrSolutionPage } from "@/data/services";
-import { TESTIMONIALS_HOME, TRUSTED_LOGOS_GRID } from "@/data/homepage";
+import { PARTNERSHIP_PILLARS_HOME, TRUSTED_LOGOS_GRID } from "@/data/homepage";
 import { CASE_STUDIES } from "@/data/work";
-import { GrafitButton } from "@/components/ui/GrafitButton";
+import { PIXVARSE_BRAND } from "@/data/brand";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { LocalVideoPlayer } from "@/components/shared/LocalVideoPlayer";
-
-const LOGO_SRC: Record<string, string> = {
-  "{callstack}": "/assets/logos/clients/callstack.svg",
-  viktor: "/assets/logos/clients/viktor.svg",
-  Juicebox: "/assets/logos/clients/juicebox.svg",
-  Attention: "/assets/logos/clients/attention.svg",
-};
 
 export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage }) {
   const [activeDeliverable, setActiveDeliverable] = useState(0);
@@ -31,7 +25,7 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
       : "bg-[#171719]";
 
   const currentDeliverable = data.deliverables[activeDeliverable] ?? data.deliverables[0];
-  const currentQuote = TESTIMONIALS_HOME[activeQuote] ?? TESTIMONIALS_HOME[0];
+  const currentPillar = PARTNERSHIP_PILLARS_HOME[activeQuote] ?? PARTNERSHIP_PILLARS_HOME[0];
 
   return (
     <div>
@@ -53,29 +47,29 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
               {data.kind === "solution" ? (
                 <div className="mb-6 grid grid-cols-2 gap-3">
                   <div className="border border-white/15 bg-[#171719]/80 p-4 backdrop-blur-md">
-                    <div className="font-mono text-[10px] text-[#818cf8]">PERFORMANCE</div>
-                    <div className="mt-2 text-2xl font-medium">98</div>
-                    <div className="text-[11px] text-zinc-400">Lighthouse Mobile</div>
+                    <div className="font-mono text-[10px] text-[#818cf8]">WORDPRESS + CORE</div>
+                    <div className="mt-2 text-xl font-medium">Custom &amp; Lean</div>
+                    <div className="text-[11px] text-zinc-400">Zero plugin bloat</div>
                   </div>
                   <div className="border border-white/15 bg-[#171719]/80 p-4 backdrop-blur-md">
-                    <div className="font-mono text-[10px] text-emerald-400">MIGRATION</div>
-                    <div className="mt-2 text-2xl font-medium">469 / 469</div>
-                    <div className="text-[11px] text-zinc-400">Redirects Mapped</div>
+                    <div className="font-mono text-[10px] text-emerald-400">SEO + VITALS</div>
+                    <div className="mt-2 text-xl font-medium">301 + Schema</div>
+                    <div className="text-[11px] text-zinc-400">Protected transitions</div>
                   </div>
                 </div>
               ) : null}
               <p className="text-base leading-relaxed text-zinc-200">{data.subheadline}</p>
               <div className="mt-6">
-                <GrafitButton href="/contact" variant="light">
+                <PixvarseButton href="/contact" variant="light">
                   {data.ctaLabel}
-                </GrafitButton>
+                </PixvarseButton>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Light Trusted Logo Grid */}
+      {/* Light Technology Ecosystem Strip */}
       <section className="border-b border-black/10 bg-[#fafafa] text-[#171719]">
         <div className="grafit-shell">
           <div className="grid grid-cols-2 border-x border-black/10 sm:grid-cols-5">
@@ -85,22 +79,22 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
                   key={item.name}
                   className="col-span-2 flex h-20 items-center justify-center border-b border-black/10 px-4 text-center font-mono text-[10px] uppercase tracking-widest text-zinc-500 sm:col-span-1 sm:border-r"
                 >
-                  SOME OF THE TEAMS WE’VE WORKED WITH
+                  CORE CAPABILITY STACK
                 </div>
               ) : (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`flex h-20 items-center justify-center border-b border-black/10 px-4 transition-colors hover:bg-neutral-100 ${
+                  className={`flex h-20 items-center justify-center border-b border-black/10 bg-[#171719]/[0.88] px-4 transition-colors hover:bg-[#171719] ${
                     idx < 4 ? "sm:border-r" : ""
                   } ${idx % 2 === 0 ? "border-r sm:border-r" : ""}`}
                 >
                   <img
-                    src={LOGO_SRC[item.name]}
+                    src={item.logoSrc}
                     alt={item.name}
-                    width={120}
-                    height={22}
-                    className="h-5 w-auto brightness-0 opacity-70 transition-opacity hover:opacity-100"
+                    width={132}
+                    height={28}
+                    className="h-6 w-auto opacity-90 transition-opacity hover:opacity-100"
                   />
                 </Link>
               )
@@ -115,11 +109,11 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
           <div className="grafit-shell">
             <div className="mb-6">
               <p className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-                LOCAL SHOWREEL PREVIEW
+                LOCAL MOTION REEL PREVIEW
               </p>
-              <h3 className="mt-2 text-2xl font-normal">Product motion in action</h3>
+              <h3 className="mt-2 text-2xl font-normal">Product motion &amp; UI engineering</h3>
             </div>
-            <LocalVideoPlayer title="Grafit Motion Engine // Local WebM Reel" />
+            <LocalVideoPlayer title="Pixvarse Motion & Interactive UI Reel" />
           </div>
         </section>
       )}
@@ -230,9 +224,9 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
               </div>
 
               <div className="mt-10 pt-4">
-                <GrafitButton href="/contact" variant="light">
-                  Book a discovery call
-                </GrafitButton>
+                <PixvarseButton href="/contact" variant="light">
+                  Book a consultation
+                </PixvarseButton>
               </div>
             </div>
           </div>
@@ -251,18 +245,18 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
             ))}
           </div>
 
-          {/* Traditional Retainer vs Grafit Comparison (for Solutions) */}
+          {/* Legacy Template Build vs Pixvarse Engineering (for Solutions) */}
           {data.kind === "solution" && (
             <div className="mt-16 grid grid-cols-1 border border-white/10 md:grid-cols-2">
               <div className="border-b border-white/10 bg-[#18181b] p-8 md:border-b-0 md:border-r">
                 <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
-                  TRADITIONAL AGENCY MODEL
+                  TYPICAL BLOATED BUILD
                 </p>
                 <ul className="mt-6 space-y-3 text-sm text-zinc-400">
                   {[
-                    "Static pages locked behind dev tickets",
-                    "No PostHog / funnel event ownership",
-                    "Separate vendors for ads vs landing pages",
+                    "Heavy multi-plugin themes hurting Core Web Vitals",
+                    "Account-manager layers isolating engineers",
+                    "Fragile live edits with no staging QA",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3">
                       <X strokeWidth={1.75} className="h-4 w-4 shrink-0 text-red-400" />
@@ -273,13 +267,13 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
               </div>
               <div className="bg-[#1e1e26] p-8">
                 <p className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-                  GRAFIT GROWTH SYSTEM
+                  PIXVARSE ENGINEERING SYSTEM
                 </p>
                 <ul className="mt-6 space-y-3 text-sm text-zinc-100">
                   {[
-                    "200+ modular blocks marketing ships in hours",
-                    "End-to-end conversion telemetry & weekly tests",
-                    "One senior pod across web, creative, and CRO",
+                    "Modular WordPress (ACF/Elementor/Divi 5) or Next.js blocks",
+                    "Direct senior engineering & founder collaboration",
+                    "Staging-verified security, schema & clean Git IP ownership",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3">
                       <Check strokeWidth={1.75} className="h-4 w-4 shrink-0 text-emerald-400" />
@@ -291,14 +285,14 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
             </div>
           )}
 
-          {/* Client Testimonial Switcher */}
+          {/* Partnership Standards Switcher */}
           <div className="mt-16 border border-white/10 bg-[#1d1d21] p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
               <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
-                CLIENT PROOF
+                PIXVARSE ENGINEERING PILLARS
               </span>
-              <div className="flex gap-2">
-                {TESTIMONIALS_HOME.map((t, idx) => (
+              <div className="flex flex-wrap gap-2">
+                {PARTNERSHIP_PILLARS_HOME.map((t, idx) => (
                   <button
                     key={t.id}
                     type="button"
@@ -309,34 +303,34 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
                         : "border-white/15 text-zinc-400 hover:text-white"
                     }`}
                   >
-                    {t.company}
+                    {t.tabLabel}
                   </button>
                 ))}
               </div>
             </div>
             <div className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <blockquote className="text-lg leading-relaxed text-zinc-100 lg:col-span-8">
-                “{currentQuote.quote}”
+                {currentPillar.quote}
                 <footer className="mt-4 text-xs text-zinc-400">
-                  — {currentQuote.author}, {currentQuote.role}
+                  — {currentPillar.author}, {currentPillar.role}
                 </footer>
               </blockquote>
               <div className="border border-white/10 bg-[#171719] p-6 text-center lg:col-span-4">
-                <div className="text-4xl font-normal text-white">{currentQuote.metricValue}</div>
-                <div className="mt-1 text-xs text-zinc-400">{currentQuote.metricLabel}</div>
+                <div className="text-3xl font-normal text-white">{currentPillar.metricValue}</div>
+                <div className="mt-1 text-xs text-zinc-400">{currentPillar.metricLabel}</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Related Case Studies Strip */}
+      {/* Related Architecture Showcases Strip */}
       <section className="border-b border-black/10 bg-[#fafafa] py-16 text-[#171719]">
         <div className="grafit-shell">
           <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-normal tracking-tight">Recent launches</h3>
+            <h3 className="text-2xl font-normal tracking-tight">Architecture showcases</h3>
             <Link href="/case-studies" className="text-xs font-medium underline underline-offset-4">
-              All case studies →
+              All demo showcases →
             </Link>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -347,8 +341,8 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
                 className="group border border-black/10 bg-white p-5 transition-colors hover:border-black/30"
               >
                 <img
-                  src={`/assets/mockups/case-${cs.slug}.svg`}
-                  alt={`${cs.brand} case study mockup`}
+                  src={cs.mockupImage}
+                  alt={`${cs.brand} architecture mockup`}
                   width={720}
                   height={420}
                   loading="lazy"
@@ -404,15 +398,22 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
       <section className="border-t border-white/10 bg-[#171719] py-20 text-center text-white">
         <div className="grafit-shell">
           <h3 className="text-3xl font-normal tracking-tight sm:text-5xl">
-            Ready to ship faster?
+            Let’s build something together.
           </h3>
           <p className="mx-auto mt-3 max-w-md text-sm text-zinc-400">
-            Tell us about your product and growth goals. We’ll reply within 24 hours.
+            Based in {PIXVARSE_BRAND.location.display}. Reach us directly at{" "}
+            <a href={PIXVARSE_BRAND.contact.mailtoPrimary} className="underline hover:text-white">
+              {PIXVARSE_BRAND.contact.primaryEmail}
+            </a>{" "}
+            or{" "}
+            <a href={PIXVARSE_BRAND.contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              WhatsApp {PIXVARSE_BRAND.contact.whatsappDisplay}
+            </a>.
           </p>
           <div className="mt-8 flex justify-center">
-            <GrafitButton href="/contact" variant="light">
-              Let’s talk growth
-            </GrafitButton>
+            <PixvarseButton href="/contact" variant="light">
+              Start your project
+            </PixvarseButton>
           </div>
         </div>
       </section>

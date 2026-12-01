@@ -1,10 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SOLUTION_PAGES } from "@/data/services";
+import { PIXVARSE_BRAND } from "@/data/brand";
 
-export const metadata = {
-  title: "Solutions | Grafit",
-  description: "End-to-end growth solutions for B2B tech teams.",
+export const metadata: Metadata = {
+  title: "Digital Solutions — WordPress Systems, Growth & Landing Pages | Pixvarse",
+  description:
+    "Explore end-to-end website, WordPress flagship, ongoing maintenance, SEO, and conversion landing-page solutions from Pixvarse.",
+  alternates: { canonical: `${PIXVARSE_BRAND.siteUrl}/solutions` },
 };
 
 export default function SolutionsIndexPage() {
@@ -13,7 +17,7 @@ export default function SolutionsIndexPage() {
       <div className="grafit-shell">
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">SOLUTIONS</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-normal tracking-tight sm:text-6xl">
-          Tailored growth systems built around your stage.
+          Tailored digital systems built around your stage.
         </h1>
 
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">

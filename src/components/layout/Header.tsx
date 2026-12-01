@@ -36,6 +36,7 @@ import {
   type NavServiceItem,
 } from "@/data/navigation";
 import { Crosshair } from "@/components/ui/Crosshair";
+import { PixvarseLogo } from "@/components/ui/PixvarseLogo";
 import { EASE_GRAFIT } from "@/lib/motion";
 
 type MenuKey = "Services" | "Our Work" | "Company" | "Resources" | null;
@@ -64,47 +65,8 @@ function ServiceIcon({ iconKey }: { iconKey: NavServiceItem["iconKey"] }) {
   );
 }
 
-export function GrafitLogo({ className = "h-[19px] w-auto" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-label="GRAFIT"
-    >
-      {/* G: chamfered octagonal C-form + inner elbow */}
-      <path
-        d="M17.2 6.8V4.2L13.8 0.8H5.6L1.2 5.2V15.4L4.4 18.6H12.2L16.8 14V11.2L14 8.8H9.2V11.4H14.1V13.3L11.2 16.2H4.1V6.1L6.8 3.4H14.1V6.8H17.2Z"
-        fill="currentColor"
-      />
-      {/* R */}
-      <path
-        d="M21.2 0.8H30.2C34.1 0.8 36.6 2.6 36.6 6.1C36.6 8.7 35.1 10.3 32.7 11L37.2 18.9H34.4L30 11.4H24V18.9H21.2V0.8ZM24 3.4V9H29.9C32.3 9 33.9 8.2 33.9 6.1C33.9 4 32.3 3.4 29.9 3.4H24Z"
-        fill="currentColor"
-      />
-      {/* A: chamfered arch A */}
-      <path
-        d="M46.6 0.8H52.8L56.6 4.4V8.5H53.9V3.6H47.6L42.2 8.2L40.3 6.4L46.6 0.8ZM40.4 12.6L44.1 8.9H52.9L56.6 12.6V18.9H53.9V11.5H43.1V18.9H40.4V12.6Z"
-        fill="currentColor"
-      />
-      {/* F */}
-      <path
-        d="M61.2 0.8H74.6V3.4H64V8.8H72.4V11.3H64V18.9H61.2V0.8Z"
-        fill="currentColor"
-      />
-      {/* I */}
-      <path d="M77.6 0.8H80.4V18.9H77.6V0.8Z" fill="currentColor" />
-      {/* T: chamfered right corner + top-right accent */}
-      <path
-        d="M83.2 0.8H88.9L92.5 4.4V18.9H89.8V3.6H83.2V0.8ZM92.5 0.8H99.2V3.4H92.5V0.8Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
 const LIGHT_HEADER_PREFIXES = [
+  "/about",
   "/case-studies",
   "/blog",
   "/clients",
@@ -240,9 +202,9 @@ export function Header() {
                 href="/"
                 onClick={closeAll}
                 className="relative z-20 flex items-center py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5b5bf6]"
-                aria-label="Grafit Homepage"
+                aria-label="Pixvarse Homepage"
               >
-                <GrafitLogo className="h-[18px] w-auto" />
+                <PixvarseLogo tone={isLightHeader ? "dark" : "light"} />
               </Link>
 
               {/* Desktop Nav Triggers (Hover + Click + Keyboard) */}
@@ -289,18 +251,18 @@ export function Header() {
                   className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider opacity-85 transition-opacity hover:opacity-100"
                 >
                   <span className="status-pulse-dot inline-block h-2 w-2 rounded-full bg-[#7c7cf9]" />
-                  <span>AVAILABLE FOR Q4</span>
+                  <span>DHAKA · GLOBAL</span>
                 </Link>
                 <Link
                   href="/contact"
                   onClick={closeAll}
-                  className={`inline-flex h-10 items-center justify-center px-5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b5bf6] ${
+                  className={`inline-flex h-10 items-center justify-center px-5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b5bf6] ${
                     isLightHeader
                       ? "bg-[#171719] text-[#fafafa] hover:bg-[#27272a]"
                       : "bg-[#fafafa] text-[#171719] hover:bg-white"
                   }`}
                 >
-                  Let’s talk growth
+                  Let’s build together
                 </Link>
               </div>
 
@@ -418,7 +380,7 @@ export function Header() {
                       </div>
                       <div className="col-span-8">
                         <div className="border-b border-black/10 px-6 py-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                          FEATURED CASE STUDY
+                          FEATURED ARCHITECTURE SHOWCASE
                         </div>
                         <div className="p-4">
                           <Link
@@ -429,9 +391,9 @@ export function Header() {
                             <div className="col-span-7 flex flex-col justify-between p-6">
                               <div className="flex items-center gap-3">
                                 <img
-                                  src="/assets/logos/clients/viktor.svg"
-                                  alt="Viktor"
-                                  className="h-5 w-auto brightness-0 invert"
+                                  src="/assets/logos/tech/wordpress.svg"
+                                  alt="WordPress Flagship"
+                                  className="h-6 w-auto"
                                 />
                                 <div className="flex gap-1.5">
                                   {OUR_WORK_MEGA_MENU.featuredCaseStudy.tags.map((t) => (
@@ -471,12 +433,12 @@ export function Header() {
                     >
                       <div className="relative col-span-3">
                         <div className="relative border-b border-black/10 px-6 py-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                          GRAFIT
+                          PIXVARSE
                           <Crosshair size={10} className="absolute -bottom-[5px] -right-[5px] z-10 text-zinc-400" />
                         </div>
                         <ul className="space-y-1 p-4">
                           {COMPANY_MEGA_MENU.companyLinks.map((item) => {
-                            const Icon = item.iconKey === "compass" ? Compass : FileText;
+                            const Icon = item.iconKey === "compass" ? Compass : item.iconKey === "users" ? Users : item.iconKey === "sparkles" ? Sparkles : FileText;
                             return (
                               <li key={item.href}>
                                 <Link
@@ -514,13 +476,13 @@ export function Header() {
                       </div>
                       <div className="col-span-5">
                         <div className="border-b border-black/10 px-6 py-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                          MEET OUR TEAM
+                          PIXVARSE PRACTICE MAP
                         </div>
                         <div className="p-4">
                           <div className="relative h-56 w-full overflow-hidden border border-black/10 bg-[#171719]">
                             <img
                               src="/assets/illustrations/team-studio-map.svg"
-                              alt="Grafit multidisciplinary team architecture"
+                              alt="Pixvarse digital engineering practice map"
                               className="h-full w-full object-cover"
                             />
                             {COMPANY_MEGA_MENU.teamHotspots.map((spot, idx) => (
@@ -616,7 +578,7 @@ export function Header() {
                       </div>
                       <div className="col-span-4">
                         <div className="border-b border-black/10 px-6 py-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                          LATEST FUNDRAISING
+                          FLAGSHIP TRACKS
                         </div>
                         <div className="divide-y divide-black/10">
                           {RESOURCES_MEGA_MENU.latestFundraising.map((item) => (
@@ -813,14 +775,14 @@ export function Header() {
               <div className="pt-6">
                 <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-600">
                   <span className="status-pulse-dot inline-block h-2 w-2 rounded-full bg-[#5b5bf6]" />
-                  <span>AVAILABLE FOR Q4</span>
+                  <span>DHAKA, BANGLADESH · SERVING GLOBALLY</span>
                 </div>
                 <Link
                   href="/contact"
                   onClick={closeAll}
                   className="flex w-full items-center justify-center bg-[#171719] px-6 py-4 text-sm font-medium text-white"
                 >
-                  Let’s talk growth →
+                  Let’s build together →
                 </Link>
               </div>
             </div>

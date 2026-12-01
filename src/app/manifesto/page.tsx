@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { Check, X } from "lucide-react";
 import { MANIFESTO_SECTIONS } from "@/data/company";
-import { GrafitButton } from "@/components/ui/GrafitButton";
+import { PIXVARSE_BRAND } from "@/data/brand";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
 export default function ManifestoPage() {
   const [progress, setProgress] = useState(0);
@@ -28,21 +29,23 @@ export default function ManifestoPage() {
       </div>
 
       <div className="grafit-shell max-w-5xl">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#818cf8]">MANIFESTO</p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#818cf8]">
+          PIXVARSE ENGINEERING MANIFESTO
+        </p>
         <h1 className="mt-5 text-4xl font-normal leading-[1.06] tracking-[-0.035em] text-white sm:text-6xl">
-          The next era of websites.
+          Clean websites without bloat.
           <br />
-          Agent-native + context-aware.
+          WordPress &amp; software engineered right.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
-          Built from your product context. Operated with AI agents under human taste. Engineered so marketing ships at the speed of your product team.
+          Founded by {PIXVARSE_BRAND.founder.name} in {PIXVARSE_BRAND.location.display} to deliver fast, maintainable digital platforms built around real business goals.
         </p>
 
         {/* System Architecture Diagram */}
         <div className="mt-12 border border-white/15 bg-[#111114] p-3">
           <img
             src="/assets/services/ai-native-architecture.svg"
-            alt="Agent-native and context-aware website system diagram"
+            alt="Pixvarse digital platform architecture diagram"
             width={640}
             height={360}
             className="w-full object-cover"
@@ -53,13 +56,13 @@ export default function ManifestoPage() {
         <div className="mt-12 grid grid-cols-1 border border-white/10 md:grid-cols-2">
           <div className="border-b border-white/10 bg-[#18181c] p-8 md:border-b-0 md:border-r">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
-              LEGACY BROCHURE WEBSITES
+              TYPICAL BLOATED BUILDS
             </p>
             <ul className="mt-6 space-y-3 text-sm text-zinc-400">
               {[
-                "Context scattered across Notion, Slack, and decks",
-                "Six-week dev relay for every new campaign page",
-                "Zero machine-readable product clarity for AI search",
+                "Heavy multipurpose themes with 30+ conflicting plugins",
+                "Multiple non-technical handoff layers slowing feedback",
+                "Neglected security updates, poor mobile speed & broken schema",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <X strokeWidth={1.75} className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
@@ -70,13 +73,13 @@ export default function ManifestoPage() {
           </div>
           <div className="bg-[#1e1e26] p-8">
             <p className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-              AGENT-NATIVE WEB SYSTEM
+              PIXVARSE STANDARD
             </p>
             <ul className="mt-6 space-y-3 text-sm text-zinc-100">
               {[
-                "Product context wired directly into structured CMS blocks",
-                "Weekly experiments & landing pages shipped in hours",
-                "Built for both human buyers and AI answer engines",
+                "Custom WordPress, Elementor/Divi 5 systems, Next.js & Laravel",
+                "Direct senior execution led by Founder & CEO Juel Rahman",
+                "Hardened security, Core Web Vitals speed & clean JSON-LD SEO",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <Check strokeWidth={1.75} className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
@@ -109,15 +112,15 @@ export default function ManifestoPage() {
 
         <div className="mt-20 border border-white/15 bg-[#1d1d21] p-8 sm:p-12">
           <p className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-            BUILD THE NEXT SYSTEM
+            BUILD WITH PIXVARSE
           </p>
           <h2 className="mt-3 text-3xl font-normal tracking-tight">
-            Ready to turn your website into an agent-native growth asset?
+            Ready to build a faster, cleaner website or custom platform?
           </h2>
           <div className="mt-6">
-            <GrafitButton href="/contact" variant="light">
-              Let’s talk growth
-            </GrafitButton>
+            <PixvarseButton href="/contact" variant="light">
+              Let&apos;s build together
+            </PixvarseButton>
           </div>
         </div>
       </div>

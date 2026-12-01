@@ -1,38 +1,33 @@
-export const metadata = {
-  title: "Privacy Policy | Grafit Local Recreation",
-  description: "Privacy policy and local data handling disclosure for the Grafit local recreation.",
+import type { Metadata } from "next";
+import { PIXVARSE_BRAND } from "@/data/brand";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Pixvarse",
+  description:
+    "Privacy policy and inquiry data handling notice for Pixvarse, a digital development agency in Dhaka, Bangladesh.",
+  alternates: { canonical: `${PIXVARSE_BRAND.siteUrl}/privacy-policy` },
 };
 
 const SECTIONS = [
   {
     id: "s1",
-    title: "§1 Definitions",
-    body: "This local frontend recreation operates exclusively on localhost for design, engineering, and visual fidelity research. Any references to Administrator or Service apply strictly as placeholder demonstration structures.",
+    title: "1. Agency Identity & Scope",
+    body: `This Privacy Policy governs pixvarse.com, operated by Pixvarse (founded by Juel Rahman in Dhaka, Bangladesh). For privacy questions, contact ${PIXVARSE_BRAND.contact.primaryEmail} or ${PIXVARSE_BRAND.contact.supportEmail}.`,
   },
   {
     id: "s2",
-    title: "§2 Data Protection Inspector",
-    body: "No personal data is collected, stored on remote servers, or transmitted externally by this local application.",
+    title: "2. Information You Provide",
+    body: "When you contact Pixvarse via email, WhatsApp, or project inquiry forms, only the details you voluntarily submit (name, email address, company name, scope, and project notes) are used to evaluate and respond to your inquiry.",
   },
   {
     id: "s3",
-    title: "§3 Types of Cookies",
-    body: "Only local browser storage (localStorage) is used to persist your demonstrated Cookie Settings preference (Essential, Analytics Simulation, Marketing Simulation).",
+    title: "3. Browser Cookies & Preferences",
+    body: "Pixvarse stores your cookie consent preferences (Essential, Analytics, Marketing) locally in your browser's storage. No third-party ad trackers are loaded automatically.",
   },
   {
     id: "s4",
-    title: "§4 Data storage security",
-    body: "All forms on Contact, Careers, and Newsletter pages validate locally in browser state and display simulated confirmation feedback without network submission.",
-  },
-  {
-    id: "s5",
-    title: "§5 Purposes for which Cookie files are used",
-    body: "Local preference flags demonstrate consent banner and Cookie Settings modal behavior.",
-  },
-  {
-    id: "s6",
-    title: "§6 Purposes of personal data processing",
-    body: "No live CRM, HubSpot, or third-party tracking endpoints are connected in this local development build.",
+    title: "4. Contact Form Dispatch Notice",
+    body: "Our contact page validates your inquiry on the client and provides direct mailto (contact@pixvarse.com) and WhatsApp (+880 1304555973) handoff links until a dedicated server mailer endpoint is connected.",
   },
 ];
 
@@ -43,7 +38,7 @@ export default function PrivacyPolicyPage() {
         <p className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">LEGAL</p>
         <h1 className="mt-4 text-4xl font-normal tracking-tight sm:text-6xl">Privacy Policy</h1>
         <p className="mt-4 text-sm text-zinc-400">
-          Last updated: 2026 · Local Research Environment Disclosure
+          Pixvarse · {PIXVARSE_BRAND.location.display} · {PIXVARSE_BRAND.contact.primaryEmail}
         </p>
 
         <div className="mt-12 space-y-10 border-t border-white/10 pt-10">

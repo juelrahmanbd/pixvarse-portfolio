@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
-import { SAAS_CATEGORIES, SAAS_SHOWCASE_ITEMS } from "@/data/resources";
-import { GrafitButton } from "@/components/ui/GrafitButton";
+import { SHOWCASE_CATEGORIES, SAAS_SHOWCASE_ITEMS } from "@/data/resources";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
 const PAGE_SIZE = 9;
 
@@ -30,14 +30,14 @@ export default function SaasShowcasePage() {
     <div>
       <section className="bg-[#171719] pt-36 pb-24 text-[#fafafa]">
         <div className="grafit-shell">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">
-            SAAS SHOWCASE
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">
+            TECHNOLOGY &amp; ARCHITECTURE SHOWCASE
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-normal tracking-[-0.03em] sm:text-6xl">
-            200 Best Webflow SaaS Websites
+            Pixvarse Stack &amp; Capability Directory
           </h1>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-zinc-400">
-            We have selected a collection of top Webflow websites and compiled essential design, stack, and positioning patterns for B2B marketers.
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-400">
+            Browse the platforms, WordPress builders, custom software frameworks, SEO systems, and automation tools Pixvarse engineers in production.
           </p>
 
           {/* Categories + Search */}
@@ -67,8 +67,8 @@ export default function SaasShowcasePage() {
                       setQuery(e.target.value);
                       setPage(1);
                     }}
-                    placeholder="Filter showcase..."
-                    aria-label="Search SaaS showcase"
+                    placeholder="Filter capabilities..."
+                    aria-label="Search architecture showcase"
                     className="w-full border border-white/15 bg-[#1d1d21] py-1.5 pl-8 pr-3 text-xs text-white outline-none focus:border-[#818cf8]"
                   />
                 </div>
@@ -76,7 +76,7 @@ export default function SaasShowcasePage() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {["All", ...SAAS_CATEGORIES].map((cat) => (
+              {SHOWCASE_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
@@ -86,7 +86,7 @@ export default function SaasShowcasePage() {
                   }}
                   className={`cursor-pointer border px-3.5 py-2 text-xs transition-colors ${
                     category === cat
-                      ? "border-white bg-white text-[#171719] font-medium"
+                      ? "border-white bg-white font-medium text-[#171719]"
                       : "border-white/15 bg-transparent text-zinc-300 hover:border-white/40"
                   }`}
                 >
@@ -104,29 +104,18 @@ export default function SaasShowcasePage() {
                 href={`/saas-showcase/${item.slug}`}
                 className="group flex flex-col border border-white/10 bg-[#1d1d21] transition-colors hover:border-[#818cf8]"
               >
-                {/* Mockup Preview Card */}
-                <div className="relative h-52 overflow-hidden border-b border-white/10 bg-white p-5 text-[#171719]">
+                {/* Preview Card */}
+                <div className="relative flex h-44 flex-col justify-between overflow-hidden border-b border-white/10 bg-white p-5 text-[#171719]">
                   <div className="flex items-center justify-between border-b border-black/10 pb-2 text-[10px] text-zinc-500">
-                    <span className="font-mono">{item.slug}.io</span>
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: item.accent }}
-                    />
+                    <span className="font-mono">{item.website}</span>
+                    <span className="h-2 w-2 rounded-full bg-[#5b5bf6]" />
                   </div>
-                  <div className="mt-4">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#5b5bf6]">
                       {item.category}
                     </div>
-                    <div className="mt-1.5 text-lg font-medium leading-snug text-[#171719]">
+                    <div className="mt-1.5 text-base font-medium leading-snug text-[#171719]">
                       {item.tagline}
-                    </div>
-                    <div className="mt-4 flex gap-1.5">
-                      <span className="bg-[#171719] px-2.5 py-1 text-[10px] text-white">
-                        Get started
-                      </span>
-                      <span className="border border-black/15 px-2.5 py-1 text-[10px]">
-                        Book demo
-                      </span>
                     </div>
                   </div>
                 </div>
@@ -137,13 +126,9 @@ export default function SaasShowcasePage() {
                     <h2 className="text-base font-medium text-white group-hover:text-[#818cf8]">
                       {item.name}
                     </h2>
-                    <div className="mt-1 flex flex-wrap gap-1.5">
-                      {item.stack.map((s) => (
-                        <span key={s} className="font-mono text-[10px] text-zinc-400">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
+                    <span className="mt-1 block font-mono text-[10px] text-zinc-400">
+                      Pixvarse Capability Track
+                    </span>
                   </div>
                   <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-white" />
                 </div>
@@ -151,7 +136,7 @@ export default function SaasShowcasePage() {
             ))}
           </div>
 
-          {/* Local Pagination */}
+          {/* Pagination */}
           {totalPages > 1 && (
             <div className="mt-12 flex items-center justify-center gap-2">
               {Array.from({ length: totalPages }).map((_, idx) => {
@@ -179,12 +164,12 @@ export default function SaasShowcasePage() {
       <section className="bg-[#fafafa] py-20 text-center text-[#171719]">
         <div className="grafit-shell">
           <h2 className="text-3xl font-normal tracking-tight sm:text-5xl">
-            Fast-track your launch and growth
+            Let&apos;s build something together
           </h2>
           <div className="mt-8 flex justify-center">
-            <GrafitButton href="/contact" variant="dark">
-              Let’s talk growth
-            </GrafitButton>
+            <PixvarseButton href="/contact" variant="dark">
+              Start your project
+            </PixvarseButton>
           </div>
         </div>
       </section>

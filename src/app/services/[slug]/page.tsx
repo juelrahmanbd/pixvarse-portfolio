@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { SERVICE_PAGES } from "@/data/services";
+import { PIXVARSE_BRAND } from "@/data/brand";
 import { ServiceSolutionTemplate } from "@/components/shared/ServiceSolutionTemplate";
 
 export function generateStaticParams() {
@@ -9,8 +10,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const item = SERVICE_PAGES.find((s) => s.slug === slug);
-  if (!item) return { title: "Service | Grafit" };
-  return { title: `${item.eyebrow} | Grafit`, description: item.subheadline };
+  if (!item) return { title: "Service | Pixvarse" };
+  return {
+    title: `${item.headline} | Pixvarse`,
+    description: item.subheadline,
+    alternates: { canonical: `${PIXVARSE_BRAND.siteUrl}/services/${item.slug}` },
+  };
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {

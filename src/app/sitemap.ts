@@ -3,11 +3,13 @@ import { SERVICE_PAGES, SOLUTION_PAGES } from "@/data/services";
 import { CASE_STUDIES, PROJECTS_LIST } from "@/data/work";
 import { JOB_ROLES } from "@/data/company";
 import { BLOG_ARTICLES, SAAS_SHOWCASE_ITEMS } from "@/data/resources";
+import { PIXVARSE_BRAND } from "@/data/brand";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = PIXVARSE_BRAND.siteUrl;
   const staticRoutes = [
     "",
+    "/about",
     "/services",
     "/solutions",
     "/case-studies",

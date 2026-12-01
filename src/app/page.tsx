@@ -3,7 +3,8 @@ import { WhoWeAreAndServices } from "@/components/home/WhoWeAreAndServices";
 import { SuccessStoriesSection } from "@/components/home/SuccessStoriesSection";
 import { GrowthEngineSticky } from "@/components/home/GrowthEngineSticky";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { WhyGrafitSection } from "@/components/home/WhyGrafitSection";
+import { WhyPixvarseSection } from "@/components/home/WhyPixvarseSection";
+import { FounderSection } from "@/components/home/FounderSection";
 import { OurApproachSection } from "@/components/home/OurApproachSection";
 import { ResourcesAndCtaSection } from "@/components/home/ResourcesAndCtaSection";
 
@@ -15,7 +16,8 @@ export default function HomePage() {
       <SuccessStoriesSection />
       <GrowthEngineSticky />
       <TestimonialsSection />
-      <WhyGrafitSection />
+      <WhyPixvarseSection />
+      <FounderSection />
       <OurApproachSection />
       <ResourcesAndCtaSection />
     </>

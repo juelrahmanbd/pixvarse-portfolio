@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PROJECTS_LIST } from "@/data/work";
-import { GrafitButton } from "@/components/ui/GrafitButton";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
-const DELIVERABLE_FILTERS = ["All", "Web Design", "Webflow", "Branding", "CRO", "Ads", "Migration"] as const;
+const CATEGORY_FILTERS = ["All", "WordPress", "Web Applications", "E-commerce", "Business Websites", "Custom Software"] as const;
 
 export default function ProjectsPage() {
   const [filter, setFilter] = useState<string>("All");
@@ -14,21 +14,24 @@ export default function ProjectsPage() {
   const filtered =
     filter === "All"
       ? PROJECTS_LIST
-      : PROJECTS_LIST.filter((p) =>
-          p.deliverables.some((d) => d.toLowerCase().includes(filter.toLowerCase()))
-        );
+      : PROJECTS_LIST.filter((p) => p.category === filter);
 
   return (
     <div className="bg-[#171719] pt-36 pb-24 text-[#fafafa]">
       <div className="grafit-shell">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">PROJECTS</p>
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">
+          CAPABILITY PORTFOLIO // DEMO SHOWCASES
+        </p>
         <h1 className="mt-4 max-w-3xl text-4xl font-normal tracking-[-0.03em] sm:text-6xl">
-          Where strategy meets results
+          Architecture built across WordPress &amp; modern web stacks
         </h1>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400">
+          Sample builds showcasing Pixvarse architecture across WordPress, Elementor, Divi 5, WooCommerce, Next.js, and Laravel. Approved client launches can be added directly via <code className="text-zinc-200">src/data/work.ts</code>.
+        </p>
 
-        {/* Deliverable Filters */}
+        {/* Category Filters */}
         <div className="mt-10 flex flex-wrap gap-2 border-b border-white/10 pb-8">
-          {DELIVERABLE_FILTERS.map((f) => (
+          {CATEGORY_FILTERS.map((f) => (
             <button
               key={f}
               type="button"
@@ -53,28 +56,24 @@ export default function ProjectsPage() {
               className="group flex flex-col justify-between border border-white/10 bg-[#1d1d21] p-6 transition-all hover:border-[#818cf8]"
             >
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-lg font-semibold text-white">{project.name}</span>
-                  <span className="font-mono text-[11px] text-[#818cf8]">{project.impact}</span>
+                  <span className="shrink-0 font-mono text-[10px] text-[#818cf8]">{project.category}</span>
                 </div>
-                <div
-                  className="my-5 flex h-36 items-end border border-white/10 p-4"
-                  style={{
-                    background: `radial-gradient(circle at 80% 20%, ${project.accent}33, #141417 80%)`,
-                  }}
-                >
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                    {project.industry} · {project.year}
+                <div className="my-5 flex h-32 flex-col justify-between border border-white/10 bg-[radial-gradient(circle_at_80%_20%,rgba(91,91,246,0.22),#141417_80%)] p-4">
+                  <span className="inline-block w-fit border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-zinc-300">
+                    DEMO SPECIMEN
                   </span>
+                  <span className="font-mono text-[11px] text-zinc-300">{project.resultMetric}</span>
                 </div>
-                <h2 className="text-lg font-normal leading-snug text-zinc-100 group-hover:text-white">
-                  {project.headline}
-                </h2>
+                <p className="text-sm leading-relaxed text-zinc-300 group-hover:text-white">
+                  {project.summary}
+                </p>
               </div>
 
               <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
                 <div className="flex flex-wrap gap-1.5">
-                  {project.deliverables.map((d) => (
+                  {project.services.map((d) => (
                     <span
                       key={d}
                       className="border border-white/10 px-2 py-0.5 font-mono text-[10px] text-zinc-400"
@@ -90,11 +89,11 @@ export default function ProjectsPage() {
         </div>
 
         <div className="mt-20 border-t border-white/10 pt-14 text-center">
-          <h2 className="text-3xl font-normal tracking-tight">Want results like these?</h2>
+          <h2 className="text-3xl font-normal tracking-tight">Planning your own platform?</h2>
           <div className="mt-6 flex justify-center">
-            <GrafitButton href="/contact" variant="light">
+            <PixvarseButton href="/contact" variant="light">
               Start a project
-            </GrafitButton>
+            </PixvarseButton>
           </div>
         </div>
       </div>

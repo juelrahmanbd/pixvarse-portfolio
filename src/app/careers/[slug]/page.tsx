@@ -3,9 +3,10 @@
 import { use, useState } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Mail } from "lucide-react";
 import { JOB_ROLES } from "@/data/company";
-import { GrafitButton } from "@/components/ui/GrafitButton";
+import { PIXVARSE_BRAND } from "@/data/brand";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
 export default function CareerDetailPage({
   params,
@@ -28,6 +29,12 @@ export default function CareerDetailPage({
     setSubmitted(true);
   };
 
+  const mailtoApply = `${PIXVARSE_BRAND.contact.mailtoPrimary}?subject=${encodeURIComponent(
+    `[Pixvarse Application] ${job.title} — ${name}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nPortfolio / GitHub: ${portfolio}\n\nNotes:\n${note}`
+  )}`;
+
   return (
     <div className="bg-[#171719] pt-36 pb-24 text-[#fafafa]">
       <div className="grafit-shell">
@@ -36,7 +43,7 @@ export default function CareerDetailPage({
           className="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to all open positions</span>
+          <span>Back to all roles</span>
         </Link>
 
         <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -58,7 +65,7 @@ export default function CareerDetailPage({
 
             <div>
               <h2 className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-                01 Your role & day-to-day
+                01 Responsibilities
               </h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
                 {job.responsibilities.map((r) => (
@@ -71,7 +78,7 @@ export default function CareerDetailPage({
 
             <div>
               <h2 className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-                02 Skills required
+                02 Required skills
               </h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
                 {job.requirements.map((r) => (
@@ -84,7 +91,7 @@ export default function CareerDetailPage({
 
             <div>
               <h2 className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-                03 What you get
+                03 Collaboration benefits
               </h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
                 {job.benefits.map((b) => (
@@ -97,106 +104,89 @@ export default function CareerDetailPage({
 
             <div>
               <h2 className="font-mono text-xs uppercase tracking-widest text-[#818cf8]">
-                04 The recruitment process
+                04 Review steps
               </h2>
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <ol className="mt-4 space-y-2.5 font-mono text-xs text-zinc-300">
                 {job.process.map((step) => (
-                  <div key={step} className="border border-white/10 bg-[#1d1d21] p-4 text-sm">
-                    {step}
-                  </div>
+                  <li key={step}>{step}</li>
                 ))}
-              </div>
+              </ol>
             </div>
           </div>
 
-          {/* Right Simulated Local Application Form */}
+          {/* Right Application Card */}
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28 border border-white/15 bg-[#1d1d21] p-7">
-              <h2 className="text-xl font-normal">Apply for {job.title}</h2>
-              <p className="mt-1 text-xs text-zinc-400">
-                Local demonstration application form — submissions remain on-device.
+            <div className="border border-white/15 bg-[#1d1d21] p-7 lg:sticky lg:top-28">
+              <h2 className="text-2xl font-normal">Apply for {job.title}</h2>
+              <p className="mt-2 text-xs text-zinc-400">
+                Send your GitHub, WordPress builds, or portfolio directly to {PIXVARSE_BRAND.contact.primaryEmail}.
               </p>
 
               {submitted ? (
-                <div className="mt-6 border border-emerald-500/30 bg-emerald-500/10 p-5">
-                  <div className="flex items-center gap-2 text-emerald-400">
-                    <CheckCircle2 className="h-5 w-5" />
-                    <span className="text-sm font-medium">Simulated application received</span>
+                <div className="mt-6 border border-emerald-500/30 bg-emerald-500/10 p-5 text-sm">
+                  <div className="flex items-center gap-2 font-medium text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4" />
+                    <span>Application Brief Ready</span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
-                    Thank you, {name}. Your local demo application for {job.title} was validated successfully (no external data sent).
+                  <p className="mt-2 text-xs text-zinc-300">
+                    Thank you, {name}. Click below to send your application directly to {PIXVARSE_BRAND.contact.primaryEmail}:
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setName("");
-                      setEmail("");
-                      setPortfolio("");
-                      setNote("");
-                    }}
-                    className="mt-4 cursor-pointer text-xs text-white underline underline-offset-4"
+                  <a
+                    href={mailtoApply}
+                    className="mt-4 inline-flex items-center gap-2 bg-white px-4 py-2 text-xs font-medium text-[#171719]"
                   >
-                    Submit another demo entry
-                  </button>
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>Email Application Now</span>
+                  </a>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                   <div>
-                    <label htmlFor="cand-name" className="block text-xs text-zinc-300">
-                      Full name*
-                    </label>
+                    <label className="block text-xs text-zinc-300" htmlFor="app-name">Full name*</label>
                     <input
-                      id="cand-name"
+                      id="app-name"
+                      type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Alex Kowalski"
                       className="mt-1.5 w-full border border-white/15 bg-[#171719] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#818cf8]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cand-email" className="block text-xs text-zinc-300">
-                      Email*
-                    </label>
+                    <label className="block text-xs text-zinc-300" htmlFor="app-email">Email*</label>
                     <input
-                      id="cand-email"
+                      id="app-email"
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="alex@example.com"
                       className="mt-1.5 w-full border border-white/15 bg-[#171719] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#818cf8]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cand-portfolio" className="block text-xs text-zinc-300">
-                      Portfolio / LinkedIn URL
-                    </label>
+                    <label className="block text-xs text-zinc-300" htmlFor="app-portfolio">GitHub / Portfolio URL</label>
                     <input
-                      id="cand-portfolio"
+                      id="app-portfolio"
+                      type="url"
                       value={portfolio}
                       onChange={(e) => setPortfolio(e.target.value)}
-                      placeholder="https://portfolio.example.com"
+                      placeholder="https://github.com/..."
                       className="mt-1.5 w-full border border-white/15 bg-[#171719] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#818cf8]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cand-note" className="block text-xs text-zinc-300">
-                      Why Grafit?
-                    </label>
+                    <label className="block text-xs text-zinc-300" htmlFor="app-note">Experience summary</label>
                     <textarea
-                      id="cand-note"
+                      id="app-note"
                       rows={3}
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
-                      placeholder="Tell us about a launch you're proud of..."
                       className="mt-1.5 w-full border border-white/15 bg-[#171719] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#818cf8]"
                     />
                   </div>
-                  <GrafitButton type="submit" variant="light" className="w-full">
-                    Submit local demo application
-                  </GrafitButton>
+                  <PixvarseButton type="submit" variant="light" className="w-full">
+                    Prepare Application
+                  </PixvarseButton>
                 </form>
               )}
             </div>

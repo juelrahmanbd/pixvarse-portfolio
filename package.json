@@ -1,7 +1,9 @@
 {
-  "name": "grafit-local-recreation",
-  "version": "2.0.0",
+  "name": "pixvarse-portfolio",
+  "version": "3.0.0",
   "private": true,
+  "description": "PIXVARSE — Flagship WordPress, Custom Web & Software Development Agency Web Application",
+  "author": "Juel Rahman",
   "engines": {
     "node": ">=20.0.0"
   },

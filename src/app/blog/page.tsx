@@ -2,10 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Search } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, Search } from "lucide-react";
 import { BLOG_ARTICLES } from "@/data/resources";
+import { PIXVARSE_BRAND } from "@/data/brand";
 
-const TAGS = ["ALL", "SAAS", "WEB DESIGN", "DEVELOPMENT", "CRO", "MIGRATION"] as const;
+const TAGS = [
+  "ALL",
+  "WORDPRESS ENGINEERING",
+  "PERFORMANCE & SEO",
+  "WOOCOMMERCE",
+  "SOFTWARE ARCHITECTURE",
+  "TECHNICAL SEO",
+  "AGENCY PARTNERSHIPS",
+] as const;
 
 export default function BlogListingPage() {
   const [activeTag, setActiveTag] = useState<string>("ALL");
@@ -30,16 +39,18 @@ export default function BlogListingPage() {
       <div className="grafit-shell">
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h1 className="text-4xl font-normal tracking-[-0.03em] sm:text-5xl">Blog</h1>
+            <h1 className="text-4xl font-normal tracking-[-0.03em] sm:text-5xl">
+              Pixvarse Insights
+            </h1>
           </div>
           <div className="lg:col-span-6">
             <p className="text-sm leading-relaxed text-zinc-600 lg:text-right">
-              B2B SaaS website insights for growth teams. Practical advice on design, website development, conversion, Webflow, content strategy, SEO, and AI search.
+              Practical engineering notes on custom WordPress themes, Elementor &amp; Divi 5, WooCommerce, Next.js, Laravel, and Technical SEO by Founder &amp; CEO Juel Rahman.
             </p>
           </div>
         </div>
 
-        {/* Featured Hero Bento (matching ref-blog.png) */}
+        {/* Featured Hero Bento */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Link
             href={`/blog/${featured.slug}`}
@@ -57,7 +68,7 @@ export default function BlogListingPage() {
               <p className="max-w-lg text-sm leading-relaxed text-zinc-700">{featured.excerpt}</p>
               <div className="mt-6 flex items-center justify-between text-xs text-zinc-600">
                 <span className="font-medium text-[#171719]">{featured.author}</span>
-                <span>{featured.date}</span>
+                <span>{featured.publishedAt}</span>
               </div>
             </div>
           </Link>
@@ -79,7 +90,7 @@ export default function BlogListingPage() {
                 </div>
                 <div className="mt-6 flex items-center justify-between text-xs text-zinc-500">
                   <span>{post.author}</span>
-                  <span>{post.date}</span>
+                  <span>{post.readTime}</span>
                 </div>
               </Link>
             ))}
@@ -120,74 +131,76 @@ export default function BlogListingPage() {
 
         {/* Articles Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((article, idx) => {
-            const coverList = [
-              "/assets/blog/saas-pages.svg",
-              "/assets/blog/saas-agencies.svg",
-              "/assets/blog/webflow-design.svg",
-              "/assets/blog/b2b-webflow.svg",
-              "/assets/blog/migration-guide.svg",
-              "/assets/blog/cro-growth.svg",
-            ];
-            const cover = coverList[idx % coverList.length];
-            return (
-              <Link
-                key={article.slug}
-                href={`/blog/${article.slug}`}
-                className="group flex flex-col justify-between border border-black/10 bg-white transition-colors hover:border-black/30"
-              >
-                <div>
-                  <div className="overflow-hidden border-b border-black/10">
-                    <img
-                      src={cover}
-                      alt={article.title}
-                      width={640}
-                      height={340}
-                      loading="lazy"
-                      className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                      <span className="border border-black/10 px-2 py-0.5">{article.tag}</span>
-                      <span>{article.readTime}</span>
-                    </div>
-                    <h3 className="mt-4 text-xl font-normal leading-snug text-[#171719] group-hover:text-[#5b5bf6]">
-                      {article.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-600">{article.excerpt}</p>
-                  </div>
+          {filtered.map((article) => (
+            <Link
+              key={article.slug}
+              href={`/blog/${article.slug}`}
+              className="group flex flex-col justify-between border border-black/10 bg-white transition-colors hover:border-black/30"
+            >
+              <div>
+                <div className="overflow-hidden border-b border-black/10">
+                  <img
+                    src={article.coverImage}
+                    alt={article.title}
+                    width={640}
+                    height={340}
+                    loading="lazy"
+                    className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
                 </div>
-                <div className="mx-6 mb-6 flex items-center justify-between border-t border-black/10 pt-4 text-xs text-zinc-500">
-                  <span>{article.date}</span>
-                  <span className="inline-flex items-center gap-1 font-medium text-[#171719]">
-                    Read <ArrowRight strokeWidth={1.65} className="h-3.5 w-3.5" />
-                  </span>
+                <div className="p-6">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                    <span className="border border-black/10 px-2 py-0.5">{article.tag}</span>
+                    <span>{article.readTime}</span>
+                  </div>
+                  <h3 className="mt-4 text-xl font-normal leading-snug text-[#171719] group-hover:text-[#5b5bf6]">
+                    {article.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-600">{article.excerpt}</p>
                 </div>
-              </Link>
-            );
-          })}
+              </div>
+              <div className="mx-6 mb-6 flex items-center justify-between border-t border-black/10 pt-4 text-xs text-zinc-500">
+                <span>{article.author}</span>
+                <span className="inline-flex items-center gap-1 font-medium text-[#171719]">
+                  Read <ArrowRight strokeWidth={1.65} className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
 
-        {/* Simulated Local Newsletter Box */}
+        {/* Direct Dispatch Note Box */}
         <div className="mt-16 border border-black/10 bg-white p-8 sm:p-10">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="font-mono text-xs uppercase tracking-widest text-[#5b5bf6]">
-                NEWSLETTER
+                ENGINEERING UPDATES
               </p>
               <h2 className="mt-2 text-2xl font-normal tracking-tight">
-                Weekly B2B growth & Webflow playbooks
+                WordPress, Next.js &amp; Technical SEO Playbooks
               </h2>
               <p className="mt-1 text-sm text-zinc-600">
-                Local demonstration signup — no external mailing list is triggered.
+                Frontend preview signup — or email{" "}
+                <a href={PIXVARSE_BRAND.contact.mailtoPrimary} className="underline">
+                  {PIXVARSE_BRAND.contact.primaryEmail}
+                </a>{" "}
+                for direct technical consultation.
               </p>
             </div>
             <div className="lg:col-span-6">
               {subscribed ? (
-                <div className="flex items-center gap-2 border border-emerald-500/30 bg-emerald-50 p-4 text-sm text-emerald-800">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>Subscribed locally ({newsletterEmail})!</span>
+                <div className="flex items-center justify-between gap-2 border border-emerald-500/30 bg-emerald-50 p-4 text-sm text-emerald-800">
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <span>Recorded locally ({newsletterEmail}).</span>
+                  </span>
+                  <a
+                    href={`${PIXVARSE_BRAND.contact.mailtoPrimary}?subject=${encodeURIComponent("Pixvarse Engineering Updates Request")}`}
+                    className="inline-flex items-center gap-1 text-xs font-medium underline"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>Confirm via email</span>
+                  </a>
                 </div>
               ) : (
                 <form

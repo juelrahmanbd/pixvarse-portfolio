@@ -10,7 +10,7 @@ interface CookiePrefs {
   marketing: boolean;
 }
 
-const STORAGE_KEY = "grafit_local_cookie_consent";
+const STORAGE_KEY = "pixvarse_cookie_consent";
 
 export function CookieConsent() {
   const pathname = usePathname();
@@ -71,7 +71,7 @@ export function CookieConsent() {
         >
           <p className="text-sm font-medium text-white">Cookies and analytics</p>
           <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-            We use local storage preferences to demonstrate site consent behavior on this local Grafit recreation. No external analytics are transmitted.
+            Pixvarse stores cookie consent preferences locally in your browser. No third-party tracking scripts run without your preference.
           </p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <button

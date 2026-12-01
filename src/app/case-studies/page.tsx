@@ -1,11 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/work";
-import { GrafitButton } from "@/components/ui/GrafitButton";
+import { PIXVARSE_BRAND } from "@/data/brand";
+import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
-export const metadata = {
-  title: "Case Studies | Grafit",
-  description: "From startups to category leaders, we help product-led companies drive measurable growth.",
+export const metadata: Metadata = {
+  title: "Architecture Showcases & Demo Builds | Pixvarse",
+  description:
+    "Inspect Pixvarse capability specimens across custom WordPress, Elementor & Divi 5, WooCommerce, Next.js/React, and Laravel software engineering.",
+  alternates: { canonical: `${PIXVARSE_BRAND.siteUrl}/case-studies` },
 };
 
 export default function CaseStudiesPage() {
@@ -15,19 +19,19 @@ export default function CaseStudiesPage() {
       <section className="bg-[#fafafa] pt-36 pb-24 text-[#171719]">
         <div className="grafit-shell">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-500">
-            CASE STUDIES
+            ARCHITECTURE SHOWCASES &amp; DEMO SPECIMENS
           </p>
           <h1 className="mt-4 text-4xl font-normal tracking-[-0.03em] sm:text-[3.5rem] sm:leading-[1.05]">
-            Where design drives growth
+            Clean systems engineered in code
           </h1>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-6 border-b border-black/10 pb-12">
-            <p className="max-w-md text-base leading-relaxed text-zinc-600">
-              From startups to category leaders, we’ve helped 150+ product-led companies build brands, websites and products that actually drive growth.
+            <p className="max-w-lg text-base leading-relaxed text-zinc-600">
+              These showcase templates demonstrate Pixvarse&apos;s production architecture across custom WordPress themes, Elementor &amp; Divi 5, WooCommerce, Next.js, and Laravel — clearly marked as architectural specimens and structured for future approved client studies.
             </p>
-            <GrafitButton href="/projects" variant="outline-light">
-              All Projects
-            </GrafitButton>
+            <PixvarseButton href="/projects" variant="outline-light">
+              View All Showcases
+            </PixvarseButton>
           </div>
 
           <div className="mt-14 space-y-12">
@@ -43,8 +47,8 @@ export default function CaseStudiesPage() {
                   }`}
                 >
                   <img
-                    src={`/assets/mockups/case-${cs.slug}.svg`}
-                    alt={`${cs.brand} digital build preview`}
+                    src={cs.mockupImage}
+                    alt={`${cs.brand} architecture showcase mockup`}
                     width={720}
                     height={420}
                     loading={idx === 0 ? "eager" : "lazy"}
@@ -58,14 +62,14 @@ export default function CaseStudiesPage() {
                       {cs.brand}
                     </span>
                     <span className="text-zinc-300">•</span>
-                    <span className="font-mono text-[11px] text-[#5b5bf6]">{cs.category}</span>
+                    <span className="font-mono text-[11px] text-[#5b5bf6]">{cs.industry}</span>
                   </div>
                   <h2 className="mt-3 text-2xl font-normal leading-snug tracking-tight text-[#171719] group-hover:text-[#5b5bf6] sm:text-3xl">
                     {cs.headline}
                   </h2>
                   <p className="mt-4 text-sm leading-relaxed text-zinc-600">{cs.summary}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {cs.tags.map((t) => (
+                    {cs.services.map((t) => (
                       <span
                         key={t}
                         className="border border-black/10 bg-neutral-50 px-2.5 py-0.5 font-mono text-[10px] text-zinc-600"
@@ -75,7 +79,7 @@ export default function CaseStudiesPage() {
                     ))}
                   </div>
                   <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#171719]">
-                    <span>Read case study</span>
+                    <span>Inspect architecture showcase</span>
                     <ArrowRight strokeWidth={1.65} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
@@ -89,15 +93,15 @@ export default function CaseStudiesPage() {
       <section className="bg-[#171719] py-20 text-center text-white">
         <div className="grafit-shell">
           <h2 className="text-3xl font-normal tracking-tight sm:text-5xl">
-            Fast-track your launch and growth.
+            Let&apos;s build something together.
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm text-zinc-400">
-            Ready to build the next category-defining B2B digital experience?
+            Need a custom WordPress platform, WooCommerce store, or React/Laravel application? Talk directly with Pixvarse.
           </p>
           <div className="mt-8 flex justify-center">
-            <GrafitButton href="/contact" variant="light">
-              Let’s talk growth
-            </GrafitButton>
+            <PixvarseButton href="/contact" variant="light">
+              Start your project
+            </PixvarseButton>
           </div>
         </div>
       </section>
