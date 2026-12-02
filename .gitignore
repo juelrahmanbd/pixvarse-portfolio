@@ -4,8 +4,11 @@
 .pnp.*
 
 # next.js
-/.next/
+.next/
 /out/
+.next.config*
+*.next.config*
+*.compiled.js
 
 # production
 /build
