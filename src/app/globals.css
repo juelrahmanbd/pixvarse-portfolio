@@ -223,7 +223,35 @@ body {
   animation: pixvarse-footer-signal 15s linear infinite;
 }
 
-.footer-signal-beam[data-paused="true"] {
+.footer-signal-beam[data-paused="true"],
+.founder-frame-beam[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+
+/* Signature Founder 16s seamless architectural frame light */
+@keyframes pixvarse-founder-beam {
+  0% {
+    stroke-dashoffset: 1200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.founder-frame-beam {
+  stroke-dasharray: 110 1090;
+  animation: pixvarse-founder-beam 16s linear infinite;
+}
+
+.founder-frame-beam[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+
+.founder-frame-beam[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+
+.founder-frame-beam[data-paused="true"] {
   animation-play-state: paused !important;
 }
 
@@ -240,7 +268,8 @@ body {
   .bg-infinite-grid,
   .bg-infinite-sweep,
   .animate-slow-orbit,
-  .footer-signal-beam {
+  .footer-signal-beam,
+  .founder-frame-beam {
     animation: none !important;
   }
   *, *::before, *::after {
