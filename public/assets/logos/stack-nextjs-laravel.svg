@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 48" fill="none">
+  <rect x="0.5" y="0.5" width="183" height="47" rx="3" fill="#1B1B20" stroke="rgba(255,255,255,0.12)"/>
+  <polygon points="22,16 29,20 29,28 22,32 15,28 15,20" stroke="#818CF8" stroke-width="1.4" stroke-linejoin="round"/><circle cx="22" cy="24" r="2" fill="#E4E4E7"/>
+  <text x="39" y="21.5" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Next.js &amp; Laravel</text>
+  <text x="39" y="35" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="9">Custom Software</text>
+</svg>

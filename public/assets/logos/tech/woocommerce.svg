@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 28" fill="none">
+  <rect x="4" y="6.5" width="20" height="13.5" rx="3" stroke="#E4E4E7" stroke-width="1.5"/>
+           <path d="M10 20L8.5 23L13.5 20" fill="#E4E4E7"/>
+           <path d="M7.5 11.2L9.5 16.2L11.5 12.6L13.5 16.2L15.5 11.2" stroke="#818CF8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+           <circle cx="19" cy="13.7" r="2" stroke="#E4E4E7" stroke-width="1.35"/>
+  <text x="31" y="18.8" fill="#E4E4E7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.02em">WooCommerce</text>
+</svg>

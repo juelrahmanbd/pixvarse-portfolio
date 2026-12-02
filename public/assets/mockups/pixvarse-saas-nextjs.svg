@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="rg-pixvarse-saas-nextjs.svg" cx="0.65" cy="0.25" r="0.72">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#111114" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pat-pixvarse-saas-nextjs.svg" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#121216"/>
+  <rect width="800" height="500" fill="url(#pat-pixvarse-saas-nextjs.svg)"/>
+  <rect width="800" height="500" fill="url(#rg-pixvarse-saas-nextjs.svg)"/>
+  <g transform="translate(88, 66) rotate(-2.5 320 190)">
+    <rect x="0" y="0" width="660" height="410" rx="10" fill="#16161B" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="660" height="34" rx="10" fill="#202028"/>
+    <circle cx="22" cy="17" r="4.5" fill="#EF4444" opacity="0.8"/>
+    <circle cx="38" cy="17" r="4.5" fill="#F59E0B" opacity="0.8"/>
+    <circle cx="54" cy="17" r="4.5" fill="#10B981" opacity="0.8"/>
+    <text x="330" y="21" text-anchor="middle" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="11">apps.pixvarse.com</text>
+    <rect x="38" y="62" width="210" height="24" rx="12" fill="rgba(129,140,248,0.16)" stroke="rgba(129,140,248,0.45)"/>
+    <text x="52" y="78" fill="#C7D2FE" font-family="Space Mono, monospace" font-size="10">NEXT.JS + STRICT TYPESCRIPT</text>
+    <text x="38" y="138" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="32" font-weight="500" letter-spacing="-0.02em">Type-Safe SaaS Applications</text>
+    <rect x="38" y="176" width="275" height="175" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+    <text x="64" y="242" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="34" font-weight="600">SSR / SSG</text>
+    <text x="64" y="274" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="11">PIXVARSE ARCHITECTURE</text>
+    <path d="M 64 316 C 110 310, 175 288, 285 256" stroke="#6366F1" stroke-width="2.2" fill="none"/>
+    <rect x="335" y="176" width="285" height="175" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+    <text x="361" y="242" fill="#A5B4FC" font-family="Plus Jakarta Sans, sans-serif" font-size="34" font-weight="600">API-First</text>
+    <text x="361" y="274" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="11">CORE STANDARDS VERIFIED</text>
+    <rect x="361" y="302" width="90" height="24" rx="2" fill="#FAFAFA"/>
+    <text x="406" y="318" text-anchor="middle" fill="#171719" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Explore Spec</text>
+  </g>
+</svg>
