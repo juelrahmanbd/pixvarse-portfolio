@@ -148,7 +148,7 @@ export default function BlogListingPage() {
               className="group flex flex-col justify-between border border-black/10 bg-white transition-colors hover:border-black/30"
             >
               <div>
-                <CinematicImageReveal direction="up" className="border-b border-black/10">
+                <CinematicImageReveal parallax direction="up" className="border-b border-black/10">
                   <img
                     src={article.coverImage}
                     alt={article.title}

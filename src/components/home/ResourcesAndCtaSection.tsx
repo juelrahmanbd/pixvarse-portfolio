@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import { ArrowRight, Mail } from "lucide-react";
 import { FINAL_CTA_HOME, RESOURCES_HOME } from "@/data/homepage";
 import { PIXVARSE_BRAND } from "@/data/brand";
@@ -6,8 +10,38 @@ import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
+import { prefersReducedMotion, registerGsapScrollTrigger } from "@/lib/motion";
 
 export function ResourcesAndCtaSection() {
+  const ctaSectionRef = useRef<HTMLElement | null>(null);
+  const ctaHexRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    const sec = ctaSectionRef.current;
+    const hex = ctaHexRef.current;
+    if (!sec || !hex || prefersReducedMotion() || !registerGsapScrollTrigger()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        hex,
+        { scale: 0.86, rotation: -8 },
+        {
+          scale: 1.12,
+          rotation: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.8,
+          },
+        }
+      );
+    }, sec);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
       {/* Resources Bento */}
@@ -35,7 +69,7 @@ export function ResourcesAndCtaSection() {
                   <ArrowRight strokeWidth={1.65} className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <CinematicImageReveal direction="up" className="relative z-10 my-5 border border-black/15 bg-[#171719]">
+              <CinematicImageReveal parallax direction="up" className="relative z-10 my-5 border border-black/15 bg-[#171719]">
                 <img
                   src="/assets/blog/blog-wordpress-arch.jpg"
                   alt="WordPress engineering editorial preview"
@@ -126,13 +160,14 @@ export function ResourcesAndCtaSection() {
       </section>
 
       {/* Final Dark CTA */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#171719] py-24 text-center text-[#fafafa] lg:py-32">
+      <section ref={ctaSectionRef} className="relative overflow-hidden border-t border-white/10 bg-[#171719] py-24 text-center text-[#fafafa] lg:py-32">
         {/* Subtle Hexagon Brand Emblem Background */}
         <svg
+          ref={ctaHexRef}
           viewBox="0 0 600 320"
           fill="none"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 mx-auto h-full w-full max-w-4xl opacity-[0.06]"
+          className="pointer-events-none absolute inset-0 mx-auto h-full w-full max-w-4xl opacity-[0.07]"
         >
           <polygon
             points="300,30 430,105 430,215 300,290 170,215 170,105"

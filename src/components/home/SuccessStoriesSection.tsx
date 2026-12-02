@@ -22,19 +22,20 @@ export function SuccessStoriesSection() {
       const cards = el.querySelectorAll("[data-story-card]");
       if (cards.length >= 3) {
         gsap.to(cards[0], {
-          y: -14,
+          y: -32,
           ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.7 },
         });
         gsap.to(cards[1], {
-          y: 12,
+          y: 22,
+          scale: 1.02,
           ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.7 },
         });
         gsap.to(cards[2], {
-          y: -14,
+          y: -32,
           ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.7 },
         });
       }
     });

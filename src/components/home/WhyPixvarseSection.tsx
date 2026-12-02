@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import { ArrowRight, Code2, Layers, Search, Wrench } from "lucide-react";
 import { WHY_PIXVARSE_BENTO } from "@/data/homepage";
 import { Crosshair } from "@/components/ui/Crosshair";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { prefersReducedMotion, registerGsapScrollTrigger } from "@/lib/motion";
 
 const STRIP_LOGOS: Record<string, string> = {
   WordPress: "/assets/logos/tech/wordpress.svg",
@@ -14,6 +17,35 @@ const STRIP_LOGOS: Record<string, string> = {
 };
 
 export function WhyPixvarseSection() {
+  const gaugeNeedleRef = useRef<SVGLineElement | null>(null);
+  const gaugeBoxRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const needle = gaugeNeedleRef.current;
+    const box = gaugeBoxRef.current;
+    if (!needle || !box || prefersReducedMotion() || !registerGsapScrollTrigger()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        needle,
+        { rotation: -125, svgOrigin: "100 98" },
+        {
+          rotation: 0,
+          svgOrigin: "100 98",
+          ease: "none",
+          scrollTrigger: {
+            trigger: box,
+            start: "top 88%",
+            end: "center 45%",
+            scrub: 0.7,
+          },
+        }
+      );
+    }, box);
+
+    return () => ctx.revert();
+  }, []);
+
   const ticks = Array.from({ length: 28 }).map((_, i) => {
     const angle = (-135 + (i / 27) * 270) * (Math.PI / 180);
     const r1 = 56;
@@ -87,7 +119,7 @@ export function WhyPixvarseSection() {
           </div>
 
           {/* Tile 2: Flagship WordPress Speed Gauge */}
-          <div className="flex min-h-[300px] flex-col justify-between border-b border-white/10 p-8 text-center lg:col-span-3 lg:border-r">
+          <div ref={gaugeBoxRef} className="flex min-h-[300px] flex-col justify-between border-b border-white/10 p-8 text-center lg:col-span-3 lg:border-r">
             <div>
               <div className="text-4xl font-normal tracking-tight text-white sm:text-5xl">
                 {WHY_PIXVARSE_BENTO.stats.flagshipMetric}
@@ -108,7 +140,7 @@ export function WhyPixvarseSection() {
                   strokeWidth="3"
                 />
               ))}
-              <line x1="100" y1="98" x2="146" y2="54" stroke="#fafafa" strokeWidth="2" />
+              <line ref={gaugeNeedleRef} x1="100" y1="98" x2="146" y2="54" stroke="#fafafa" strokeWidth="2" />
               <circle cx="100" cy="98" r="3.5" fill="#fafafa" />
             </svg>
           </div>

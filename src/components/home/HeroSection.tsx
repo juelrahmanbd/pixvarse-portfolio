@@ -23,6 +23,7 @@ export function HeroSection() {
   const stageY = useTransform(scrollYProgress, [0, 1], [0, 56]);
   const stageScale = useTransform(scrollYProgress, [0, 1], [1, 1.045]);
   const stageOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.28]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -26]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -116,7 +117,10 @@ export function HeroSection() {
         </motion.div>
 
         {/* Spacer pushing Hero Copy cleanly into lower-left / lower-right alignment */}
-        <div className="grafit-shell relative z-10 pt-[265px] pb-10 sm:pt-[345px] lg:pt-[385px] lg:pb-12">
+        <motion.div
+          style={{ y: copyY }}
+          className="grafit-shell relative z-10 pt-[265px] pb-10 sm:pt-[345px] lg:pt-[385px] lg:pb-12"
+        >
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <motion.h1
@@ -153,7 +157,7 @@ export function HeroSection() {
               </div>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Trusted By Market Leaders 6-Column Architectural Grid */}

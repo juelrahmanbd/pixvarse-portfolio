@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className="relative mt-10 border border-black/10 bg-[#171719] p-2">
             <Crosshair size={10} className="pointer-events-none absolute -left-[5px] -top-[5px] z-10 text-zinc-400" />
             <Crosshair size={10} className="pointer-events-none absolute -right-[5px] -top-[5px] z-10 text-zinc-400" />
-            <CinematicImageReveal direction="up">
+            <CinematicImageReveal parallax direction="up">
               <img
                 src="/assets/images/pixvarse-studio-workspace.jpg"
                 alt="Pixvarse digital engineering workspace in Dhaka"

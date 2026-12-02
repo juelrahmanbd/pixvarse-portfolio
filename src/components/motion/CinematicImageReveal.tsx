@@ -9,17 +9,19 @@ interface CinematicImageRevealProps {
   className?: string;
   delay?: number;
   direction?: "up" | "left" | "center";
+  parallax?: boolean;
 }
 
 /**
- * GSAP ScrollTrigger clip-path + subtle scale settle image reveal.
- * Automatically renders immediately when prefers-reduced-motion is active.
+ * GSAP ScrollTrigger clip-path + subtle scale settle + optional continuous scroll parallax.
+ * Automatically renders statically when prefers-reduced-motion is active.
  */
 export function CinematicImageReveal({
   children,
   className = "",
   delay = 0,
   direction = "up",
+  parallax = false,
 }: CinematicImageRevealProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -50,7 +52,7 @@ export function CinematicImageReveal({
           clearProps: "clipPath",
           scrollTrigger: {
             trigger: el,
-            start: "top 86%",
+            start: "top 88%",
             once: true,
           },
         }
@@ -59,25 +61,41 @@ export function CinematicImageReveal({
       if (img) {
         gsap.fromTo(
           img,
-          { scale: 1.07 },
+          { scale: 1.09 },
           {
-            scale: 1,
+            scale: parallax ? 1.05 : 1,
             duration: 1.05,
             delay,
             ease: "power3.out",
-            clearProps: "transform",
             scrollTrigger: {
               trigger: el,
-              start: "top 86%",
+              start: "top 88%",
               once: true,
             },
           }
         );
+
+        if (parallax) {
+          gsap.fromTo(
+            img,
+            { yPercent: -5 },
+            {
+              yPercent: 5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.7,
+              },
+            }
+          );
+        }
       }
     }, el);
 
     return () => ctx.revert();
-  }, [delay, direction]);
+  }, [delay, direction, parallax]);
 
   return (
     <div ref={containerRef} className={`overflow-hidden ${className}`}>

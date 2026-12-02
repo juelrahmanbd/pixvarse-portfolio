@@ -107,13 +107,120 @@ body {
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
+/* Restrained infinite sheen & breathing border for Pixvarse WhatsApp CTA */
+@keyframes wa-soft-sweep {
+  0%, 55% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wa-border-breathe {
+  0%, 100% {
+    border-color: rgba(37, 211, 102, 0.24);
+  }
+  50% {
+    border-color: rgba(37, 211, 102, 0.52);
+  }
+}
+
+.wa-cta-sheen {
+  animation: wa-soft-sweep 6s var(--ease-grafit) infinite;
+}
+
+.wa-cta-border-breathe {
+  animation: wa-border-breathe 4.5s ease-in-out infinite;
+}
+
+/* Seamless infinite background environments (GPU-friendly transform & background-position) */
+@keyframes pixvarse-ambient-drift {
+  0% {
+    transform: translate3d(-4%, -2.5%, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(4%, 2.5%, 0) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-2.5%, 3%, 0) scale(1.03);
+    opacity: 0.85;
+  }
+}
+
+.bg-infinite-drift {
+  animation: pixvarse-ambient-drift 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes pixvarse-grid-slide {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 64px 64px;
+  }
+}
+
+.bg-infinite-grid {
+  background-image:
+    linear-gradient(to right, rgba(129, 140, 248, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.085) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: pixvarse-grid-slide 18s linear infinite;
+}
+
+@keyframes pixvarse-light-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  25%, 55% {
+    opacity: 0.14;
+  }
+  85%, 100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.bg-infinite-sweep {
+  animation: pixvarse-light-sweep 11s var(--ease-grafit) infinite;
+}
+
+@keyframes pixvarse-slow-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-orbit {
+  animation: pixvarse-slow-orbit 38s linear infinite;
+}
+
 /* Accessibility & reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-grafit-marquee,
-  .status-pulse-dot {
+  .status-pulse-dot,
+  .wa-cta-sheen,
+  .wa-cta-border-breathe,
+  .bg-infinite-drift,
+  .bg-infinite-grid,
+  .bg-infinite-sweep,
+  .animate-slow-orbit {
     animation: none !important;
   }
   *, *::before, *::after {

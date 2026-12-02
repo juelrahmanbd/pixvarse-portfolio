@@ -62,7 +62,7 @@ export default function ProjectsPage() {
                   <span className="text-lg font-semibold text-white">{project.name}</span>
                   <span className="shrink-0 font-mono text-[10px] text-[#818cf8]">{project.category}</span>
                 </div>
-                <CinematicImageReveal direction="up" className="relative my-5 aspect-[16/10] w-full border border-white/10 bg-[#111114]">
+                <CinematicImageReveal parallax direction="up" className="relative my-5 aspect-[16/10] w-full border border-white/10 bg-[#111114]">
                   <img
                     src={project.mockupImage}
                     alt={`${project.name} showcase preview`}
