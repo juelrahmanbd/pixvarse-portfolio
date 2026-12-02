@@ -208,6 +208,25 @@ body {
   animation: pixvarse-slow-orbit 38s linear infinite;
 }
 
+/* Signature Footer 15s seamless architectural path light */
+@keyframes pixvarse-footer-signal {
+  0% {
+    stroke-dashoffset: 1200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.footer-signal-beam {
+  stroke-dasharray: 140 1060;
+  animation: pixvarse-footer-signal 15s linear infinite;
+}
+
+.footer-signal-beam[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+
 /* Accessibility & reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -220,7 +239,8 @@ body {
   .bg-infinite-drift,
   .bg-infinite-grid,
   .bg-infinite-sweep,
-  .animate-slow-orbit {
+  .animate-slow-orbit,
+  .footer-signal-beam {
     animation: none !important;
   }
   *, *::before, *::after {
