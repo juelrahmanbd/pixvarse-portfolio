@@ -32,6 +32,7 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
     <div>
       {/* Dark Theme Hero */}
       <section className={`relative overflow-hidden pt-32 pb-16 text-[#fafafa] lg:pt-40 ${heroBg}`}>
+        <div aria-hidden="true" className="bg-infinite-drift pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_75%_35%,rgba(129,140,248,0.16),transparent_70%)]" />
         <div className="pointer-events-none absolute inset-0 bg-halftone-dark opacity-45" />
         <div className="grafit-shell relative z-10">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">

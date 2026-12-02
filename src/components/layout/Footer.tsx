@@ -18,6 +18,7 @@ import { AI_SUMMARY_PROMPTS, FOOTER_COLUMNS } from "@/data/navigation";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { PixvarseLogo } from "@/components/ui/PixvarseLogo";
+import { ContentBoxReveal } from "@/components/motion/ContentBoxReveal";
 
 const SOLUTION_ICONS = [LayoutTemplate, TrendingUp, Cpu, Sparkles];
 
@@ -32,8 +33,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="overflow-x-hidden border-t border-white/10 bg-[#17171a] text-[#fafafa]">
-      <div className="grafit-shell py-12 lg:py-16">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#17171a] text-[#fafafa]">
+      <div aria-hidden="true" className="bg-infinite-grid pointer-events-none absolute inset-0 opacity-35" />
+      <ContentBoxReveal variant="editorial" className="grafit-shell relative z-10 py-12 lg:py-16">
         {/* Top Row: Pixvarse Emblem + Direct Availability Status */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-8">
           <Link href="/" aria-label="Pixvarse Home" className="inline-flex items-center text-white hover:opacity-85">
@@ -186,7 +188,7 @@ export function Footer() {
           </div>
           <p>{PIXVARSE_BRAND.legal.copyright}</p>
         </div>
-      </div>
+      </ContentBoxReveal>
     </footer>
   );
 }

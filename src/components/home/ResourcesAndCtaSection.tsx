@@ -141,14 +141,18 @@ export function ResourcesAndCtaSection() {
           />
         </svg>
 
+        <div
+          aria-hidden="true"
+          className="bg-infinite-drift pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgba(91,91,246,0.14),transparent_72%)]"
+        />
         <div className="grafit-shell relative z-10">
           <div className="inline-flex items-center gap-2 border border-white/15 bg-[#1d1d21] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-300">
             <span className="status-pulse-dot h-2 w-2 rounded-full bg-[#818cf8]" />
             <span>{FINAL_CTA_HOME.badge}</span>
           </div>
-          <h2 className="mx-auto mt-6 max-w-2xl text-4xl font-normal tracking-[-0.035em] text-white sm:text-[3.5rem] sm:leading-[1.08]">
+          <EditorialTextReveal as="h2" className="mx-auto mt-6 max-w-2xl text-4xl font-normal tracking-[-0.035em] text-white sm:text-[3.5rem] sm:leading-[1.08]">
             {FINAL_CTA_HOME.headline}
-          </h2>
+          </EditorialTextReveal>
           <p className="mx-auto mt-4 max-w-lg text-base text-zinc-400">
             {FINAL_CTA_HOME.subheadline}
           </p>

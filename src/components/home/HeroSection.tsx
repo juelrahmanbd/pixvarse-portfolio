@@ -57,7 +57,7 @@ export function HeroSection() {
           {/* Subtle obsidian ambient halo centered behind the hero crystals */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_48%_42%_at_48%_45%,rgba(129,140,248,0.13),transparent_72%)]"
+            className="bg-infinite-drift pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_42%_at_48%_45%,rgba(129,140,248,0.16),transparent_72%)]"
           />
 
           {/* Layer 2: WebGL2 3D Obsidian Mountain + Iridescent Crystal Shards (exact 1084x533 proportion) */}

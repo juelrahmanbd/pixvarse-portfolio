@@ -7,6 +7,7 @@ import { PixvarseLogo } from "@/components/ui/PixvarseLogo";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PARTNERSHIP_PILLARS_HOME } from "@/data/homepage";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 
 const INQUIRY_PATHS = [
   "WordPress project inquiry",
@@ -78,16 +79,17 @@ export default function ContactPage() {
     <div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
       {/* Left Dark Panel */}
       <div className="relative flex flex-col justify-between overflow-hidden bg-[#171719] p-8 text-[#fafafa] sm:p-12 lg:p-14">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(91,91,246,0.16),transparent_55%)]" />
+        <div aria-hidden="true" className="bg-infinite-drift pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(91,91,246,0.18),transparent_55%)]" />
+        <div aria-hidden="true" className="bg-infinite-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white to-transparent" />
 
         <div className="relative z-10">
           <Link href="/" aria-label="Back to Pixvarse Home" className="inline-block text-white">
             <PixvarseLogo tone="light" />
           </Link>
 
-          <h1 className="mt-14 max-w-lg text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-white sm:text-5xl">
+          <EditorialTextReveal as="h1" immediate className="mt-14 max-w-lg text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-white sm:text-5xl">
             Let&apos;s build something together.
-          </h1>
+          </EditorialTextReveal>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
             Start a WordPress flagship build, custom website revamp, software application, or technical SEO &amp; growth partnership directly with Juel Rahman’s engineering team.
           </p>

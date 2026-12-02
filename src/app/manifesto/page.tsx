@@ -6,6 +6,7 @@ import { MANIFESTO_SECTIONS } from "@/data/company";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { Crosshair } from "@/components/ui/Crosshair";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 
 export default function ManifestoPage() {
   const [progress, setProgress] = useState(0);
@@ -33,7 +34,7 @@ export default function ManifestoPage() {
       <section className="relative overflow-hidden border-b border-white/10 bg-[#121216] pt-36 pb-24 lg:pt-44 lg:pb-32">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_18%,rgba(91,91,246,0.34),transparent_68%),radial-gradient(circle_at_22%_55%,rgba(244,63,94,0.22),transparent_48%),radial-gradient(circle_at_78%_55%,rgba(244,63,94,0.22),transparent_48%)]"
+          className="bg-infinite-drift pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_18%,rgba(91,91,246,0.34),transparent_68%),radial-gradient(circle_at_22%_55%,rgba(244,63,94,0.22),transparent_48%),radial-gradient(circle_at_78%_55%,rgba(244,63,94,0.22),transparent_48%)]"
         />
         <div className="pointer-events-none absolute inset-0 bg-halftone-dark opacity-45" />
 
@@ -47,11 +48,11 @@ export default function ManifestoPage() {
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#a5b4fc]">
               PIXVARSE ENGINEERING MANIFESTO
             </p>
-            <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-normal leading-[1.06] tracking-[-0.035em] text-white sm:text-6xl">
+            <EditorialTextReveal as="h1" immediate className="mx-auto mt-5 max-w-3xl text-4xl font-normal leading-[1.06] tracking-[-0.035em] text-white sm:text-6xl">
               Clean websites without bloat.
               <br />
               WordPress &amp; software engineered right.
-            </h1>
+            </EditorialTextReveal>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
               Founded by {PIXVARSE_BRAND.founder.name} in {PIXVARSE_BRAND.location.display} to deliver fast, maintainable digital platforms built around real business goals.
             </p>

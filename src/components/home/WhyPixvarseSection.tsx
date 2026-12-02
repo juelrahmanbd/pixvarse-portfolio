@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Code2, Layers, Search, Wrench } from "lucide-react";
 import { WHY_PIXVARSE_BENTO } from "@/data/homepage";
 import { Crosshair } from "@/components/ui/Crosshair";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 
 const STRIP_LOGOS: Record<string, string> = {
   WordPress: "/assets/logos/tech/wordpress.svg",
@@ -28,14 +29,15 @@ export function WhyPixvarseSection() {
   const orbitIcons = [Wrench, Search, Layers, Code2];
 
   return (
-    <section className="border-t border-white/10 bg-[#171719] py-24 text-[#fafafa] lg:py-32">
-      <div className="grafit-shell">
+    <section className="relative overflow-hidden border-t border-white/10 bg-[#171719] py-24 text-[#fafafa] lg:py-32">
+      <div aria-hidden="true" className="bg-infinite-grid pointer-events-none absolute inset-0 opacity-50" />
+      <div className="grafit-shell relative z-10">
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">
           {WHY_PIXVARSE_BENTO.eyebrow}
         </p>
-        <h2 className="mt-3 text-4xl font-normal tracking-[-0.03em] sm:text-5xl">
+        <EditorialTextReveal as="h2" className="mt-3 text-4xl font-normal tracking-[-0.03em] sm:text-5xl">
           {WHY_PIXVARSE_BENTO.headline}
-        </h2>
+        </EditorialTextReveal>
 
         {/* Bento Grid with 4 Corner Crosshairs matching ref-scroll-08 */}
         <div className="relative mt-12 grid grid-cols-1 border border-white/10 lg:grid-cols-12">
@@ -52,7 +54,7 @@ export function WhyPixvarseSection() {
               engineering partner.
             </h3>
             <div className="relative mx-auto my-2 flex h-48 w-full max-w-sm items-center justify-center">
-              <div className="h-44 w-44 rounded-full border border-white/15" />
+              <div className="animate-slow-orbit h-44 w-44 rounded-full border border-dashed border-white/20" />
               <div
                 className="absolute flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-white/25 font-mono text-xs font-semibold tracking-widest text-white shadow-2xl"
                 style={{

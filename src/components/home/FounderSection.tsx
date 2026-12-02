@@ -5,6 +5,8 @@ import { Crosshair } from "@/components/ui/Crosshair";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
+import { WordStaggerReveal } from "@/components/motion/WordStaggerReveal";
+import { ContentBoxReveal } from "@/components/motion/ContentBoxReveal";
 
 /**
  * Founder & CEO Profile Section
@@ -67,14 +69,16 @@ export function FounderSection() {
           </div>
 
           {/* Right Column: Verified Positioning, Technical Expertise & Direct Contact */}
-          <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
+          <ContentBoxReveal variant="editorial" className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
             <div>
               <span className="font-mono text-[11px] uppercase tracking-widest text-[#5b5bf6]">
                 {founder.tagline}
               </span>
-              <p className="mt-4 text-lg leading-relaxed text-zinc-800 sm:text-xl">
-                {founder.shortBio}
-              </p>
+              <WordStaggerReveal
+                text={founder.shortBio}
+                as="p"
+                className="mt-4 text-lg leading-relaxed text-zinc-800 sm:text-xl"
+              />
               <p className="mt-4 text-sm leading-relaxed text-zinc-600">
                 {founder.extendedBio[0]}
               </p>
@@ -122,7 +126,7 @@ export function FounderSection() {
                 </a>
               </div>
             </div>
-          </div>
+          </ContentBoxReveal>
         </div>
       </div>
     </section>

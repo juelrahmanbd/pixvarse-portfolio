@@ -104,8 +104,9 @@ export function GrowthEngineSticky() {
   };
 
   return (
-    <section ref={sectionRef} className="relative bg-[#171719] text-[#fafafa]">
-      <div className="grafit-shell py-24 lg:py-32">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#171719] text-[#fafafa]">
+      <div aria-hidden="true" className="bg-infinite-grid pointer-events-none absolute inset-0 opacity-65" />
+      <div className="grafit-shell relative z-10 py-24 lg:py-32">
         <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Sticky Viewport Left + Right Stage */}
           <div className="lg:col-span-5">
