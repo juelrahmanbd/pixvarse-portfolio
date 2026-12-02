@@ -27,12 +27,12 @@ export function EditorialTextReveal({
   return (
     <div className="overflow-hidden">
       <Tag
-        initial={{ y: "100%", opacity: 0.01 }}
+        initial={{ y: immediate ? "24%" : "70%", opacity: immediate ? 0.15 : 0.01 }}
         animate={immediate ? { y: "0%", opacity: 1 } : undefined}
         whileInView={immediate ? undefined : { y: "0%", opacity: 1 }}
         viewport={immediate ? undefined : VIEWPORT_ONCE}
         transition={{
-          duration: 0.75,
+          duration: immediate ? 0.45 : 0.7,
           delay,
           ease: EASE_CINEMATIC,
         }}
