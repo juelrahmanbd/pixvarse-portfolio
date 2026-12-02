@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Mail, Search } from "lucide-react";
 import { BLOG_ARTICLES } from "@/data/resources";
 import { PIXVARSE_BRAND } from "@/data/brand";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
 
 const TAGS = [
   "ALL",
@@ -39,9 +41,9 @@ export default function BlogListingPage() {
       <div className="grafit-shell">
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h1 className="text-4xl font-normal tracking-[-0.03em] sm:text-5xl">
+            <EditorialTextReveal as="h1" immediate className="text-4xl font-normal tracking-[-0.03em] sm:text-5xl">
               Pixvarse Insights
-            </h1>
+            </EditorialTextReveal>
           </div>
           <div className="lg:col-span-6">
             <p className="text-sm leading-relaxed text-zinc-600 lg:text-right">
@@ -146,7 +148,7 @@ export default function BlogListingPage() {
               className="group flex flex-col justify-between border border-black/10 bg-white transition-colors hover:border-black/30"
             >
               <div>
-                <div className="overflow-hidden border-b border-black/10">
+                <CinematicImageReveal direction="up" className="border-b border-black/10">
                   <img
                     src={article.coverImage}
                     alt={article.title}
@@ -155,7 +157,7 @@ export default function BlogListingPage() {
                     loading="lazy"
                     className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
-                </div>
+                </CinematicImageReveal>
                 <div className="p-6">
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                     <span className="border border-black/10 px-2 py-0.5">{article.tag}</span>

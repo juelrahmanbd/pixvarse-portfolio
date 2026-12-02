@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PROJECTS_LIST } from "@/data/work";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
 
 const CATEGORY_FILTERS = ["All", "WordPress", "Web Applications", "E-commerce", "Business Websites", "Custom Software"] as const;
 
@@ -22,9 +24,9 @@ export default function ProjectsPage() {
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">
           CAPABILITY PORTFOLIO // DEMO SHOWCASES
         </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-normal tracking-[-0.03em] sm:text-6xl">
+        <EditorialTextReveal as="h1" immediate className="mt-4 max-w-3xl text-4xl font-normal tracking-[-0.03em] sm:text-6xl">
           Architecture built across WordPress &amp; modern web stacks
-        </h1>
+        </EditorialTextReveal>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400">
           Reference specimens demonstrating Pixvarse production engineering across custom WordPress, Elementor Pro, Divi 5, WooCommerce, Next.js, and Laravel.
         </p>
@@ -60,7 +62,7 @@ export default function ProjectsPage() {
                   <span className="text-lg font-semibold text-white">{project.name}</span>
                   <span className="shrink-0 font-mono text-[10px] text-[#818cf8]">{project.category}</span>
                 </div>
-                <div className="relative my-5 aspect-[16/10] w-full overflow-hidden border border-white/10 bg-[#111114]">
+                <CinematicImageReveal direction="up" className="relative my-5 aspect-[16/10] w-full border border-white/10 bg-[#111114]">
                   <img
                     src={project.mockupImage}
                     alt={`${project.name} showcase preview`}
@@ -74,7 +76,7 @@ export default function ProjectsPage() {
                     </span>
                     <span className="font-mono text-[10px] text-[#a5b4fc]">{project.resultMetric}</span>
                   </div>
-                </div>
+                </CinematicImageReveal>
                 <p className="text-sm leading-relaxed text-zinc-300 group-hover:text-white">
                   {project.summary}
                 </p>

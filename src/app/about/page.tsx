@@ -3,6 +3,8 @@ import { FounderSection } from "@/components/home/FounderSection";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { Crosshair } from "@/components/ui/Crosshair";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
 
 export const metadata: Metadata = {
   title: "About Juel Rahman — Founder & CEO of Pixvarse | Dhaka, Bangladesh",
@@ -21,9 +23,9 @@ export default function AboutPage() {
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#818cf8]">
             ABOUT PIXVARSE // LEADERSHIP &amp; VISION
           </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-normal leading-[1.08] tracking-[-0.03em] sm:text-6xl">
+          <EditorialTextReveal as="h1" immediate className="mt-4 max-w-4xl text-4xl font-normal leading-[1.08] tracking-[-0.03em] sm:text-6xl">
             Founder-led digital engineering from {location.display} to the world.
-          </h1>
+          </EditorialTextReveal>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
             {founder.shortBio}
           </p>
@@ -49,13 +51,15 @@ export default function AboutPage() {
           <div className="relative mt-10 border border-black/10 bg-[#171719] p-2">
             <Crosshair size={10} className="pointer-events-none absolute -left-[5px] -top-[5px] z-10 text-zinc-400" />
             <Crosshair size={10} className="pointer-events-none absolute -right-[5px] -top-[5px] z-10 text-zinc-400" />
-            <img
-              src="/assets/images/pixvarse-studio-workspace.jpg"
-              alt="Pixvarse digital engineering workspace in Dhaka"
-              width={960}
-              height={540}
-              className="aspect-[16/9] w-full object-cover"
-            />
+            <CinematicImageReveal direction="up">
+              <img
+                src="/assets/images/pixvarse-studio-workspace.jpg"
+                alt="Pixvarse digital engineering workspace in Dhaka"
+                width={960}
+                height={540}
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </CinematicImageReveal>
           </div>
 
           <div className="mt-10 border border-black/10 bg-[#fafafa] p-6">

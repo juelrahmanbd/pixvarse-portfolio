@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, TrendingUp, Zap } from "lucide-react";
 import { GROWTH_ENGINE_PHASES } from "@/data/homepage";
-import { MOTION_TRANSITION } from "@/lib/motion";
+import { MOTION_TRANSITION, prefersReducedMotion, registerGsapScrollTrigger } from "@/lib/motion";
 
 const COLUMNS = ["DISCOVERY", "WORDPRESS", "APPLICATIONS", "SEO & GROWTH"] as const;
 const NODE_PILLS = ["Strategy", "Build", "SEO & Data", "Scale"] as const;
@@ -12,6 +13,8 @@ const NODE_PILLS = ["Strategy", "Build", "SEO & Data", "Scale"] as const;
 export function GrowthEngineSticky() {
   const [activePhase, setActivePhase] = useState(0);
   const triggerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const scrubBarRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -31,6 +34,31 @@ export function GrowthEngineSticky() {
       observers.push(obs);
     });
     return () => observers.forEach((o) => o.disconnect());
+  }, []);
+
+  useEffect(() => {
+    const sec = sectionRef.current;
+    const bar = scrubBarRef.current;
+    if (!sec || !bar || prefersReducedMotion() || !registerGsapScrollTrigger()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        bar,
+        { scaleX: 0.08 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top center",
+            end: "bottom bottom",
+            scrub: 0.6,
+          },
+        }
+      );
+    }, sec);
+
+    return () => ctx.revert();
   }, []);
 
   const current = GROWTH_ENGINE_PHASES[activePhase] ?? GROWTH_ENGINE_PHASES[0];
@@ -76,7 +104,7 @@ export function GrowthEngineSticky() {
   };
 
   return (
-    <section className="relative bg-[#171719] text-[#fafafa]">
+    <section ref={sectionRef} className="relative bg-[#171719] text-[#fafafa]">
       <div className="grafit-shell py-24 lg:py-32">
         <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Sticky Viewport Left + Right Stage */}
@@ -143,8 +171,14 @@ export function GrowthEngineSticky() {
           {/* Open Architectural 4-Column Wave & System Hub (ref-scroll-05/06 parity) */}
           <div className="lg:col-span-7">
             <div className="lg:sticky lg:top-28 flex flex-col justify-between pt-4">
-              {/* 4 Vertical Hairline Columns */}
+              {/* 4 Vertical Hairline Columns + GSAP Scrubbed Telemetry Bar */}
               <div className="relative min-h-[380px] border-t border-white/[0.06]">
+                <div
+                  ref={scrubBarRef}
+                  aria-hidden="true"
+                  style={{ transformOrigin: "0% 50%" }}
+                  className="absolute left-0 top-0 h-[1.5px] w-full bg-gradient-to-r from-[#5b5bf6] via-[#818cf8] to-[#10b981]"
+                />
                 <div className="grid grid-cols-4 divide-x divide-white/[0.06]">
                   {COLUMNS.map((col) => (
                     <div key={col} className="h-[250px] px-3 pt-4 font-mono text-[10px] tracking-[0.14em] text-zinc-500">
@@ -166,7 +200,11 @@ export function GrowthEngineSticky() {
                       </filter>
                     </defs>
 
-                    <path
+                    <motion.path
+                      key={activePhase}
+                      initial={{ pathLength: 0.2, opacity: 0.55 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                       d={waveConfig.d}
                       stroke="rgba(250,250,250,0.9)"
                       strokeWidth="1.75"

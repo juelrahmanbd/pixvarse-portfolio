@@ -3,6 +3,8 @@ import { CheckCircle2, Mail, MapPin, MessageCircle } from "lucide-react";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { Crosshair } from "@/components/ui/Crosshair";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
 
 /**
  * Founder & CEO Profile Section
@@ -22,9 +24,9 @@ export function FounderSection() {
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-500">
               FOUNDER-LED TECHNOLOGY AGENCY
             </p>
-            <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] sm:text-5xl">
+            <EditorialTextReveal as="h2" className="mt-3 text-4xl font-normal tracking-[-0.035em] sm:text-5xl">
               Led by {founder.name}.
-            </h2>
+            </EditorialTextReveal>
           </div>
           <div className="inline-flex items-center gap-2 border border-black/10 bg-white px-3.5 py-2 font-mono text-xs text-zinc-600">
             <MapPin strokeWidth={1.6} className="h-3.5 w-3.5 text-[#5b5bf6]" />
@@ -40,9 +42,9 @@ export function FounderSection() {
           <Crosshair size={10} className="pointer-events-none absolute -bottom-[5px] -left-[5px] z-10 text-zinc-400" />
           <Crosshair size={10} className="pointer-events-none absolute -bottom-[5px] -right-[5px] z-10 text-zinc-400" />
 
-          {/* Left Column: Easily Replaceable Portrait Slot */}
+          {/* Left Column: Official Founder Portrait with Cinematic Reveal */}
           <div className="border-b border-black/10 bg-[#171719] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/15 bg-[#121215]">
+            <CinematicImageReveal direction="up" className="relative aspect-[4/5] w-full border border-white/15 bg-[#121215]">
               <img
                 src={founder.portraitSrc}
                 alt={founder.portraitAlt}
@@ -50,7 +52,7 @@ export function FounderSection() {
                 height={600}
                 className="h-full w-full object-cover object-top"
               />
-            </div>
+            </CinematicImageReveal>
             <div className="mt-5 flex items-center justify-between text-xs text-zinc-300">
               <div>
                 <div className="text-base font-medium text-white">{founder.name}</div>

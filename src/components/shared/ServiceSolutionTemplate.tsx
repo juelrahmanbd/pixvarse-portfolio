@@ -9,6 +9,7 @@ import { CASE_STUDIES } from "@/data/work";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { LocalVideoPlayer } from "@/components/shared/LocalVideoPlayer";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 
 export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage }) {
   const [activeDeliverable, setActiveDeliverable] = useState(0);
@@ -38,9 +39,9 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
               <h1 className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-300 sm:text-sm">
                 {data.eyebrow}
               </h1>
-              <h2 className="mt-4 text-4xl font-normal leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">
+              <EditorialTextReveal as="h2" immediate delay={0.05} className="mt-4 text-4xl font-normal leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">
                 {data.headline}
-              </h2>
+              </EditorialTextReveal>
             </div>
 
             <div className="lg:col-span-5 lg:pl-8">

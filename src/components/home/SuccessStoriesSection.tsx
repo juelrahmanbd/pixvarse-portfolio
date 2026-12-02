@@ -1,22 +1,56 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import { motion } from "framer-motion";
 import { ArrowRight, Code2, Layers, ShieldCheck } from "lucide-react";
 import { SUCCESS_STORIES } from "@/data/homepage";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
-import { EASE_GRAFIT, VIEWPORT_ONCE } from "@/lib/motion";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { EASE_GRAFIT, VIEWPORT_ONCE, prefersReducedMotion, registerGsapScrollTrigger } from "@/lib/motion";
 
 export function SuccessStoriesSection() {
+  const gridRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el || prefersReducedMotion() || !registerGsapScrollTrigger()) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      const cards = el.querySelectorAll("[data-story-card]");
+      if (cards.length >= 3) {
+        gsap.to(cards[0], {
+          y: -14,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+        });
+        gsap.to(cards[1], {
+          y: 12,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+        });
+        gsap.to(cards[2], {
+          y: -14,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+        });
+      }
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section className="border-t border-black/10 bg-[#fafafa] py-24 text-[#171719] lg:py-28">
       <div className="grafit-shell">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="text-4xl font-normal leading-[1.12] tracking-[-0.04em] sm:text-5xl">
+            <EditorialTextReveal as="h2" className="text-4xl font-normal leading-[1.12] tracking-[-0.04em] sm:text-5xl">
               <span className="block text-[#171719]">Architecture built</span>
               <span className="block text-zinc-500">to scale cleanly.</span>
-            </h2>
+            </EditorialTextReveal>
           </div>
           <div className="lg:col-span-6 lg:pl-16">
             <p className="max-w-md text-sm leading-relaxed text-zinc-600">
@@ -30,11 +64,12 @@ export function SuccessStoriesSection() {
           </div>
         </div>
 
-        {/* 3 Architectural Device/Browser Showcase Cards matching ref-scroll-02.png */}
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* 3 Architectural Device/Browser Showcase Cards with GSAP ScrollTrigger Parallax */}
+        <div ref={gridRef} className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {SUCCESS_STORIES.map((card, idx) => (
             <motion.div
               key={card.id}
+              data-story-card
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}

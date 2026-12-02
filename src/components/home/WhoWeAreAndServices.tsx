@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { BarChart3, Code2, LayoutTemplate, Search, TrendingUp } from "lucide-react";
 import { SERVICES_BENTO, WHO_WE_ARE_DATA } from "@/data/homepage";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { EASE_GRAFIT, VIEWPORT_ONCE } from "@/lib/motion";
 
 export function WhoWeAreAndServices() {
   const [sliderPos, setSliderPos] = useState(50);
@@ -17,9 +20,12 @@ export function WhoWeAreAndServices() {
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-500">
           {WHO_WE_ARE_DATA.eyebrow}
         </p>
-        <h2 className="mt-4 text-4xl font-normal tracking-[-0.03em] text-[#171719] sm:text-5xl lg:text-[3.5rem] lg:leading-[0.98]">
+        <EditorialTextReveal
+          as="h2"
+          className="mt-4 text-4xl font-normal tracking-[-0.03em] text-[#171719] sm:text-5xl lg:text-[3.5rem] lg:leading-[0.98]"
+        >
           {WHO_WE_ARE_DATA.headline}
-        </h2>
+        </EditorialTextReveal>
         <p className="mx-auto mt-8 max-w-2xl text-xl leading-relaxed text-zinc-500 sm:text-2xl">
           {WHO_WE_ARE_DATA.statementParts.map((part, i) => {
             if (part.type !== "highlight") {
@@ -48,9 +54,13 @@ export function WhoWeAreAndServices() {
       {/* 3-Card Services Bento matching ref-scroll-01.png */}
       <div id="services" className="grafit-shell pb-20 lg:pb-24">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {SERVICES_BENTO.map((card) => (
-            <div
+          {SERVICES_BENTO.map((card, idx) => (
+            <motion.div
               key={card.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_GRAFIT }}
               className="group flex flex-col justify-between rounded-sm border border-black/10 bg-white p-5 transition-all duration-200 hover:border-black/25 hover:shadow-md"
             >
               {/* Inner Preview Stage */}
@@ -265,7 +275,7 @@ export function WhoWeAreAndServices() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

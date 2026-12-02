@@ -1,16 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Layers, TrendingUp, Zap } from "lucide-react";
 import { HERO_DATA, TRUSTED_LOGOS_GRID } from "@/data/homepage";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { HeroCrystalCanvas } from "@/components/home/HeroCrystalCanvas";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { EASE_GRAFIT } from "@/lib/motion";
 
 export function HeroSection() {
   const [activePill, setActivePill] = useState(0);
+  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 1.045]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.28]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,19 +33,41 @@ export function HeroSection() {
     return () => window.clearInterval(id);
   }, []);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setPointerOffset({ x: nx * 10, y: ny * 8 });
+  };
+
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#171719] pt-20 text-[#fafafa]">
+    <section
+      ref={heroRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setPointerOffset({ x: 0, y: 0 })}
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#171719] pt-20 text-[#fafafa]"
+    >
       {/* Visual Stage: Glowing Vector Trajectory (Back) + 3D Dithered Mountain & Crystals (Front) */}
       <div className="relative flex-1 flex flex-col justify-end">
-        <div className="pointer-events-none absolute inset-x-0 top-2 h-[290px] sm:top-4 sm:h-[340px] lg:top-7 lg:h-[530px] overflow-hidden">
+        <motion.div
+          style={{ y: stageY, scale: stageScale, opacity: stageOpacity }}
+          className="pointer-events-none absolute inset-x-0 top-2 h-[290px] sm:top-4 sm:h-[340px] lg:top-7 lg:h-[530px] overflow-hidden"
+        >
           {/* Subtle obsidian ambient halo centered behind the hero crystals */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_48%_42%_at_48%_45%,rgba(129,140,248,0.11),transparent_72%)]"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_48%_42%_at_48%_45%,rgba(129,140,248,0.13),transparent_72%)]"
           />
 
           {/* Layer 2: WebGL2 3D Obsidian Mountain + Iridescent Crystal Shards (exact 1084x533 proportion) */}
-          <div className="relative z-[2] mx-auto h-full w-full max-w-[1100px] scale-[1.24] sm:scale-100">
+          <div
+            style={{
+              transform: `translate3d(${pointerOffset.x}px, ${pointerOffset.y}px, 0)`,
+              transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+            className="relative z-[2] mx-auto h-full w-full max-w-[1100px] scale-[1.24] sm:scale-100"
+          >
             <HeroCrystalCanvas />
           </div>
 
@@ -79,24 +113,29 @@ export function HeroSection() {
               })}
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Spacer pushing Hero Copy cleanly into lower-left / lower-right alignment */}
         <div className="grafit-shell relative z-10 pt-[265px] pb-10 sm:pt-[345px] lg:pt-[385px] lg:pb-12">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE_GRAFIT }}
-              className="lg:col-span-7"
-            >
-              <h1 className="font-mono text-sm uppercase tracking-[-0.02em] text-zinc-400 sm:text-base">
+            <div className="lg:col-span-7">
+              <motion.h1
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: EASE_GRAFIT }}
+                className="font-mono text-sm uppercase tracking-[-0.02em] text-zinc-400 sm:text-base"
+              >
                 {HERO_DATA.eyebrow}
-              </h1>
-              <p className="mt-4 max-w-[605px] text-4xl font-normal leading-[1.06] tracking-[-0.045em] text-white sm:text-6xl lg:text-[4.5rem] lg:leading-[1.12]">
+              </motion.h1>
+              <EditorialTextReveal
+                as="p"
+                immediate
+                delay={0.08}
+                className="mt-4 max-w-[605px] text-4xl font-normal leading-[1.06] tracking-[-0.045em] text-white sm:text-6xl lg:text-[4.5rem] lg:leading-[1.12]"
+              >
                 {HERO_DATA.headline}
-              </p>
-            </motion.div>
+              </EditorialTextReveal>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}

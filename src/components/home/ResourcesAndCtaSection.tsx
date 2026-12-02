@@ -3,6 +3,8 @@ import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { FINAL_CTA_HOME, RESOURCES_HOME } from "@/data/homepage";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
+import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
 
 export function ResourcesAndCtaSection() {
   return (
@@ -14,9 +16,9 @@ export function ResourcesAndCtaSection() {
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-500">
               {RESOURCES_HOME.eyebrow}
             </p>
-            <h2 className="mt-3 text-4xl font-normal tracking-[-0.03em] sm:text-5xl">
+            <EditorialTextReveal as="h2" className="mt-3 text-4xl font-normal tracking-[-0.03em] sm:text-5xl">
               {RESOURCES_HOME.headline}
-            </h2>
+            </EditorialTextReveal>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -32,7 +34,7 @@ export function ResourcesAndCtaSection() {
                   <ArrowRight strokeWidth={1.65} className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <div className="relative z-10 my-5 overflow-hidden border border-black/15 bg-[#171719]">
+              <CinematicImageReveal direction="up" className="relative z-10 my-5 border border-black/15 bg-[#171719]">
                 <img
                   src="/assets/blog/blog-wordpress-arch.jpg"
                   alt="WordPress engineering editorial preview"
@@ -41,7 +43,7 @@ export function ResourcesAndCtaSection() {
                   loading="lazy"
                   className="h-36 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-              </div>
+              </CinematicImageReveal>
               <div className="relative z-10">
                 <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-600">
                   {RESOURCES_HOME.featuredPost.tag}
