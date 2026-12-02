@@ -46,14 +46,20 @@ Side-by-side visual inspection exposed six major fidelity gaps between our earli
 - **Fix Applied:** Paired stippled HTML5 2D orbital sphere canvas with clean monochrome engineering blueprint panels and crisp 5-column dark footer architecture displaying **Dhaka, Bangladesh**, **`contact@pixvarse.com`**, **`support@pixvarse.com`**, and **`WhatsApp +880 1304555973`**.
 - **Verified Screenshots:** [`v2-pixvarse-why.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v2-pixvarse-why.png), [`v2-pixvarse-footer.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v2-pixvarse-footer.png)
 
+### G. Official Founder Portrait & Inner-Page Parity Pass (`v3` Upgrades)
+- **Official Founder Portrait Installed:** Added Founder & CEO **Juel Rahman**'s studio portrait ([`juel-rahman-founder.jpg`](file:///D:/Grafit-Local-Recreation/public/assets/images/juel-rahman-founder.jpg)) into `src/data/brand.ts`, `FounderSection.tsx`, `/about`, and `/contact`, replacing `"PHOTO SLOT READY"` placeholder indicators and initials badges — verified in [`v3-pixvarse-founder.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-founder.png) and [`v3-pixvarse-contact.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-contact.png).
+- **Mobile `390×844` Hero Scale (`src/components/home/HeroSection.tsx`):** Enlarged compact viewport stage (`h-[290px]` + `scale-[1.24] sm:scale-100`) so all 3 obsidian crystals span boldly across mobile widths — verified in [`v3-pixvarse-hero-390.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-hero-390.png).
+- **`/projects` & `/saas-showcase` Visual Mockup Cards:** Replaced plain text rectangles with full-width angled dark 3D browser mockup previews (`public/assets/mockups/pixvarse-*.svg`) and removed internal source-path text (`src/data/work.ts`) from public UI — verified in [`v3-pixvarse-projects.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-projects.png) and [`v3-pixvarse-saas-showcase.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-saas-showcase.png).
+- **`/manifesto` & `/partners` Reference Parity:** Added centered volumetric glow + `Crosshair` hero framing on `/manifesto` ([`v3-pixvarse-manifesto.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-manifesto.png)) and architectural top-icon grid with hairline crosshair intersections on `/partners` ([`v3-pixvarse-partners.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-partners.png)). Also verified crisp vector stack SVG icons (`WordPress`, `Elementor Pro`, `Divi 5`, `WooCommerce`) on inner service pages ([`v3-pixvarse-services-web-design.png`](file:///D:/Grafit-Local-Recreation/docs/visual-qa/deep-audit/v3-pixvarse-services-web-design.png)).
+
 ---
 
 ## 3. Reference Asset Audit Summary
 
 Full inventory documented in [`FINAL_REFERENCE_ASSET_AUDIT.md`](file:///D:/Grafit-Local-Recreation/docs/FINAL_REFERENCE_ASSET_AUDIT.md).
 - **External dependencies:** `0` requests to `grafit.agency`, `website-files.com`, or `cdn.sanity.io`.
-- **Owned local asset footprint:** `42` files in `public/assets/` (`16` logos/tech SVGs, `5` showcase mockup SVGs, `5` images/posters, `7` technical illustrations, `6` blog cover SVGs, `2` service diagrams, `1` local WebM reel).
-- **Replaceable portrait slot:** [`founder-portrait.svg`](file:///D:/Grafit-Local-Recreation/public/assets/images/founder-portrait.svg) cleanly integrated in `FounderSection.tsx` and `/about` for **Juel Rahman (Founder & CEO)**.
+- **Owned local asset footprint:** `43` files in `public/assets/` (`16` logos/tech SVGs, `5` showcase mockup SVGs, `6` images/posters including `juel-rahman-founder.jpg`, `7` technical illustrations, `6` blog cover SVGs, `2` service diagrams, `1` local WebM reel).
+- **Founder Portrait Active:** [`juel-rahman-founder.jpg`](file:///D:/Grafit-Local-Recreation/public/assets/images/juel-rahman-founder.jpg) (`287,791 B`) active across `FounderSection.tsx`, `/about`, and `/contact`.
 
 ---
 
@@ -73,8 +79,8 @@ All verification commands below were executed on `D:\Grafit-Local-Recreation` **
 ## 5. GitHub & Live Deployment Status
 
 ### GitHub (`https://github.com/juelrahmanbd/pixvarse-portfolio`)
-- **Branch `main`:** Updated cleanly without force-pushing; preserves rollback branches `backup/pre-grafit-migration` and `backup/grafit-recreation`.
-- **Latest Application Commit Synced to `main`:** `61b61da` (`258` tracked project files).
+- **Branch `main`:** Updated cleanly via archive sync without force-pushing; preserves rollback branches `backup/pre-grafit-migration` and `backup/grafit-recreation`.
+- **Verification Scope Note:** `typecheck`, `lint`, `build` (`49/49` routes), `8` fresh `v3` screenshot audits, and `npx.cmd playwright test --reporter=list` (`4 passed (1.1m)`) all ran and passed after the final code edit.
 
 ### Live Domain Check (`https://pixvarse.com/`)
 - **HTTP Verification (`Invoke-WebRequest -Headers @{"Cache-Control"="no-cache"}`):** Returned `HTTP 200` from `SERVER=hcdn` with `<title>Pixvarse — Independent Digital Development Studio | Juel Rahman</title>` (`HAS_WORDPRESS_FLAGSHIP=False`, `HAS_TECH_WORDPRESS_SVG=False`, content length `159512`).

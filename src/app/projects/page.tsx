@@ -26,7 +26,7 @@ export default function ProjectsPage() {
           Architecture built across WordPress &amp; modern web stacks
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400">
-          Sample builds showcasing Pixvarse architecture across WordPress, Elementor, Divi 5, WooCommerce, Next.js, and Laravel. Approved client launches can be added directly via <code className="text-zinc-200">src/data/work.ts</code>.
+          Reference specimens demonstrating Pixvarse production engineering across custom WordPress, Elementor Pro, Divi 5, WooCommerce, Next.js, and Laravel.
         </p>
 
         {/* Category Filters */}
@@ -60,11 +60,20 @@ export default function ProjectsPage() {
                   <span className="text-lg font-semibold text-white">{project.name}</span>
                   <span className="shrink-0 font-mono text-[10px] text-[#818cf8]">{project.category}</span>
                 </div>
-                <div className="my-5 flex h-32 flex-col justify-between border border-white/10 bg-[radial-gradient(circle_at_80%_20%,rgba(91,91,246,0.22),#141417_80%)] p-4">
-                  <span className="inline-block w-fit border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-zinc-300">
-                    DEMO SPECIMEN
-                  </span>
-                  <span className="font-mono text-[11px] text-zinc-300">{project.resultMetric}</span>
+                <div className="relative my-5 aspect-[16/10] w-full overflow-hidden border border-white/10 bg-[#111114]">
+                  <img
+                    src={project.mockupImage}
+                    alt={`${project.name} showcase preview`}
+                    width={480}
+                    height={300}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3.5 py-2.5">
+                    <span className="border border-white/15 bg-black/55 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-zinc-200">
+                      DEMO SHOWCASE
+                    </span>
+                    <span className="font-mono text-[10px] text-[#a5b4fc]">{project.resultMetric}</span>
+                  </div>
                 </div>
                 <p className="text-sm leading-relaxed text-zinc-300 group-hover:text-white">
                   {project.summary}

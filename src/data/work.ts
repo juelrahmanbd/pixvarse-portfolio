@@ -28,6 +28,7 @@ export interface ProjectItem {
   summary: string;
   services: string[];
   resultMetric: string;
+  mockupImage: string;
   featuredCaseStudy?: string;
 }
 
@@ -202,6 +203,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Custom WordPress theme with 18 reusable ACF Pro blocks, multi-attribute archive filtering, and strict Core Web Vitals optimization.",
     services: ["Custom WordPress", "ACF Pro", "Technical SEO"],
     resultMetric: "Flagship WordPress Showcase",
+    mockupImage: "/assets/mockups/pixvarse-wordpress-corporate.svg",
     featuredCaseStudy: "/case-studies/corporate-consulting-platform",
   },
   {
@@ -211,6 +213,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Responsive React, Next.js, and TypeScript dashboard featuring filterable tables, clean tokens, and REST API readiness.",
     services: ["Next.js", "TypeScript", "UI/UX Systems"],
     resultMetric: "React / Next.js Showcase",
+    mockupImage: "/assets/mockups/pixvarse-saas-nextjs.svg",
     featuredCaseStudy: "/case-studies/modern-saas-analytics-interface",
   },
   {
@@ -220,6 +223,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Editorial studio website built cleanly with systematized Elementor Pro templates and lean motion choreography.",
     services: ["Elementor Pro", "Responsive UI", "Performance"],
     resultMetric: "Elementor Pro Showcase",
+    mockupImage: "/assets/mockups/pixvarse-elementor-divi.svg",
     featuredCaseStudy: "/case-studies/creative-agency-portfolio-platform",
   },
   {
@@ -229,6 +233,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Scalable Laravel and Inertia.js operational platform managing role-based dispatch workflows and API integrations.",
     services: ["Laravel", "REST APIs", "MySQL"],
     resultMetric: "Laravel Backend Showcase",
+    mockupImage: "/assets/mockups/pixvarse-laravel-automation.svg",
     featuredCaseStudy: "/case-studies/logistics-fleet-management-system",
   },
   {
@@ -238,6 +243,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Custom WooCommerce storefront featuring Ajax product filtering, tailored product UX, and streamlined mobile checkout.",
     services: ["WooCommerce", "Custom Theme", "Checkout UX"],
     resultMetric: "WooCommerce Showcase",
+    mockupImage: "/assets/mockups/pixvarse-woocommerce-store.svg",
     featuredCaseStudy: "/case-studies/lifestyle-apparel-ecommerce-storefront",
   },
   {
@@ -247,6 +253,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Custom WordPress directory built on Divi & Divi 5 architecture with custom post types and structured location filtering.",
     services: ["Divi 5", "WordPress CPT", "Technical SEO"],
     resultMetric: "Divi 5 Showcase",
+    mockupImage: "/assets/mockups/pixvarse-elementor-divi.svg",
     featuredCaseStudy: "/case-studies/corporate-consulting-platform",
   },
 ];

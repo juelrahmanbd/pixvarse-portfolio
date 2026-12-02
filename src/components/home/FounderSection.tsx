@@ -48,7 +48,7 @@ export function FounderSection() {
                 alt={founder.portraitAlt}
                 width={480}
                 height={600}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div className="mt-5 flex items-center justify-between text-xs text-zinc-300">
@@ -59,7 +59,7 @@ export function FounderSection() {
                 </div>
               </div>
               <span className="border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] text-zinc-300">
-                PHOTO SLOT READY
+                DHAKA · GLOBAL
               </span>
             </div>
           </div>

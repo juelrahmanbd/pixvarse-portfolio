@@ -25,7 +25,7 @@ export function HeroSection() {
     <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#171719] pt-20 text-[#fafafa]">
       {/* Visual Stage: Glowing Vector Trajectory (Back) + 3D Dithered Mountain & Crystals (Front) */}
       <div className="relative flex-1 flex flex-col justify-end">
-        <div className="pointer-events-none absolute inset-x-0 top-2 h-[245px] sm:top-4 sm:h-[340px] lg:top-7 lg:h-[530px] overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-2 h-[290px] sm:top-4 sm:h-[340px] lg:top-7 lg:h-[530px] overflow-hidden">
           {/* Subtle obsidian ambient halo centered behind the hero crystals */}
           <div
             aria-hidden="true"
@@ -33,7 +33,7 @@ export function HeroSection() {
           />
 
           {/* Layer 2: WebGL2 3D Obsidian Mountain + Iridescent Crystal Shards (exact 1084x533 proportion) */}
-          <div className="relative z-[2] mx-auto h-full w-full max-w-[1100px]">
+          <div className="relative z-[2] mx-auto h-full w-full max-w-[1100px] scale-[1.24] sm:scale-100">
             <HeroCrystalCanvas />
           </div>
 

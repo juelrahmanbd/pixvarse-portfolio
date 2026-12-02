@@ -25,10 +25,8 @@ export const PIXVARSE_BRAND = {
     name: "Juel Rahman",
     role: "Founder & CEO of Pixvarse",
     tagline: "Founder-Led Engineering. Built Without Agency Bloat.",
-    // Replace public/assets/images/founder-portrait.svg with your final portrait (.jpg/.webp/.png)
-    // and update portraitSrc below when ready.
-    portraitSrc: "/assets/images/founder-portrait.svg",
-    portraitAlt: "Juel Rahman — Founder & CEO of Pixvarse (Replaceable Portrait Slot)",
+    portraitSrc: "/assets/images/juel-rahman-founder.jpg",
+    portraitAlt: "Juel Rahman — Founder & CEO of Pixvarse",
     shortBio:
       "Juel Rahman is the Founder & CEO of Pixvarse, a digital development and technology agency based in Dhaka, Bangladesh. Specializing in custom WordPress architecture, Elementor, Divi 5, WooCommerce, Laravel, React, Next.js, and technical SEO, Juel leads direct engineering partnerships for businesses and digital agencies worldwide.",
     extendedBio: [
@@ -45,7 +43,7 @@ export const PIXVARSE_BRAND = {
       "White-Label Technical Partnerships for Digital Agencies",
     ],
     confirmationFields: [
-      { label: "Portrait Photograph", value: "Placeholder active — upload Juel Rahman portrait to public/assets/images/" },
+      { label: "Founder Portrait", value: "Official portrait of Juel Rahman active (Dhaka studio)" },
       { label: "Years Active / Team Headcount", value: "Pending Founder confirmation before adding numeric claims" },
       { label: "Named Client Testimonials", value: "Pending Founder approval before publishing client names" },
     ],

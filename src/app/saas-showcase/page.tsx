@@ -6,6 +6,17 @@ import { ArrowUpRight, Search } from "lucide-react";
 import { SHOWCASE_CATEGORIES, SAAS_SHOWCASE_ITEMS } from "@/data/resources";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
+const CATEGORY_MOCKUPS: Record<string, string> = {
+  WordPress: "/assets/mockups/pixvarse-wordpress-corporate.svg",
+  "Visual Builders": "/assets/mockups/pixvarse-elementor-divi.svg",
+  "E-Commerce": "/assets/mockups/pixvarse-woocommerce-store.svg",
+  Frontend: "/assets/mockups/pixvarse-saas-nextjs.svg",
+  "Backend & APIs": "/assets/mockups/pixvarse-laravel-automation.svg",
+  "SEO & Speed": "/assets/mockups/pixvarse-wordpress-corporate.svg",
+  "Security & Care": "/assets/mockups/pixvarse-wordpress-corporate.svg",
+  "AI & Automation": "/assets/mockups/pixvarse-laravel-automation.svg",
+};
+
 const PAGE_SIZE = 9;
 
 export default function SaasShowcasePage() {
@@ -98,42 +109,49 @@ export default function SaasShowcasePage() {
 
           {/* Showcase Grid */}
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/saas-showcase/${item.slug}`}
-                className="group flex flex-col border border-white/10 bg-[#1d1d21] transition-colors hover:border-[#818cf8]"
-              >
-                {/* Preview Card */}
-                <div className="relative flex h-44 flex-col justify-between overflow-hidden border-b border-white/10 bg-white p-5 text-[#171719]">
-                  <div className="flex items-center justify-between border-b border-black/10 pb-2 text-[10px] text-zinc-500">
-                    <span className="font-mono">{item.website}</span>
-                    <span className="h-2 w-2 rounded-full bg-[#5b5bf6]" />
-                  </div>
-                  <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#5b5bf6]">
-                      {item.category}
+            {visible.map((item) => {
+              const mockupSrc = CATEGORY_MOCKUPS[item.category] ?? "/assets/mockups/pixvarse-wordpress-corporate.svg";
+              return (
+                <Link
+                  key={item.slug}
+                  href={`/saas-showcase/${item.slug}`}
+                  className="group flex flex-col border border-white/10 bg-[#1d1d21] transition-colors hover:border-[#818cf8]"
+                >
+                  {/* Preview Card */}
+                  <div className="relative h-48 overflow-hidden border-b border-white/10 bg-[#111114]">
+                    <img
+                      src={mockupSrc}
+                      alt={`${item.name} architecture preview`}
+                      width={480}
+                      height={300}
+                      className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent px-4 py-3 text-[10px]">
+                      <span className="font-mono text-zinc-300">{item.website}</span>
+                      <span className="border border-[#818cf8]/40 bg-[#5b5bf6]/20 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#c7d2fe]">
+                        {item.category}
+                      </span>
                     </div>
-                    <div className="mt-1.5 text-base font-medium leading-snug text-[#171719]">
-                      {item.tagline}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111114] via-[#111114]/80 to-transparent px-4 pb-3 pt-6">
+                      <p className="line-clamp-2 text-xs leading-snug text-zinc-200">{item.tagline}</p>
                     </div>
                   </div>
-                </div>
 
-                {/* Card Meta */}
-                <div className="flex items-center justify-between p-5">
-                  <div>
-                    <h2 className="text-base font-medium text-white group-hover:text-[#818cf8]">
-                      {item.name}
-                    </h2>
-                    <span className="mt-1 block font-mono text-[10px] text-zinc-400">
-                      Pixvarse Capability Track
-                    </span>
+                  {/* Card Meta */}
+                  <div className="flex items-center justify-between p-5">
+                    <div>
+                      <h2 className="text-base font-medium text-white group-hover:text-[#818cf8]">
+                        {item.name}
+                      </h2>
+                      <span className="mt-1 block font-mono text-[10px] text-zinc-400">
+                        Pixvarse Capability Track
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-white" />
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-white" />
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Pagination */}

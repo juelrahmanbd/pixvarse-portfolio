@@ -14,7 +14,7 @@ Both `https://www.grafit.agency/` and `http://127.0.0.1:3000/` were opened direc
 
 ### High-Level Asset Count Comparison (Home `/` DOM)
 - **Reference (`https://www.grafit.agency/`):** `156` rendered `<img>` nodes (including repeated marquee/card images across multiple sections), `6` `<canvas>` surfaces (480×236 hero render canvas, dotted globe, radial orbit, ambient noise canvases), `56` inline `<svg>` elements.
-- **Pixvarse (`http://127.0.0.1:3000/`):** `42` local assets under `public/assets/`, zero external CDN `<img>` or `<script>` dependencies (`0` requests to `grafit.agency`, `website-files.com`, or `cdn.sanity.io`), WebGL2 procedural hero `<canvas>` (`480×236` CSS-scaled cleanly via `HeroCrystalCanvas.tsx`), HTML5 Canvas stippled halftone orbital sphere (`WhyPixvarseSection.tsx`), and bespoke inline `<svg>` vector diagrams & UI icons.
+- **Pixvarse (`http://127.0.0.1:3000/`):** `43` local assets under `public/assets/`, zero external CDN `<img>` or `<script>` dependencies (`0` requests to `grafit.agency`, `website-files.com`, or `cdn.sanity.io`), WebGL2 procedural hero `<canvas>` (`480×236` CSS-scaled cleanly via `HeroCrystalCanvas.tsx`), HTML5 Canvas stippled halftone orbital sphere (`WhyPixvarseSection.tsx`), Juel Rahman's official founder portrait photograph (`public/assets/images/juel-rahman-founder.jpg`), and bespoke inline `<svg>` vector diagrams & UI icons.
 
 ---
 
@@ -33,14 +33,14 @@ All reference assets inspected in Chrome were evaluated strictly for **licensing
 | **Architecture Showcases (Angled Mockups)** | Sanity CDN SaaS client screenshots (`cdn.sanity.io/images/...`) over purple gradient/halftone frames | `1200×750` responsive frames | **Removed** third-party client screenshots — replaced with Pixvarse Demo Showcases clearly labeled `DEMO SHOWCASE` | `public/assets/mockups/*.svg`: [`pixvarse-wordpress-corporate.svg`](file:///D:/Grafit-Local-Recreation/public/assets/mockups/pixvarse-wordpress-corporate.svg), [`pixvarse-elementor-divi.svg`](file:///D:/Grafit-Local-Recreation/public/assets/mockups/pixvarse-elementor-divi.svg), [`pixvarse-woocommerce-store.svg`](file:///D:/Grafit-Local-Recreation/public/assets/mockups/pixvarse-woocommerce-store.svg), [`pixvarse-saas-nextjs.svg`](file:///D:/Grafit-Local-Recreation/public/assets/mockups/pixvarse-saas-nextjs.svg), [`pixvarse-laravel-automation.svg`](file:///D:/Grafit-Local-Recreation/public/assets/mockups/pixvarse-laravel-automation.svg) |
 | **Growth Engine Diagram** | Borderless 4-column halftone hairline grid (`DESIGN \| BUILD \| OPTIMIZE \| LEARN`) + smooth Bezier curve + center hub node | Full-width responsive architectural canvas | Recreated faithfully as crisp SVG + Tailwind responsive layout | Custom inline SVG diagram & floating engineering stage pills in `GrowthEngineSticky.tsx` (`DISCOVERY`, `WORDPRESS`, `APPLICATIONS`, `SEO & GROWTH`) wired to `PIXVARSE ENGINEERING SYSTEM` |
 | **Why Us Orbital Halftone Sphere** | Dotted radial globe `<canvas>` (`175–569px`) + ambient orbital curve | Interactive `<canvas>` | Recreated cleanly with HTML5 2D stippled radial particle sphere | `StippledGlobeCanvas` in `WhyPixvarseSection.tsx` + monochrome blueprint cards |
-| **Team / Founder Portrait** | `_astro/grafit-team.png` (`352×405`, plus small circular avatars) | Raster group photo | Removed Grafit staff photo — added dedicated Founder & CEO slot for **Juel Rahman** | [`founder-portrait.svg`](file:///D:/Grafit-Local-Recreation/public/assets/images/founder-portrait.svg) (clearly marked replaceable portrait slot in `FounderSection.tsx` & `/about`) |
+| **Team / Founder Portrait** | `_astro/grafit-team.png` (`352×405`, plus small circular avatars) | Raster group photo | Removed Grafit staff photo — installed **Founder & CEO Juel Rahman** official portrait photograph | [`juel-rahman-founder.jpg`](file:///D:/Grafit-Local-Recreation/public/assets/images/juel-rahman-founder.jpg) (`287,791 B` active in `FounderSection.tsx`, `/about`, and `/contact`) |
 | **Approach & Global Map Vectors** | 6 technical blueprint diagrams + studio location globe | Vector SVG (`~428–1382 bytes`) | Recreated in house | `public/assets/illustrations/approach-1.svg` through `approach-6.svg` + [`team-studio-map.svg`](file:///D:/Grafit-Local-Recreation/public/assets/illustrations/team-studio-map.svg) |
 | **Blog & Service Cover Artwork** | Sanity editorial graphics & abstract technical grids | Vector SVG covers | Recreated locally with Pixvarse branding | `public/assets/blog/*.svg` (6 files) + `public/assets/services/ai-native-architecture.svg`, `design-system-grid.svg` |
 | **Motion Reel Video** | Reference background motion clip | `.webm` loop | Local WebM motion clip generated in repo | [`motion-reel.webm`](file:///D:/Grafit-Local-Recreation/public/assets/videos/motion-reel.webm) (`244,841 bytes`) |
 
 ---
 
-## 3. Complete Local Asset Inventory (`42` Files Verified on Disk)
+## 3. Complete Local Asset Inventory (`43` Files Verified on Disk)
 
 All files stored inside `D:\Grafit-Local-Recreation\public\assets\` and actively wired into the Next.js build:
 
@@ -54,8 +54,9 @@ All files stored inside `D:\Grafit-Local-Recreation\public\assets\` and actively
    - `pixvarse-woocommerce-store.svg` (`2,859 B`)
    - `pixvarse-saas-nextjs.svg` (`2,827 B`)
    - `pixvarse-laravel-automation.svg` (`2,862 B`)
-3. **Images & Posters (`public/assets/images/` — 5 files):**
-   - `founder-portrait.svg` (`2,517 B`)
+3. **Images & Posters (`public/assets/images/` — 6 files):**
+   - `juel-rahman-founder.jpg` (`287,791 B`) — official Founder & CEO portrait photograph
+   - `founder-portrait.svg` (`2,517 B`) — vector fallback template
    - `pixvarse-og.svg` (`1,989 B`)
    - `hero-crystal-poster.svg` (`378 B`)
    - `hero-indigo-dither.svg` (`713 B`)

@@ -136,8 +136,14 @@ export default function ContactPage() {
                 {activeProof.quote}
               </p>
               <div className="mt-6 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center border border-white/15 bg-[#242429] font-mono text-xs text-[#818cf8]">
-                  PX
+                <div className="h-11 w-11 shrink-0 overflow-hidden border border-white/20 bg-[#242429]">
+                  <img
+                    src={PIXVARSE_BRAND.founder.portraitSrc}
+                    alt={PIXVARSE_BRAND.founder.portraitAlt}
+                    width={44}
+                    height={44}
+                    className="h-full w-full object-cover object-top"
+                  />
                 </div>
                 <div>
                   <div className="text-sm font-medium text-white">{activeProof.author}</div>
