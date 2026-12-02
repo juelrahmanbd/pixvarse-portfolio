@@ -8,6 +8,7 @@ import { PARTNERSHIP_PILLARS_HOME, TRUSTED_LOGOS_GRID } from "@/data/homepage";
 import { CASE_STUDIES } from "@/data/work";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { BrandLockup } from "@/components/ui/BrandIcon";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { LocalVideoPlayer } from "@/components/shared/LocalVideoPlayer";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
@@ -92,13 +93,7 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
                     idx < 4 ? "sm:border-r" : ""
                   } ${idx % 2 === 0 ? "border-r sm:border-r" : ""}`}
                 >
-                  <img
-                    src={item.logoSrc}
-                    alt={item.name}
-                    width={132}
-                    height={28}
-                    className="h-6 w-auto opacity-90 transition-opacity hover:opacity-100"
-                  />
+                  <BrandLockup brand={item.name} label={item.name} surface="dark" size="md" />
                 </Link>
               )
             )}

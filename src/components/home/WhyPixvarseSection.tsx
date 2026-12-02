@@ -6,15 +6,9 @@ import gsap from "gsap";
 import { ArrowRight, Code2, Layers, Search, Wrench } from "lucide-react";
 import { WHY_PIXVARSE_BENTO } from "@/data/homepage";
 import { Crosshair } from "@/components/ui/Crosshair";
+import { BrandLockup, BrandMark } from "@/components/ui/BrandIcon";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { prefersReducedMotion, registerGsapScrollTrigger } from "@/lib/motion";
-
-const STRIP_LOGOS: Record<string, string> = {
-  WordPress: "/assets/logos/tech/wordpress.svg",
-  Elementor: "/assets/logos/tech/elementor.svg",
-  "Divi 5": "/assets/logos/tech/divi5.svg",
-  "Next.js": "/assets/logos/tech/nextjs.svg",
-};
 
 export function WhyPixvarseSection() {
   const gaugeNeedleRef = useRef<SVGLineElement | null>(null);
@@ -211,16 +205,16 @@ export function WhyPixvarseSection() {
             </div>
             <div className="mt-6 flex items-center justify-center gap-3">
               {[
-                { name: "WordPress", rotate: "-rotate-6", Icon: Wrench },
-                { name: "Divi 5", rotate: "rotate-0 -translate-y-1.5", Icon: Layers },
-                { name: "Next.js", rotate: "rotate-6", Icon: Code2 },
+                { name: "WordPress", rotate: "-rotate-6" },
+                { name: "Divi 5", rotate: "rotate-0 -translate-y-1.5" },
+                { name: "Next.js", rotate: "rotate-6" },
               ].map((p) => (
                 <div
                   key={p.name}
                   title={p.name}
                   className={`flex h-16 w-16 ${p.rotate} flex-col items-center justify-center rounded-xl border border-white/15 bg-[#232329] shadow-xl`}
                 >
-                  <p.Icon strokeWidth={1.55} className="h-4 w-4 text-[#818cf8]" />
+                  <BrandMark brand={p.name} surface="dark" size="sm" />
                   <span className="mt-1.5 font-mono text-[9px] text-zinc-300">{p.name}</span>
                 </div>
               ))}
@@ -232,14 +226,7 @@ export function WhyPixvarseSection() {
             <p className="text-sm text-zinc-400">Production-proven architecture across the full web stack</p>
             <div className="my-6 flex flex-wrap items-center justify-center gap-7">
               {WHY_PIXVARSE_BENTO.capabilitiesStrip.map((name) => (
-                <img
-                  key={name}
-                  src={STRIP_LOGOS[name] ?? "/assets/logos/tech/wordpress.svg"}
-                  alt={name}
-                  width={120}
-                  height={26}
-                  className="h-6 w-auto opacity-90"
-                />
+                <BrandLockup key={name} brand={name} label={name} surface="dark" size="sm" />
               ))}
             </div>
             <Link

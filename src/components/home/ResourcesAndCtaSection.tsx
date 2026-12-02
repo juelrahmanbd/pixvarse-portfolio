@@ -7,6 +7,7 @@ import { ArrowRight, Mail } from "lucide-react";
 import { FINAL_CTA_HOME, RESOURCES_HOME } from "@/data/homepage";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { BrandLockup } from "@/components/ui/BrandIcon";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
@@ -215,20 +216,8 @@ export function ResourcesAndCtaSection() {
               CORE ECOSYSTEMS WE ENGINEER IN PRODUCTION
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-8">
-              {[
-                { name: "WordPress", src: "/assets/logos/tech/wordpress.svg" },
-                { name: "Elementor Pro", src: "/assets/logos/tech/elementor.svg" },
-                { name: "Divi 5", src: "/assets/logos/tech/divi5.svg" },
-                { name: "Next.js", src: "/assets/logos/tech/nextjs.svg" },
-              ].map((stack) => (
-                <img
-                  key={stack.name}
-                  src={stack.src}
-                  alt={stack.name}
-                  width={120}
-                  height={24}
-                  className="h-6 w-auto opacity-85"
-                />
+              {["WordPress", "Elementor Pro", "Divi 5", "Next.js"].map((name) => (
+                <BrandLockup key={name} brand={name} label={name} surface="light" size="md" />
               ))}
             </div>
           </div>

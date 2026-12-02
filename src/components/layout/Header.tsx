@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLockup } from "@/components/ui/BrandIcon";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -390,11 +391,7 @@ export function Header() {
                           >
                             <div className="col-span-7 flex flex-col justify-between p-6">
                               <div className="flex items-center gap-3">
-                                <img
-                                  src="/assets/logos/tech/wordpress.svg"
-                                  alt="WordPress Flagship"
-                                  className="h-6 w-auto"
-                                />
+                                <BrandLockup brand="wordpress" label="WordPress" surface="dark" size="md" />
                                 <div className="flex gap-1.5">
                                   {OUR_WORK_MEGA_MENU.featuredCaseStudy.tags.map((t) => (
                                     <span

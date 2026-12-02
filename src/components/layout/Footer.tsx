@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLockup } from "@/components/ui/BrandIcon";
 import {
   ArrowUpRight,
   Compass,
@@ -318,18 +319,15 @@ export function Footer() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="group flex flex-col justify-center gap-1.5 bg-[#141418] px-4 py-3.5 transition-colors duration-200 hover:bg-[#202024] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#818cf8]"
+                    className="group flex flex-col justify-center bg-[#141418] px-4 py-3.5 transition-colors duration-200 hover:bg-[#202024] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#818cf8]"
                   >
-                    <img
-                      src={item.src}
-                      alt={item.name}
-                      width={132}
-                      height={28}
-                      className="h-[22px] w-auto self-start object-contain object-left opacity-90 transition-opacity group-hover:opacity-100"
+                    <BrandLockup
+                      brand={item.name}
+                      label={item.name}
+                      subtitle={item.role}
+                      surface="dark"
+                      size="sm"
                     />
-                    <span className="font-mono text-[10px] tracking-[0.04em] text-[#92929D] transition-colors group-hover:text-[#B1B1BA]">
-                      {item.role}
-                    </span>
                   </Link>
                 ))}
               </div>

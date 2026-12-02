@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 28" fill="none">
-  <circle cx="14" cy="14" r="9.5" stroke="#E4E4E7" stroke-width="1.5"/>
-           <rect x="9.5" y="9" width="2" height="10" fill="#E4E4E7"/>
-           <rect x="13.5" y="9" width="5.5" height="2" fill="#E4E4E7"/>
-           <rect x="13.5" y="13" width="5.5" height="2" fill="#E4E4E7"/>
-           <rect x="13.5" y="17" width="5.5" height="2" fill="#E4E4E7"/>
-  <text x="31" y="18.8" fill="#E4E4E7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.02em">Elementor Pro</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 28" fill="none">
+  <g transform="translate(2, 3) scale(0.9167)">
+    <path d="M12 0C5.372 0 0 5.372 0 12c0 6.626 5.372 12 12 12s12-5.372 12-12c0-6.626-5.372-12-12-12ZM9 17H7V7H9Zm8 0H11V15h6Zm0-4H11V11h6Zm0-4H11V7h6Z" fill="#E83E7E"/>
+  </g>
+  <text x="33" y="18.8" fill="#F5F5F7" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.02em">Elementor Pro</text>
 </svg>

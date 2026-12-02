@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Layers, TrendingUp, Zap } from "lucide-react";
 import { HERO_DATA, TRUSTED_LOGOS_GRID } from "@/data/homepage";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { BrandLockup } from "@/components/ui/BrandIcon";
 import { HeroCrystalCanvas } from "@/components/home/HeroCrystalCanvas";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { EASE_GRAFIT } from "@/lib/motion";
@@ -181,12 +182,12 @@ export function HeroSection() {
                     idx < 4 ? "lg:border-r" : ""
                   } ${idx === 0 || idx === 3 ? "border-r lg:border-r" : ""}`}
                 >
-                  <img
-                    src={item.logoSrc}
-                    alt={item.name}
-                    width={132}
-                    height={28}
-                    className="h-7 w-auto opacity-85 transition-opacity duration-200 group-hover:opacity-0"
+                  <BrandLockup
+                    brand={item.name}
+                    label={item.name}
+                    surface="dark"
+                    size="md"
+                    className="opacity-95 transition-opacity duration-200 group-hover:opacity-0"
                   />
                   <span className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#818cf8] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     {item.badge}
@@ -207,12 +208,12 @@ export function HeroSection() {
                   idx < 5 ? "lg:border-r" : ""
                 } ${idx % 2 === 0 ? "border-r lg:border-r" : ""}`}
               >
-                <img
-                  src={item.logoSrc}
-                  alt={item.name}
-                  width={132}
-                  height={28}
-                  className="h-7 w-auto opacity-85 transition-opacity duration-200 group-hover:opacity-0"
+                <BrandLockup
+                  brand={item.name}
+                  label={item.name}
+                  surface="dark"
+                  size="md"
+                  className="opacity-95 transition-opacity duration-200 group-hover:opacity-0"
                 />
                 <span className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#818cf8] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   {item.badge}

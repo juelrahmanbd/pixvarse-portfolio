@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 28" fill="none">
-  <circle cx="14" cy="14" r="9.5" stroke="#818CF8" stroke-width="1.6"/>
-           <path d="M10.5 9.5H14.5C17 9.5 18.5 11.4 18.5 14C18.5 16.6 17 18.5 14.5 18.5H10.5V9.5Z" stroke="#E4E4E7" stroke-width="1.5" stroke-linejoin="round"/>
-  <text x="31" y="18.8" fill="#E4E4E7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.02em">Divi 5</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 28" fill="none">
+  <g transform="translate(2, 3) scale(0.9167)">
+    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1.1 14.5H9.2V7.5h3.9c2.75 0 4.6 1.8 4.6 4.5s-1.85 4.5-4.6 4.5zm-.2-6.85h-1.45v4.7h1.45c1.55 0 2.45-.92 2.45-2.35s-.9-2.35-2.45-2.35z" fill="#9D6BFF"/>
+  </g>
+  <text x="33" y="18.8" fill="#F5F5F7" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.02em">Divi 5</text>
 </svg>

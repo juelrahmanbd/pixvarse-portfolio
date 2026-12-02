@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, ChevronDown, Mail, MapPin } from "lucide-react";
 import { PixvarseLogo } from "@/components/ui/PixvarseLogo";
+import { BrandLockup } from "@/components/ui/BrandIcon";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 import { WhatsAppButton, WhatsAppOfficialIcon } from "@/components/ui/WhatsAppButton";
 import { PIXVARSE_BRAND } from "@/data/brand";
@@ -188,19 +189,14 @@ export default function ContactPage() {
             CORE STACK &amp; SPECIALIZATION
           </p>
           <div className="mt-4 grid grid-cols-2 border border-white/10 sm:grid-cols-4">
-            {[
-              { name: "WordPress", src: "/assets/logos/tech/wordpress.svg" },
-              { name: "Elementor Pro", src: "/assets/logos/tech/elementor.svg" },
-              { name: "Divi 5", src: "/assets/logos/tech/divi5.svg" },
-              { name: "Next.js", src: "/assets/logos/tech/nextjs.svg" },
-            ].map((logo, idx) => (
+            {["WordPress", "Elementor Pro", "Divi 5", "Next.js"].map((name, idx) => (
               <div
-                key={logo.name}
+                key={name}
                 className={`flex h-14 items-center justify-center px-3 ${
                   idx < 3 ? "border-b border-white/10 sm:border-b-0 sm:border-r" : ""
                 }`}
               >
-                <img src={logo.src} alt={logo.name} width={110} height={22} className="h-5 w-auto opacity-85" />
+                <BrandLockup brand={name} label={name} surface="dark" size="sm" />
               </div>
             ))}
           </div>
