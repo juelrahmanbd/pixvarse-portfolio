@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ChevronDown, Mail, MapPin, MessageCircle } from "lucide-react";
+import { CheckCircle2, ChevronDown, Mail, MapPin } from "lucide-react";
 import { PixvarseLogo } from "@/components/ui/PixvarseLogo";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { WhatsAppButton, WhatsAppOfficialIcon } from "@/components/ui/WhatsAppButton";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PARTNERSHIP_PILLARS_HOME } from "@/data/homepage";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
@@ -80,7 +81,7 @@ export default function ContactPage() {
       {/* Left Dark Panel */}
       <div className="relative flex flex-col justify-between overflow-hidden bg-[#171719] p-8 text-[#fafafa] sm:p-12 lg:p-14">
         <div aria-hidden="true" className="bg-infinite-drift pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(91,91,246,0.18),transparent_55%)]" />
-        <div aria-hidden="true" className="bg-infinite-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white to-transparent" />
+        <div aria-hidden="true" className="bg-infinite-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#818cf8]/15 to-transparent" />
 
         <div className="relative z-10">
           <Link href="/" aria-label="Back to Pixvarse Home" className="inline-block text-white">
@@ -116,10 +117,10 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="group flex items-start gap-3"
             >
-              <MessageCircle strokeWidth={1.6} className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+              <WhatsAppOfficialIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#25D366]" />
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">WHATSAPP DIRECT</div>
-                <div className="text-sm text-white group-hover:text-emerald-300">{PIXVARSE_BRAND.contact.whatsappDisplay}</div>
+                <div className="text-sm text-white group-hover:text-[#25D366]">Chat on WhatsApp</div>
               </div>
             </a>
             <div className="flex items-start gap-3">
@@ -261,15 +262,12 @@ export default function ContactPage() {
                   <Mail className="h-3.5 w-3.5" />
                   <span>Send via Email</span>
                 </a>
-                <a
+                <WhatsAppButton
                   href={whatsappDraftHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 border border-black/20 bg-white px-4 py-3 text-xs font-medium text-[#171719] hover:border-black"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
-                  <span>Send via WhatsApp</span>
-                </a>
+                  label="Send via WhatsApp"
+                  variant="light"
+                  className="flex-1"
+                />
               </div>
               <button
                 type="button"
@@ -420,7 +418,7 @@ export default function ContactPage() {
                 </a>{" "}
                 or{" "}
                 <a href={PIXVARSE_BRAND.contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#171719]">
-                  WhatsApp {PIXVARSE_BRAND.contact.whatsappDisplay}
+                  Chat on WhatsApp
                 </a>.{" "}
                 <Link href="/privacy-policy" className="underline">
                   Privacy Policy

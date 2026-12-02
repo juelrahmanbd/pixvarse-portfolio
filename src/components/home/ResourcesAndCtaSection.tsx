@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { FINAL_CTA_HOME, RESOURCES_HOME } from "@/data/homepage";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
 
@@ -160,15 +161,7 @@ export function ResourcesAndCtaSection() {
             <PixvarseButton href={FINAL_CTA_HOME.ctaHref} variant="light">
               {FINAL_CTA_HOME.ctaLabel}
             </PixvarseButton>
-            <a
-              href={PIXVARSE_BRAND.contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white transition-colors hover:border-[#818cf8]"
-            >
-              <MessageCircle strokeWidth={1.65} className="h-4 w-4 text-emerald-400" />
-              <span>WhatsApp {PIXVARSE_BRAND.contact.whatsappDisplay}</span>
-            </a>
+            <WhatsAppButton />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400">

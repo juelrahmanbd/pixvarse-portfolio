@@ -9,7 +9,6 @@ import {
   LayoutTemplate,
   Mail,
   MapPin,
-  MessageCircle,
   Search,
   Sparkles,
   TrendingUp,
@@ -17,6 +16,7 @@ import {
 import { AI_SUMMARY_PROMPTS, FOOTER_COLUMNS } from "@/data/navigation";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { PixvarseLogo } from "@/components/ui/PixvarseLogo";
 import { ContentBoxReveal } from "@/components/motion/ContentBoxReveal";
 
@@ -71,15 +71,7 @@ export function Footer() {
               <PixvarseButton href="/contact" variant="light">
                 Let’s build together
               </PixvarseButton>
-              <a
-                href={PIXVARSE_BRAND.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-zinc-200 transition-colors hover:border-[#818cf8] hover:text-white"
-              >
-                <MessageCircle strokeWidth={1.65} className="h-4 w-4 text-emerald-400" />
-                <span>WhatsApp</span>
-              </a>
+              <WhatsAppButton size="sm" />
             </div>
 
             <div className="mt-8 space-y-1.5 text-xs text-zinc-400">

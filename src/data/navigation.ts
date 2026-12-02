@@ -241,7 +241,7 @@ export const FOOTER_COLUMNS = [
       { label: "Start a Project", href: "/contact" },
       { label: PIXVARSE_BRAND.contact.primaryEmail, href: PIXVARSE_BRAND.contact.mailtoPrimary },
       { label: PIXVARSE_BRAND.contact.supportEmail, href: PIXVARSE_BRAND.contact.mailtoSupport },
-      { label: `WhatsApp ${PIXVARSE_BRAND.contact.whatsappDisplay}`, href: PIXVARSE_BRAND.contact.whatsappUrl },
+      { label: "Chat on WhatsApp", href: PIXVARSE_BRAND.contact.whatsappUrl },
     ],
   },
 ];

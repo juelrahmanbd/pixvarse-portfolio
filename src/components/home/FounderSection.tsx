@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { CheckCircle2, Mail, MapPin, MessageCircle } from "lucide-react";
+import { CheckCircle2, Mail, MapPin } from "lucide-react";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { Crosshair } from "@/components/ui/Crosshair";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 import { CinematicImageReveal } from "@/components/motion/CinematicImageReveal";
 import { WordStaggerReveal } from "@/components/motion/WordStaggerReveal";
@@ -110,20 +111,12 @@ export function FounderSection() {
                   Work with Juel →
                 </Link>
               </div>
-              <div className="flex items-center gap-4 text-xs text-zinc-600">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600">
                 <a href={contact.mailtoPrimary} className="inline-flex items-center gap-1.5 hover:text-[#5b5bf6]">
                   <Mail strokeWidth={1.5} className="h-3.5 w-3.5" />
                   <span>{contact.primaryEmail}</span>
                 </a>
-                <a
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#5b5bf6]"
-                >
-                  <MessageCircle strokeWidth={1.5} className="h-3.5 w-3.5" />
-                  <span>WhatsApp</span>
-                </a>
+                <WhatsAppButton variant="light" size="sm" />
               </div>
             </div>
           </ContentBoxReveal>

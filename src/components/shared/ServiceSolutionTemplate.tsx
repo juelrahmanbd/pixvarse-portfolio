@@ -8,6 +8,7 @@ import { PARTNERSHIP_PILLARS_HOME, TRUSTED_LOGOS_GRID } from "@/data/homepage";
 import { CASE_STUDIES } from "@/data/work";
 import { PIXVARSE_BRAND } from "@/data/brand";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { LocalVideoPlayer } from "@/components/shared/LocalVideoPlayer";
 import { EditorialTextReveal } from "@/components/motion/EditorialTextReveal";
 
@@ -407,15 +408,13 @@ export function ServiceSolutionTemplate({ data }: { data: ServiceOrSolutionPage 
             <a href={PIXVARSE_BRAND.contact.mailtoPrimary} className="underline hover:text-white">
               {PIXVARSE_BRAND.contact.primaryEmail}
             </a>{" "}
-            or{" "}
-            <a href={PIXVARSE_BRAND.contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              WhatsApp {PIXVARSE_BRAND.contact.whatsappDisplay}
-            </a>.
+            or start an instant conversation below.
           </p>
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <PixvarseButton href="/contact" variant="light">
               Start your project
             </PixvarseButton>
+            <WhatsAppButton />
           </div>
         </div>
       </section>
