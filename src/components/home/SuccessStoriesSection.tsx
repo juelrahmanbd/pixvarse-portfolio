@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight, Code2, Layers, ShieldCheck } from "lucide-react";
 import { SUCCESS_STORIES } from "@/data/homepage";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
+import { EASE_GRAFIT, VIEWPORT_ONCE } from "@/lib/motion";
 
 export function SuccessStoriesSection() {
   return (
@@ -30,12 +32,19 @@ export function SuccessStoriesSection() {
 
         {/* 3 Architectural Device/Browser Showcase Cards matching ref-scroll-02.png */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {SUCCESS_STORIES.map((card) => (
-            <Link
+          {SUCCESS_STORIES.map((card, idx) => (
+            <motion.div
               key={card.id}
-              href={card.href}
-              className={`group relative flex min-h-[450px] flex-col justify-between overflow-hidden rounded-lg border border-black/10 p-7 text-white transition-transform duration-300 hover:-translate-y-1 ${card.bgClass}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.42, delay: idx * 0.08, ease: EASE_GRAFIT }}
+              className="flex"
             >
+              <Link
+                href={card.href}
+                className={`group relative flex min-h-[450px] w-full flex-col justify-between overflow-hidden rounded-lg border border-black/10 p-7 text-white transition-transform duration-300 hover:-translate-y-1 ${card.bgClass}`}
+              >
               {/* Subtle halftone dot layer for visual depth */}
               <div className="bg-halftone-dark pointer-events-none absolute inset-0 opacity-30" />
 
@@ -125,7 +134,8 @@ export function SuccessStoriesSection() {
                   <ArrowRight strokeWidth={1.65} className="h-3.5 w-3.5" />
                 </span>
               </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>

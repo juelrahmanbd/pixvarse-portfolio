@@ -26,11 +26,21 @@ export function ResourcesAndCtaSection() {
               className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-sm border border-black/10 bg-[radial-gradient(circle_at_70%_45%,#c7ceff_0%,#e2e6ff_48%,#f5f6ff_100%)] p-8 transition-transform duration-200 hover:-translate-y-0.5 lg:col-span-6"
             >
               <div className="bg-halftone-light pointer-events-none absolute inset-0 opacity-40" />
-              <div className="relative z-10 flex items-center justify-between">
+              <div className="relative z-10 flex items-center justify-between gap-4">
                 <span className="inline-flex items-center gap-2 border border-black/15 bg-white/95 px-3.5 py-2 text-xs font-medium text-[#171719] shadow-xs">
                   <span>{RESOURCES_HOME.featuredPost.title}</span>
                   <ArrowRight strokeWidth={1.65} className="h-3.5 w-3.5" />
                 </span>
+              </div>
+              <div className="relative z-10 my-5 overflow-hidden border border-black/15 bg-[#171719]">
+                <img
+                  src="/assets/blog/blog-wordpress-arch.jpg"
+                  alt="WordPress engineering editorial preview"
+                  width={560}
+                  height={240}
+                  loading="lazy"
+                  className="h-36 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
               <div className="relative z-10">
                 <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-600">
@@ -64,12 +74,12 @@ export function ResourcesAndCtaSection() {
                 </div>
                 <div className="mt-6 flex items-end justify-between gap-4">
                   <img
-                    src="/assets/mockups/pixvarse-wordpress-corporate.svg"
+                    src="/assets/mockups/pixvarse-wordpress-corporate.jpg"
                     alt="Pixvarse WordPress architecture preview"
                     width={240}
                     height={140}
                     loading="lazy"
-                    className="h-24 w-44 border border-black/10 object-cover shadow-md transition-transform duration-300 group-hover:-translate-y-1"
+                    className="h-24 w-44 border border-black/10 object-cover shadow-md transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03]"
                   />
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#171719] text-white transition-transform group-hover:translate-x-0.5">
                     <ArrowRight strokeWidth={1.65} className="h-4 w-4" />

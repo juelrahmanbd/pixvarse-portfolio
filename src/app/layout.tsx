@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/layout/CookieConsent";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import { PIXVARSE_BRAND } from "@/data/brand";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -116,10 +117,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <CookieConsent />
+        <MotionProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <CookieConsent />
+        </MotionProvider>
       </body>
     </html>
   );

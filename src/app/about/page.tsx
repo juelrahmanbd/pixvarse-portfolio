@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FounderSection } from "@/components/home/FounderSection";
 import { PIXVARSE_BRAND } from "@/data/brand";
+import { Crosshair } from "@/components/ui/Crosshair";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
 export const metadata: Metadata = {
@@ -43,6 +44,18 @@ export default function AboutPage() {
             {founder.extendedBio.map((para) => (
               <p key={para}>{para}</p>
             ))}
+          </div>
+
+          <div className="relative mt-10 border border-black/10 bg-[#171719] p-2">
+            <Crosshair size={10} className="pointer-events-none absolute -left-[5px] -top-[5px] z-10 text-zinc-400" />
+            <Crosshair size={10} className="pointer-events-none absolute -right-[5px] -top-[5px] z-10 text-zinc-400" />
+            <img
+              src="/assets/images/pixvarse-studio-workspace.jpg"
+              alt="Pixvarse digital engineering workspace in Dhaka"
+              width={960}
+              height={540}
+              className="aspect-[16/9] w-full object-cover"
+            />
           </div>
 
           <div className="mt-10 border border-black/10 bg-[#fafafa] p-6">

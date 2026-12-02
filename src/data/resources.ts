@@ -36,7 +36,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Juel Rahman",
     excerpt:
       "When should a business choose a bespoke Gutenberg/ACF Pro WordPress theme, versus a clean Elementor Pro or Divi 5 build? Here is the practical engineering tradeoff.",
-    coverImage: "/assets/blog/webflow-design.svg",
+    coverImage: "/assets/blog/blog-wordpress-arch.jpg",
     sections: [
       {
         heading: "1. When Custom Gutenberg + ACF Pro Wins",
@@ -61,7 +61,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Juel Rahman",
     excerpt:
       "A practical breakdown of diagnosing render-blocking scripts, unindexed WooCommerce queries, LCP bottlenecks, and layout shift (CLS) in production WordPress builds.",
-    coverImage: "/assets/blog/cro-growth.svg",
+    coverImage: "/assets/blog/blog-performance-seo.jpg",
     sections: [
       {
         heading: "1. Prune Heavy Plugins Before Adding Caching",
@@ -82,7 +82,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Juel Rahman",
     excerpt:
       "From responsive product filtering and fast cart drawers to clean Product schema and reliable payment gateways, here is how Pixvarse builds WooCommerce cleanly.",
-    coverImage: "/assets/blog/saas-pages.svg",
+    coverImage: "/assets/blog/blog-woocommerce-ux.jpg",
     sections: [
       {
         heading: "1. Mobile Shopping UX Matters Most",
@@ -103,7 +103,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Juel Rahman",
     excerpt:
       "Honest technical guidance on matching your business model to custom WordPress, React/Next.js, or Laravel without over-engineering or under-scoping.",
-    coverImage: "/assets/blog/b2b-webflow.svg",
+    coverImage: "/assets/mockups/pixvarse-saas-nextjs.jpg",
     sections: [
       {
         heading: "1. Content & Corporate Publishing -> WordPress",
@@ -124,7 +124,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Juel Rahman",
     excerpt:
       "How to map legacy URLs with 301 redirects, preserve structured JSON-LD schema, test staging environments thoroughly, and cut over DNS with zero downtime.",
-    coverImage: "/assets/blog/migration-guide.svg",
+    coverImage: "/assets/blog/blog-performance-seo.jpg",
     sections: [
       {
         heading: "1. Snapshot Before Touching DNS",
@@ -145,7 +145,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Pixvarse Team",
     excerpt:
       "How creative and marketing studios partner cleanly with Pixvarse to translate Figma files into clean WordPress, Elementor, Divi 5, and React builds.",
-    coverImage: "/assets/blog/saas-agencies.svg",
+    coverImage: "/assets/images/pixvarse-studio-workspace.jpg",
     sections: [
       {
         heading: "1. Pixel Fidelity & Clean Git Conventions",
@@ -171,7 +171,7 @@ export function getBlogArticleBySlug(slug: string): BlogArticle {
     publishedAt: "Pixvarse Editorial",
     author: "Juel Rahman",
     excerpt: `Practical engineering perspective on ${readableTitle.toLowerCase()} by the Pixvarse team.`,
-    coverImage: "/assets/blog/webflow-design.svg",
+    coverImage: "/assets/blog/blog-wordpress-arch.jpg",
     sections: [
       {
         heading: "Engineering Perspective",

@@ -48,7 +48,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "18+ Blocks", label: "Reusable branded sections for internal marketing autonomy" },
       { value: "CLS 0.00", label: "Zero layout shift across desktop and mobile viewports" },
     ],
-    mockupImage: "/assets/mockups/pixvarse-wordpress-corporate.svg",
+    mockupImage: "/assets/mockups/pixvarse-wordpress-corporate.jpg",
     challenge:
       "Corporate marketing teams frequently inherit legacy WordPress sites weighed down by conflicting plugins, disorganized shortcodes, and slow mobile rendering that hurt search rankings.",
     solution:
@@ -80,7 +80,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "Zero Bloat", label: "Minimal third-party widget add-ons for safe long-term updates" },
       { value: "White-Label", label: "Structured for seamless agency team collaboration" },
     ],
-    mockupImage: "/assets/mockups/pixvarse-elementor-divi.svg",
+    mockupImage: "/assets/mockups/pixvarse-elementor-divi.jpg",
     challenge:
       "Default page-builder sites often suffer from inline style overrides, slow CSS/JS bundles, and inconsistent spacing across tablet and mobile breakpoints.",
     solution:
@@ -112,7 +112,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "Clean Schema", label: "Structured Product & Offer JSON-LD for search visibility" },
       { value: "Safe Overrides", label: "Official WooCommerce hook architecture built for safe updates" },
     ],
-    mockupImage: "/assets/mockups/pixvarse-woocommerce-store.svg",
+    mockupImage: "/assets/mockups/pixvarse-woocommerce-store.jpg",
     challenge:
       "Many WooCommerce sites bog down under unindexed catalog queries and multi-step checkouts that frustrate mobile shoppers.",
     solution:
@@ -144,7 +144,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "Accessible", label: "Keyboard-friendly tables, filters, and ARIA semantics" },
       { value: "Modular", label: "Design-token-driven component library for rapid feature scaling" },
     ],
-    mockupImage: "/assets/mockups/pixvarse-saas-nextjs.svg",
+    mockupImage: "/assets/mockups/pixvarse-saas-nextjs.jpg",
     challenge:
       "Scaling SaaS products often suffer from fragmented UI patterns, sluggish data tables, and tight coupling between marketing sites and application shells.",
     solution:
@@ -176,7 +176,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "RBAC Safe", label: "Granular role permissions and CSRF/SQLi/XSS protection" },
       { value: "Queue Ready", label: "Automated background jobs, webhooks, and status alerts" },
     ],
-    mockupImage: "/assets/mockups/pixvarse-laravel-automation.svg",
+    mockupImage: "/assets/images/pixvarse-studio-workspace.jpg",
     challenge:
       "Growing operations outgrow spreadsheets and generic SaaS tools, needing custom workflows, permission boundaries, and clean reporting dashboards.",
     solution:
@@ -203,7 +203,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Custom WordPress theme with 18 reusable ACF Pro blocks, multi-attribute archive filtering, and strict Core Web Vitals optimization.",
     services: ["Custom WordPress", "ACF Pro", "Technical SEO"],
     resultMetric: "Flagship WordPress Showcase",
-    mockupImage: "/assets/mockups/pixvarse-wordpress-corporate.svg",
+    mockupImage: "/assets/mockups/pixvarse-wordpress-corporate.jpg",
     featuredCaseStudy: "/case-studies/corporate-consulting-platform",
   },
   {
@@ -213,7 +213,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Responsive React, Next.js, and TypeScript dashboard featuring filterable tables, clean tokens, and REST API readiness.",
     services: ["Next.js", "TypeScript", "UI/UX Systems"],
     resultMetric: "React / Next.js Showcase",
-    mockupImage: "/assets/mockups/pixvarse-saas-nextjs.svg",
+    mockupImage: "/assets/mockups/pixvarse-saas-nextjs.jpg",
     featuredCaseStudy: "/case-studies/modern-saas-analytics-interface",
   },
   {
@@ -223,7 +223,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Editorial studio website built cleanly with systematized Elementor Pro templates and lean motion choreography.",
     services: ["Elementor Pro", "Responsive UI", "Performance"],
     resultMetric: "Elementor Pro Showcase",
-    mockupImage: "/assets/mockups/pixvarse-elementor-divi.svg",
+    mockupImage: "/assets/mockups/pixvarse-elementor-divi.jpg",
     featuredCaseStudy: "/case-studies/creative-agency-portfolio-platform",
   },
   {
@@ -233,7 +233,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Scalable Laravel and Inertia.js operational platform managing role-based dispatch workflows and API integrations.",
     services: ["Laravel", "REST APIs", "MySQL"],
     resultMetric: "Laravel Backend Showcase",
-    mockupImage: "/assets/mockups/pixvarse-laravel-automation.svg",
+    mockupImage: "/assets/images/pixvarse-studio-workspace.jpg",
     featuredCaseStudy: "/case-studies/logistics-fleet-management-system",
   },
   {
@@ -243,7 +243,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Custom WooCommerce storefront featuring Ajax product filtering, tailored product UX, and streamlined mobile checkout.",
     services: ["WooCommerce", "Custom Theme", "Checkout UX"],
     resultMetric: "WooCommerce Showcase",
-    mockupImage: "/assets/mockups/pixvarse-woocommerce-store.svg",
+    mockupImage: "/assets/mockups/pixvarse-woocommerce-store.jpg",
     featuredCaseStudy: "/case-studies/lifestyle-apparel-ecommerce-storefront",
   },
   {
@@ -253,7 +253,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     summary: "Demo Showcase: Custom WordPress directory built on Divi & Divi 5 architecture with custom post types and structured location filtering.",
     services: ["Divi 5", "WordPress CPT", "Technical SEO"],
     resultMetric: "Divi 5 Showcase",
-    mockupImage: "/assets/mockups/pixvarse-elementor-divi.svg",
+    mockupImage: "/assets/mockups/pixvarse-elementor-divi.jpg",
     featuredCaseStudy: "/case-studies/corporate-consulting-platform",
   },
 ];

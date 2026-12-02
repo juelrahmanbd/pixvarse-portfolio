@@ -7,14 +7,14 @@ import { SHOWCASE_CATEGORIES, SAAS_SHOWCASE_ITEMS } from "@/data/resources";
 import { PixvarseButton } from "@/components/ui/PixvarseButton";
 
 const CATEGORY_MOCKUPS: Record<string, string> = {
-  WordPress: "/assets/mockups/pixvarse-wordpress-corporate.svg",
-  "Visual Builders": "/assets/mockups/pixvarse-elementor-divi.svg",
-  "E-Commerce": "/assets/mockups/pixvarse-woocommerce-store.svg",
-  Frontend: "/assets/mockups/pixvarse-saas-nextjs.svg",
-  "Backend & APIs": "/assets/mockups/pixvarse-laravel-automation.svg",
-  "SEO & Speed": "/assets/mockups/pixvarse-wordpress-corporate.svg",
-  "Security & Care": "/assets/mockups/pixvarse-wordpress-corporate.svg",
-  "AI & Automation": "/assets/mockups/pixvarse-laravel-automation.svg",
+  WordPress: "/assets/mockups/pixvarse-wordpress-corporate.jpg",
+  "Visual Builders": "/assets/mockups/pixvarse-elementor-divi.jpg",
+  "E-Commerce": "/assets/mockups/pixvarse-woocommerce-store.jpg",
+  Frontend: "/assets/mockups/pixvarse-saas-nextjs.jpg",
+  "Backend & APIs": "/assets/images/pixvarse-studio-workspace.jpg",
+  "SEO & Speed": "/assets/blog/blog-performance-seo.jpg",
+  "Security & Care": "/assets/blog/blog-wordpress-arch.jpg",
+  "AI & Automation": "/assets/mockups/pixvarse-saas-nextjs.jpg",
 };
 
 const PAGE_SIZE = 9;

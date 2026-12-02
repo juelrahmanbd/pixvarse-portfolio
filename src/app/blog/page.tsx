@@ -54,20 +54,28 @@ export default function BlogListingPage() {
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Link
             href={`/blog/${featured.slug}`}
-            className="group flex min-h-[360px] flex-col justify-between border border-black/10 bg-gradient-to-br from-[#f3f4ff] via-[#dde1ff] to-[#c4cbff] p-8 transition-transform hover:-translate-y-0.5 lg:col-span-7"
+            className="group relative flex min-h-[360px] flex-col justify-between overflow-hidden border border-black/10 bg-[#171719] p-8 text-white transition-transform hover:-translate-y-0.5 lg:col-span-7"
           >
-            <div>
-              <span className="inline-block border border-black/15 bg-white/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
+            <img
+              src={featured.coverImage}
+              alt={featured.title}
+              width={720}
+              height={405}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171719] via-[#171719]/75 to-transparent" />
+            <div className="relative z-10">
+              <span className="inline-block border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
                 {featured.tag}
               </span>
-              <h2 className="mt-5 max-w-xl text-2xl font-normal leading-snug tracking-tight sm:text-3xl">
+              <h2 className="mt-5 max-w-xl text-2xl font-normal leading-snug tracking-tight text-white sm:text-3xl">
                 {featured.title}
               </h2>
             </div>
-            <div>
-              <p className="max-w-lg text-sm leading-relaxed text-zinc-700">{featured.excerpt}</p>
-              <div className="mt-6 flex items-center justify-between text-xs text-zinc-600">
-                <span className="font-medium text-[#171719]">{featured.author}</span>
+            <div className="relative z-10">
+              <p className="max-w-lg text-sm leading-relaxed text-zinc-300">{featured.excerpt}</p>
+              <div className="mt-6 flex items-center justify-between text-xs text-zinc-300">
+                <span className="font-medium text-white">{featured.author}</span>
                 <span>{featured.publishedAt}</span>
               </div>
             </div>
