@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none">
-  <rect x="0.5" y="0.5" width="179" height="47" rx="4" fill="#1C1C21" stroke="rgba(255,255,255,0.12)"/>
-  <circle cx="22" cy="24" r="6" fill="#5B5BF6"/>
-  <text x="38" y="22" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Next.js &amp; Laravel</text>
-  <text x="38" y="36" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="9">Custom Software</text>
-</svg>
