@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import { grafitShell } from "@/lib/grafit-data";
-import { PixvarseFooter } from "@/components/brand/PixvarseFooter";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -48,6 +47,7 @@ export function GrafitGlobalShell({
   const router = useRouter();
   const showChrome = pathname !== "/contact";
   const navRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
   const navScriptLoaded = useRef(false);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
 
@@ -94,7 +94,7 @@ export function GrafitGlobalShell({
     }
   }, [pathname, showChrome]);
 
-  // Intercept internal links in Navbar for Next.js SPA navigation
+  // Intercept internal links in Navbar & Footer for Next.js SPA navigation
   useEffect(() => {
     const handleLinkClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -129,9 +129,12 @@ export function GrafitGlobalShell({
     };
 
     const navNode = navRef.current;
+    const footerNode = footerRef.current;
     navNode?.addEventListener("click", handleLinkClick);
+    footerNode?.addEventListener("click", handleLinkClick);
     return () => {
       navNode?.removeEventListener("click", handleLinkClick);
+      footerNode?.removeEventListener("click", handleLinkClick);
     };
   }, [pathname, router, showChrome]);
 
@@ -157,8 +160,10 @@ export function GrafitGlobalShell({
       {children}
 
       {showChrome && (
-        <PixvarseFooter
-          onOpenCookieSettings={() => setShowCookieBanner(true)}
+        <div
+          ref={footerRef}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: grafitShell.footerHtml }}
         />
       )}
 
