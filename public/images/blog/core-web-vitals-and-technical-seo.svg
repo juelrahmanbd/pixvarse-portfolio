@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#171719"/>
+  <defs>
+    <radialGradient id="g_core-web-vitals-and-technical-seo" cx="78%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#5CBE73" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#171719" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g_core-web-vitals-and-technical-seo)"/>
+  <g opacity="0.22">
+    <line x1="80" y1="0" x2="80" y2="630" stroke="#FAFAFA" stroke-opacity="0.15"/>
+    <line x1="600" y1="0" x2="600" y2="630" stroke="#FAFAFA" stroke-opacity="0.15"/>
+    <line x1="1120" y1="0" x2="1120" y2="630" stroke="#FAFAFA" stroke-opacity="0.15"/>
+  </g>
+  <polyline points="640,340 720,340 760,240 810,410 860,180 910,350 960,290 1080,290" fill="none" stroke="#5CBE73" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="860" cy="180" r="8" fill="#5CBE73"/>
+  <text x="80" y="130" fill="#5CBE73" font-family="'Aeonik Pro', Inter, sans-serif" font-size="16" font-weight="500" letter-spacing="0.14em">08 / DIGITAL ARCHITECTURE</text>
+  <text x="80" y="290" fill="#FAFAFA" font-family="'Aeonik Pro', Inter, sans-serif" font-size="48" font-weight="500">Core Web Vitals &amp; SEO</text>
+  <line x1="80" y1="530" x2="1120" y2="530" stroke="rgba(250,250,250,0.14)"/>
+  <text x="80" y="572" fill="#ACADB8" font-family="'Aeonik Pro', Inter, sans-serif" font-size="18" letter-spacing="0.08em">PIXVARSE EDITORIAL</text>
+  <text x="1120" y="572" text-anchor="end" fill="#ACADB8" font-family="'Aeonik Pro', Inter, sans-serif" font-size="18">Juel Rahman</text>
+</svg>

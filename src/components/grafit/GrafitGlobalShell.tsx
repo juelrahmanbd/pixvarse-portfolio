@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import { grafitShell } from "@/lib/grafit-data";
+import { PixvarseFooter } from "@/components/brand/PixvarseFooter";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -47,7 +48,6 @@ export function GrafitGlobalShell({
   const router = useRouter();
   const showChrome = pathname !== "/contact";
   const navRef = useRef<HTMLDivElement>(null);
-  const footerRef = useRef<HTMLDivElement>(null);
   const navScriptLoaded = useRef(false);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
 
@@ -74,7 +74,6 @@ export function GrafitGlobalShell({
         "data-nav-solid",
         isNavSolidForPath(pathname) ? "true" : "false"
       );
-      // Close any open dropdowns or mobile menu on route change
       navEl
         .querySelectorAll('[aria-expanded="true"]')
         .forEach((btn) => btn.setAttribute("aria-expanded", "false"));
@@ -95,7 +94,7 @@ export function GrafitGlobalShell({
     }
   }, [pathname, showChrome]);
 
-  // Intercept internal links in Navbar & Footer for Next.js SPA navigation
+  // Intercept internal links in Navbar for Next.js SPA navigation
   useEffect(() => {
     const handleLinkClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -130,12 +129,9 @@ export function GrafitGlobalShell({
     };
 
     const navNode = navRef.current;
-    const footerNode = footerRef.current;
     navNode?.addEventListener("click", handleLinkClick);
-    footerNode?.addEventListener("click", handleLinkClick);
     return () => {
       navNode?.removeEventListener("click", handleLinkClick);
-      footerNode?.removeEventListener("click", handleLinkClick);
     };
   }, [pathname, router, showChrome]);
 
@@ -161,10 +157,8 @@ export function GrafitGlobalShell({
       {children}
 
       {showChrome && (
-        <div
-          ref={footerRef}
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: grafitShell.footerHtml }}
+        <PixvarseFooter
+          onOpenCookieSettings={() => setShowCookieBanner(true)}
         />
       )}
 
@@ -180,7 +174,7 @@ export function GrafitGlobalShell({
               <p className="text-base text-light-950">Cookies and analytics</p>
               <p className="text-sm text-light-600">
                 We use analytics to understand site performance and improve
-                Grafit Agency. Your choice is saved on this device.
+                Pixvarse. Your choice is saved on this device.
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">

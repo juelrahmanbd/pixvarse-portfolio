@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GrafitPageRenderer } from "@/components/grafit/GrafitPageRenderer";
-import { buildGrafitMetadata, blogCategoryPages } from "@/lib/grafit-data";
+import { BlogIndexClient } from "@/components/blog/BlogIndexClient";
+import { getArticlesByCategory } from "@/data/blog/articles";
+import { BLOG_CATEGORIES, getBlogCategory } from "@/data/blog/categories";
+import { PIXVARSE_BRAND } from "@/data/brand";
 
 export function generateStaticParams() {
-  return Object.keys(blogCategoryPages).map((slug) => ({ slug }));
+  return BLOG_CATEGORIES.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -13,9 +15,21 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const page = blogCategoryPages[slug];
-  if (!page) return {};
-  return buildGrafitMetadata(page);
+  const cat = getBlogCategory(slug);
+  if (!cat) return {};
+  const canonical = `${PIXVARSE_BRAND.siteUrl}/blog/category/${cat.slug}`;
+  return {
+    title: cat.seoTitle,
+    description: cat.metaDescription,
+    alternates: { canonical },
+    openGraph: {
+      title: cat.seoTitle,
+      description: cat.metaDescription,
+      url: canonical,
+      images: [{ url: PIXVARSE_BRAND.ogImage, width: 1200, height: 630 }],
+      type: "website",
+    },
+  };
 }
 
 export default async function BlogCategoryPage({
@@ -24,7 +38,14 @@ export default async function BlogCategoryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const page = blogCategoryPages[slug];
-  if (!page) notFound();
-  return <GrafitPageRenderer page={page} />;
+  const cat = getBlogCategory(slug);
+  if (!cat) notFound();
+  const articles = getArticlesByCategory(cat.slug);
+  return (
+    <BlogIndexClient
+      articles={articles}
+      categories={BLOG_CATEGORIES}
+      activeCategory={cat}
+    />
+  );
 }

@@ -6,13 +6,14 @@ import {
   caseStudyPages,
   projectPages,
   careerPages,
-  blogCategoryPages,
-  blogPostPages,
   saasShowcasePages,
 } from "@/lib/grafit-data";
+import { BLOG_ARTICLES } from "@/data/blog/articles";
+import { BLOG_CATEGORIES } from "@/data/blog/categories";
+import { PIXVARSE_BRAND } from "@/data/brand";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://pixvarse.com";
+  const baseUrl = PIXVARSE_BRAND.siteUrl;
   const allRoutes = [
     ...Object.values(corePages).map((p) => p.route),
     ...Object.values(servicePages).map((p) => p.route),
@@ -20,15 +21,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.values(caseStudyPages).map((p) => p.route),
     ...Object.values(projectPages).map((p) => p.route),
     ...Object.values(careerPages).map((p) => p.route),
-    ...Object.values(blogCategoryPages).map((p) => p.route),
-    ...Object.values(blogPostPages).map((p) => p.route),
+    ...BLOG_CATEGORIES.map((c) => `/blog/category/${c.slug}`),
+    ...BLOG_ARTICLES.map((a) => `/blog/${a.slug}`),
     ...Object.values(saasShowcasePages).map((p) => p.route),
   ];
 
-  return allRoutes.map((route) => ({
+  return [...new Set(allRoutes)].map((route) => ({
     url: `${baseUrl}${route === "/" ? "" : route}`,
     lastModified: new Date(),
-    changeFrequency: route === "/" ? "weekly" : "monthly",
-    priority: route === "/" ? 1 : 0.8,
+    changeFrequency: route === "/" || route === "/blog" ? "weekly" : "monthly",
+    priority: route === "/" ? 1 : route.startsWith("/blog/") ? 0.85 : 0.8,
   }));
 }

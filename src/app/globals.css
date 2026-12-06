@@ -1,4 +1,4 @@
-/* Grafit Agency 1:1 Global Stylesheet Entry */
+/* Pixvarse Global Stylesheet Entry */
 /* BaseLayout.css & Phosphor Icons are loaded in layout.tsx */
 
 html {
@@ -11,4 +11,19 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure solid light-theme navbar contrast on light-hero pages (/blog, /clients, /manifesto, /projects) */
+#nav-component[data-nav-solid="true"] .nav-desktop-wrap,
+#nav-component[data-nav-solid="true"] .nav-mobile-bar {
+  background-color: rgba(250, 250, 250, 0.94);
+  backdrop-filter: blur(12px);
+  color: #171719;
+  border-bottom: 1px solid rgba(23, 23, 25, 0.08);
+}
+
+#nav-component[data-nav-solid="true"] .nav-link,
+#nav-component[data-nav-solid="true"] .nav-logo,
+#nav-component[data-nav-solid="true"] .mobile-nav-toggle {
+  color: #171719;
 }
