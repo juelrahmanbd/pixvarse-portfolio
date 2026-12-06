@@ -310,7 +310,7 @@ export function BlogArticleView({
                     {PIXVARSE_BRAND.founder.name}
                   </p>
                   <p className="text-xs font-medium text-brand-600">
-                    {PIXVARSE_BRAND.founder.fullTitle}
+                    {PIXVARSE_BRAND.founder.fullTitle} · {PIXVARSE_BRAND.location}
                   </p>
                   <p className="pt-1 text-sm leading-relaxed text-dark-600">
                     {PIXVARSE_BRAND.founder.bio}

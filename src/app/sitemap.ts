@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const allRoutes = [
     ...Object.values(corePages).map((p) => p.route),
     ...Object.values(servicePages).map((p) => p.route),
+    "/services/wordpress-development",
     ...Object.values(solutionPages).map((p) => p.route),
     ...Object.values(caseStudyPages).map((p) => p.route),
     ...Object.values(projectPages).map((p) => p.route),

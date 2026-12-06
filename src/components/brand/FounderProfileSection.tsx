@@ -102,6 +102,13 @@ export function FounderProfileSection({
               >
                 {PIXVARSE_BRAND.contact.phone}
               </a>
+              <span
+                className={`text-sm ${
+                  isDark ? "text-light-500" : "text-dark-500"
+                }`}
+              >
+                {PIXVARSE_BRAND.location}
+              </span>
             </div>
           </div>
         </div>

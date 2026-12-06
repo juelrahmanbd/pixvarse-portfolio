@@ -71,6 +71,11 @@ export default function RootLayout({
         logo: `${PIXVARSE_BRAND.siteUrl}/icon-512.png`,
         email: PIXVARSE_BRAND.contact.email,
         telephone: PIXVARSE_BRAND.contact.phone,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Dhaka",
+          addressCountry: "BD",
+        },
         founder: {
           "@id": `${PIXVARSE_BRAND.siteUrl}/#founder`,
         },
