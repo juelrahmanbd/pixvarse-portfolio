@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import { grafitShell } from "@/lib/grafit-data";
+import { useNavbarController } from "@/components/grafit/useNavbarController";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -14,6 +15,9 @@ if (typeof window !== "undefined") {
   w.ScrollTrigger = ScrollTrigger;
   w.CustomEase = CustomEase;
 }
+
+const NAVBAR_HTML = { __html: grafitShell.navbarHtml };
+const FOOTER_HTML = { __html: grafitShell.footerHtml };
 
 const SOLID_NAV_PREFIXES = [
   "/blog",
@@ -48,8 +52,10 @@ export function GrafitGlobalShell({
   const showChrome = pathname !== "/contact";
   const navRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
-  const navScriptLoaded = useRef(false);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
+  const isSolid = isNavSolidForPath(pathname);
+
+  useNavbarController(navRef, pathname, showChrome, isSolid);
 
   // Cookie consent check
   useEffect(() => {
@@ -60,39 +66,6 @@ export function GrafitGlobalShell({
       // ignore storage errors
     }
   }, []);
-
-  // Sync data-nav-solid on route change & initialize Navbar script once
-  useEffect(() => {
-    if (!showChrome) {
-      navScriptLoaded.current = false;
-      return;
-    }
-
-    const navEl = document.getElementById("nav-component");
-    if (navEl) {
-      navEl.setAttribute(
-        "data-nav-solid",
-        isNavSolidForPath(pathname) ? "true" : "false"
-      );
-      navEl
-        .querySelectorAll('[aria-expanded="true"]')
-        .forEach((btn) => btn.setAttribute("aria-expanded", "false"));
-      const mobileOverlay = document.querySelector(".nav-mobile-overlay");
-      if (mobileOverlay) {
-        mobileOverlay.classList.remove("is-open");
-        mobileOverlay.setAttribute("aria-hidden", "true");
-      }
-      document.body.style.overflow = "";
-    }
-
-    if (!navScriptLoaded.current) {
-      navScriptLoaded.current = true;
-      const scriptUrl = `/grafit/scripts/Navbar.astro_astro_type_script_index_0_lang.BudeXgas.js?v=${Date.now()}`;
-      import(/* webpackIgnore: true */ scriptUrl).catch((err) => {
-        console.warn("Navbar script init:", err);
-      });
-    }
-  }, [pathname, showChrome]);
 
   // Intercept internal links in Navbar & Footer for Next.js SPA navigation
   useEffect(() => {
@@ -153,7 +126,7 @@ export function GrafitGlobalShell({
         <div
           ref={navRef}
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: grafitShell.navbarHtml }}
+          dangerouslySetInnerHTML={NAVBAR_HTML}
         />
       )}
 
@@ -163,7 +136,7 @@ export function GrafitGlobalShell({
         <div
           ref={footerRef}
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: grafitShell.footerHtml }}
+          dangerouslySetInnerHTML={FOOTER_HTML}
         />
       )}
 

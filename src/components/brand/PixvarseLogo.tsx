@@ -20,6 +20,7 @@ export function PixvarseLogo({
       style={{ lineHeight: 1 }}
     >
       <svg
+        className="shrink-0"
         width={markSize}
         height={markSize}
         viewBox="0 0 36 36"
@@ -45,9 +46,9 @@ export function PixvarseLogo({
         <span
           style={{
             fontFamily: '"Aeonik Pro", "Coanda", sans-serif',
-            fontWeight: 500,
+            fontWeight: 600,
             fontSize,
-            letterSpacing: "0.08em",
+            letterSpacing: "0.09em",
             textTransform: "uppercase",
           }}
         >
