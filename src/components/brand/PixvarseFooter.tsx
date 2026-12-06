@@ -40,12 +40,10 @@ export function PixvarseFooter({
               <span aria-hidden="true">→</span>
             </Link>
             <a
-              href={PIXVARSE_BRAND.contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`tel:${PIXVARSE_BRAND.contact.phone}`}
               className="inline-flex h-11 items-center gap-2 border border-white/20 px-5 text-sm font-medium text-light-950 transition-colors hover:border-white/50 hover:bg-white/5"
             >
-              <span>WhatsApp: {PIXVARSE_BRAND.contact.whatsappNumber}</span>
+              <span>Call: {PIXVARSE_BRAND.contact.phone}</span>
             </a>
           </div>
         </div>
@@ -205,7 +203,7 @@ export function PixvarseFooter({
             </p>
             <ul className="space-y-3 text-sm text-light-800">
               <li>
-                <span className="block text-xs text-light-500">General Inquiries</span>
+                <span className="block text-xs text-light-500">Email</span>
                 <a
                   href={`mailto:${PIXVARSE_BRAND.contact.email}`}
                   className="hover:text-white transition-colors"
@@ -214,28 +212,13 @@ export function PixvarseFooter({
                 </a>
               </li>
               <li>
-                <span className="block text-xs text-light-500">Support</span>
+                <span className="block text-xs text-light-500">Phone</span>
                 <a
-                  href={`mailto:${PIXVARSE_BRAND.contact.supportEmail}`}
+                  href={`tel:${PIXVARSE_BRAND.contact.phone}`}
                   className="hover:text-white transition-colors"
                 >
-                  {PIXVARSE_BRAND.contact.supportEmail}
+                  {PIXVARSE_BRAND.contact.phone}
                 </a>
-              </li>
-              <li>
-                <span className="block text-xs text-light-500">WhatsApp</span>
-                <a
-                  href={PIXVARSE_BRAND.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  {PIXVARSE_BRAND.contact.whatsappNumber}
-                </a>
-              </li>
-              <li>
-                <span className="block text-xs text-light-500">Location</span>
-                <span>{PIXVARSE_BRAND.location}</span>
               </li>
             </ul>
           </div>

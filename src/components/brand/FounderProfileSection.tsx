@@ -92,13 +92,16 @@ export function FounderProfileSection({
               >
                 {PIXVARSE_BRAND.contact.email}
               </a>
-              <span
-                className={`text-sm ${
-                  isDark ? "text-light-500" : "text-dark-500"
+              <a
+                href={`tel:${PIXVARSE_BRAND.contact.phone}`}
+                className={`text-sm font-medium underline underline-offset-4 ${
+                  isDark
+                    ? "text-light-700 hover:text-white"
+                    : "text-dark-700 hover:text-black"
                 }`}
               >
-                {PIXVARSE_BRAND.location}
-              </span>
+                {PIXVARSE_BRAND.contact.phone}
+              </a>
             </div>
           </div>
         </div>

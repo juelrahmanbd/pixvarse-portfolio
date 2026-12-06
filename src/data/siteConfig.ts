@@ -50,13 +50,13 @@ export const siteConfig: SiteConfig = {
   longDescription:
     "Founded by web developer Juel Rahman, Pixvarse collaborates with ambitious businesses and international digital agencies to build fast, robust, and beautifully engineered web solutions across WordPress, Divi, Elementor, Laravel, React, and modern web architectures.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://pixvarse.com",
-  email: "juelrahman09@gmail.com",
-  whatsapp: "https://wa.me/8801700000000",
-  whatsappDisplay: "+880 1700-000000",
-  github: "https://github.com/juelrahmanbd",
+  email: "support@pixvarse.com",
+  whatsapp: "tel:01304555973",
+  whatsappDisplay: "01304555973",
+  github: "",
   repoUrl: "https://github.com/juelrahmanbd/pixvarse-portfolio",
-  linkedin: "https://linkedin.com/in/juelrahman",
-  twitter: "https://x.com/pixvarse",
+  linkedin: "",
+  twitter: "",
   status: {
     availableForHire: true,
     badgeText: "Available for New Projects",
@@ -69,23 +69,7 @@ export const siteConfig: SiteConfig = {
     { name: "Work", href: "/work" },
     { name: "Contact", href: "/contact" },
   ],
-  socials: {
-    github: {
-      name: "GitHub",
-      url: "https://github.com/juelrahmanbd",
-      handle: "@juelrahmanbd",
-    },
-    linkedin: {
-      name: "LinkedIn",
-      url: "https://linkedin.com/in/juelrahman",
-      handle: "juelrahman",
-    },
-    twitter: {
-      name: "Twitter",
-      url: "https://x.com/pixvarse",
-      handle: "@pixvarse",
-    },
-  },
+  socials: {},
   coreCapabilities: [
     "Advanced WordPress & ACF",
     "Divi & Elementor Theme Dev",

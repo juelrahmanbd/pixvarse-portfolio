@@ -286,12 +286,10 @@ export function BlogArticleView({
                     <span aria-hidden="true">→</span>
                   </Link>
                   <a
-                    href={PIXVARSE_BRAND.contact.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`tel:${PIXVARSE_BRAND.contact.phone}`}
                     className="inline-flex h-10 items-center border border-white/20 px-5 text-sm font-medium text-light-950 hover:border-white/50 transition-colors"
                   >
-                    <span>WhatsApp</span>
+                    <span>{PIXVARSE_BRAND.contact.phone}</span>
                   </a>
                 </div>
               </div>
@@ -312,7 +310,7 @@ export function BlogArticleView({
                     {PIXVARSE_BRAND.founder.name}
                   </p>
                   <p className="text-xs font-medium text-brand-600">
-                    {PIXVARSE_BRAND.founder.fullTitle} · {PIXVARSE_BRAND.location}
+                    {PIXVARSE_BRAND.founder.fullTitle}
                   </p>
                   <p className="pt-1 text-sm leading-relaxed text-dark-600">
                     {PIXVARSE_BRAND.founder.bio}

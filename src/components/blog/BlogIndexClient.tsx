@@ -332,12 +332,10 @@ export function BlogIndexClient({
                 <span aria-hidden="true">→</span>
               </Link>
               <a
-                href={PIXVARSE_BRAND.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`tel:${PIXVARSE_BRAND.contact.phone}`}
                 className="inline-flex h-11 items-center border border-white/20 px-5 text-sm font-medium text-light-950 transition-colors hover:border-white/50"
               >
-                <span>WhatsApp</span>
+                <span>{PIXVARSE_BRAND.contact.phone}</span>
               </a>
             </div>
           </div>
