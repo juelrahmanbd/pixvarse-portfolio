@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="401.2" height="143.771" viewBox="0 0 401.2 143.771" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_30" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-1" y="0" width="403" height="144">
+<rect id="Rectangle 240689441" x="-0.000214019" y="2.53653e-05" width="401.2" height="143.771" fill="url(#paint0_linear_0_30)"/>
+</mask>
+<g mask="url(#mask0_0_30)">
+<path id="Intersect" opacity="0.5" d="M201.388 6.80117C257.603 6.80117 303.175 52.3731 303.175 108.588C303.175 146.584 282.354 179.716 251.501 197.202L201.258 108.458L99.6025 108.84C99.6023 108.756 99.6015 108.672 99.6015 108.588C99.6015 52.3732 145.173 6.80142 201.388 6.80117Z" fill="#D9D9D9"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_30" x1="200.6" y1="2.53653e-05" x2="200.6" y2="158.769" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

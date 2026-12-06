@@ -1,0 +1,1 @@
+import{c as e,a as i}from"./analytics-journey.Cotab5bX.js?dpl=dpl_AfqEcNpFnMW2RJ6CfsLMw7vWFZfM";async function o(t=4e3){const a=Date.now();for(;typeof window.trackEvent!="function"&&Date.now()-a<t;)await new Promise(n=>window.setTimeout(n,50))}await o();window.trackEvent?.("contact_page_visit",e(i()));

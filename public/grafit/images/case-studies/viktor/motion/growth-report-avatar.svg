@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44.5091" height="44.5091" viewBox="0 0 44.5091 44.5091" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Slack_Viktor_Avatar_WH" clip-path="url(#clip0_0_22)">
+<rect width="44.5091" height="44.5091" fill="url(#paint0_radial_0_22)"/>
+<g id="glow" filter="url(#filter0_f_0_22)">
+<ellipse cx="22.2548" cy="-4.91268" rx="22.2545" ry="5.17244" fill="#FDE3AA"/>
+</g>
+<path id="Vector" d="M10.255 7.91357H19.122C19.3828 7.91357 19.5567 8.08744 19.5567 8.34825V26.8647H21.064C23.6719 26.8647 24.9465 25.4738 24.9465 22.692V8.34825C24.9465 8.08744 25.1203 7.91357 25.3811 7.91357H34.2481C34.5089 7.91357 34.6828 8.08744 34.6828 8.34825V25.213C34.6828 31.3852 28.5106 36.1664 20.3391 36.1664H10.255C9.99418 36.1664 9.82031 35.9925 9.82031 35.7318V8.34825C9.82031 8.08744 9.99418 7.91357 10.255 7.91357Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_f_0_22" x="-9.79697" y="-19.8823" width="64.1035" height="29.9393" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4.89861" result="effect1_foregroundBlur_0_22"/>
+</filter>
+<radialGradient id="paint0_radial_0_22" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20.2551 -3.85397) rotate(73.0866) scale(49.0049 68.476)">
+<stop stop-color="#FFBD9E"/>
+<stop offset="0.0642857" stop-color="#FDBCA0"/>
+<stop offset="0.507143" stop-color="#947FFF"/>
+<stop offset="0.803571" stop-color="#6748FD"/>
+<stop offset="1" stop-color="#150079"/>
+</radialGradient>
+<clipPath id="clip0_0_22">
+<rect width="44.5091" height="44.5091" fill="white"/>
+</clipPath>
+</defs>
+</svg>

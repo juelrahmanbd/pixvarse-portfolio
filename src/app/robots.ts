@@ -1,16 +1,11 @@
-import { MetadataRoute } from "next";
-import { siteConfig } from "@/data/siteConfig";
+import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
-
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: "https://pixvarse.com/sitemap.xml",
   };
 }
-

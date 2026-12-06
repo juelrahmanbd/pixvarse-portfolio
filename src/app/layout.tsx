@@ -1,69 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { siteConfig } from "@/data/siteConfig";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+import { GrafitGlobalShell } from "@/components/grafit/GrafitGlobalShell";
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#171719",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
+  metadataBase: new URL("https://pixvarse.com"),
   title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.brandName}`,
+    default: "Grafit | Growth design and development for B2B tech",
+    template: "%s",
   },
-  description: siteConfig.shortDescription,
-  authors: [{ name: siteConfig.creatorName, url: siteConfig.siteUrl }],
-  creator: siteConfig.creatorName,
-  publisher: siteConfig.brandName,
-  keywords: [
-    "Juel Rahman",
-    "Pixvarse",
-    "Web Developer",
-    "WordPress Developer",
-    "Creative Technologist",
-    "Laravel Developer",
-    "React Engineer",
-    "Digital Studio",
-    "Frontend Developer",
-  ],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.siteUrl,
-    title: siteConfig.title,
-    description: siteConfig.shortDescription,
-    siteName: siteConfig.brandName,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.shortDescription,
+  description:
+    "We partner with founders, growth, and marketing teams to turn websites into conversion engines. Webflow development, web design, branding, and CRO.",
+  icons: {
+    icon: [
+      { url: "/grafit/images/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/grafit/images/favicon/favicon.png", type: "image/png" },
+    ],
   },
   robots: {
     index: true,
@@ -77,16 +35,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
-    >
-      <body className="bg-canvas text-ink-primary font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen relative flex flex-col">
-        <SmoothScrollProvider>
-          <Navbar />
-          <main className="flex-1 w-full">{children}</main>
-          <Footer />
-        </SmoothScrollProvider>
+    <html lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css"
+        />
+        <link rel="stylesheet" href="/grafit/styles/BaseLayout.css" />
+      </head>
+      <body>
+        <GrafitGlobalShell>{children}</GrafitGlobalShell>
       </body>
     </html>
   );

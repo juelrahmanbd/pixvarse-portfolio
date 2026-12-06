@@ -1,32 +1,34 @@
-import { MetadataRoute } from "next";
-import { siteConfig } from "@/data/siteConfig";
-import { projectsData } from "@/data/projects";
+import type { MetadataRoute } from "next";
+import {
+  corePages,
+  servicePages,
+  solutionPages,
+  caseStudyPages,
+  projectPages,
+  careerPages,
+  blogCategoryPages,
+  blogPostPages,
+  saasShowcasePages,
+} from "@/lib/grafit-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
+  const baseUrl = "https://pixvarse.com";
+  const allRoutes = [
+    ...Object.values(corePages).map((p) => p.route),
+    ...Object.values(servicePages).map((p) => p.route),
+    ...Object.values(solutionPages).map((p) => p.route),
+    ...Object.values(caseStudyPages).map((p) => p.route),
+    ...Object.values(projectPages).map((p) => p.route),
+    ...Object.values(careerPages).map((p) => p.route),
+    ...Object.values(blogCategoryPages).map((p) => p.route),
+    ...Object.values(blogPostPages).map((p) => p.route),
+    ...Object.values(saasShowcasePages).map((p) => p.route),
+  ];
 
-  // Static routes
-  const staticRoutes = [
-    "",
-    "/about",
-    "/services",
-    "/work",
-    "/contact",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
+  return allRoutes.map((route) => ({
+    url: `${baseUrl}${route === "/" ? "" : route}`,
     lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
+    changeFrequency: route === "/" ? "weekly" : "monthly",
+    priority: route === "/" ? 1 : 0.8,
   }));
-
-  // Dynamic Case Studies
-  const projectRoutes = projectsData.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  return [...staticRoutes, ...projectRoutes];
 }
-

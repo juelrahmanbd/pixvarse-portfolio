@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="540" viewBox="0 0 432 540" preserveAspectRatio="none">
+<!-- Figma 2435:31702 frame fills: solid base and the radial gradient from its design context. -->
+<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="10" gradientTransform="matrix(33.801 135.37 -87.943 52.031 79.577 -535.31)"><stop stop-color="rgba(255,255,255,1)" offset="0"/><stop stop-color="rgb(255,250,209)" offset="0.17048"/><stop stop-color="rgb(255,244,162)" offset="0.34096"/><stop stop-color="rgb(252,206,144)" offset="0.53245"/><stop stop-color="rgb(249,167,125)" offset="0.72393"/><stop stop-color="rgb(255,244,162)" stop-opacity="0" offset="0.86815"/></radialGradient></defs>
+<rect width="432" height="540" fill="#eff0f5"/><rect width="432" height="540" fill="url(#g)"/>
+</svg>

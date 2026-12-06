@@ -1,0 +1,51 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="253" height="132.5" viewBox="0 0 253 132.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147256843">
+<path id="Vector 4324" d="M0.5 8L252.5 8" stroke-linecap="round" stroke="url(#paint0_linear_0_19)"/>
+<path id="Vector 4328" d="M0.5 23.5H252.5" stroke-linecap="round" stroke="url(#paint1_linear_0_19)"/>
+<path id="Vector 4331" d="M0.5 39H252.5" stroke-linecap="round" stroke="url(#paint2_linear_0_19)"/>
+<path id="Vector 4333" d="M0.5 54.5H252.5" stroke-linecap="round" stroke="url(#paint3_linear_0_19)"/>
+<path id="Vector 4335" d="M0.5 70H252.5" stroke-linecap="round" stroke="url(#paint4_linear_0_19)"/>
+<path id="Vector 4336" d="M0.5 85.5H252.5" stroke-linecap="round" stroke="url(#paint5_linear_0_19)"/>
+<path id="Vector 4337" d="M0.5 101H252.5" stroke-linecap="round" stroke="url(#paint6_linear_0_19)"/>
+<path id="Vector 4338" d="M0.5 116.5H252.5" stroke-linecap="round" stroke="url(#paint7_linear_0_19)"/>
+<path id="Vector 4339" d="M0.5 132H252.5" stroke-linecap="round" stroke="url(#paint8_linear_0_19)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_19" x1="0.5" y1="8" x2="252.5" y2="8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_19" x1="0.5" y1="23.5" x2="252.5" y2="23.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_19" x1="0.5" y1="39" x2="252.5" y2="39" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_19" x1="0.5" y1="54.5" x2="252.5" y2="54.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_19" x1="0.5" y1="70" x2="252.5" y2="70" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint5_linear_0_19" x1="0.5" y1="85.5" x2="252.5" y2="85.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint6_linear_0_19" x1="0.5" y1="101" x2="252.5" y2="101" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint7_linear_0_19" x1="0.5" y1="116.5" x2="252.5" y2="116.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint8_linear_0_19" x1="0.5" y1="132" x2="252.5" y2="132" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFAFA" stop-opacity="0"/>
+<stop offset="1" stop-color="#FAFAFA" stop-opacity="0.1"/>
+</linearGradient>
+</defs>
+</svg>
